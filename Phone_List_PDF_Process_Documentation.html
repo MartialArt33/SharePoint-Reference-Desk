@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+<!--
+PROCESS DOCUMENT VERSION HISTORY
+v7.3.8 - 09-17-2026 - Corrected SRD header links and aligned the process-output version with DocGen v7.3.8.
+v7.3.5 - 09-08-2026 - Full Existing Process source-first refresh; preserved Index byte-for-byte; applied DocGen v7.3.5 header/support and packaging.
+v7.3.0 - 09-01-2026 - Narrative Refresh from current source and process narrative; applied DocGen v7.3.0 header and support controls.
+v7.2.9 - 08-24-2026 - Full source refresh added Clerk Forms and corrected the documented source-to-destination flow.
+v7.1.1 - 08-19-2026 - Renamed section title "Process Inventory Reference" to "Index".
+-->
+<title>Phone List PDF Process Documentation v7.3.8</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+
+
+
+<style>
+:root {
+  --blue: #0d6efd;
+  --bg: #f4f7f9;
+  --text: #1a1a1a;
+  --muted: #666;
+  --link: var(--blue);
+  --border: #d0d7de;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+li { margin: 4px 0; }
+
+header,
+footer {
+  background: var(--blue);
+  color: #fff;
+}
+
+header { padding: 14px 20px; }
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+header .subtitle {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 12px auto 24px;
+  padding: 0 16px;
+}
+
+footer {
+  padding: 10px 20px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.section {
+  margin: 18px 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.section > h2 {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 4px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 12px;
+  font-size: 13px;
+  margin: 0;
+  color: var(--text);
+}
+
+.label {
+  font-weight: 600;
+  color: #000;
+}
+
+details { margin-top: 6px; }
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+  user-select: none;
+  list-style: none;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▶ "; font-size: 11px; }
+details[open] > summary::before { content: "▼ "; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  margin-left: 0;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+th {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.group-row td {
+  padding: 3px 8px;
+  line-height: 1.1;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.group-header td {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.group-header td a { color: #ffffff; }
+
+.indent-22 { margin-left: 22px; }
+.indent-22 ul,
+.indent-22 ol { margin-left: 0; }
+.indent-22 table { margin-left: 0; }
+.text-black { color: #000; }
+
+.small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #000;
+}
+
+.dp-sep {
+  margin: 0 6px;
+  color: var(--muted);
+}
+
+.entry-point-scheduled {
+  display: inline-block;
+  margin: 1px 4px 1px 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.entry-point-scheduled a {
+  color: #ffffff;
+}
+
+.entry-point-scheduled--nitro {
+  background: #F59E0B;
+}
+
+.entry-point-scheduled--pa {
+  background: #2563EB;
+}
+
+.dp-action {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-left: 5px solid rgba(13,110,253,0.35);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.dp-action--person { border-left-color: #0d6efd; }
+.dp-action--system { border-left-color: #198754; }
+
+.dp-col {
+  display: inline-block;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+a.internal-link {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(13, 110, 253, 0.45);
+}
+a.internal-link:hover { text-decoration: underline; }
+
+.faq-list { display: grid; gap: 8px; }
+.faq-item { border: 1px solid var(--border); border-radius: 8px; background: #ffffff; }
+.faq-item > summary { font-size: 14px; padding: 10px 12px; }
+.faq-item > div { padding: 0 12px 12px 12px; }
+
+ul.dp-steps {
+  margin: 0;
+  padding-left: 18px;
+}
+
+ul.dp-steps > li { margin: 6px 0; }
+
+ul.dp-steps ul.dp-choices {
+  margin-top: 4px;
+  padding-left: 18px;
+}
+
+ul.dp-steps ul.dp-choices > li { margin: 3px 0; }
+
+.dp-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dp-meta-sys,
+.dp-meta-it,
+.dp-meta-gotcha {
+  display: block;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  list-style: none;
+  font-style: normal;
+}
+
+.dp-meta-sys {
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+}
+.dp-meta-it {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+}
+.dp-meta-gotcha {
+  color: #aa4a4a;
+  background: #ffe8e6;
+  border: 1px solid #f2a7a0;
+}
+
+
+
+.dp-label {
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.mermaid { margin-top: 8px; }
+.mermaid svg { max-width: 100%; height: auto; background: #ffffff; }
+.mermaid .edgeLabel { font-size: 11px; font-weight: 400; }
+.mermaid .edgeLabel rect { fill: #ffffff; }
+
+.badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9px;
+  height: 12px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge-nitro { background: #F59E0B; }
+.badge-powerautomate { background: #2563EB; }
+
+.diagram-legend { margin: 0 0 10px 0; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; background: #ffffff; display: inline-block; max-width: 100%; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+.diagram-legend-title { display: none; }
+.legend-grid { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; }
+.legend-item { display: flex; align-items: center; gap: 4px; min-height: 14px; font-size: 10px; line-height: 1.15; white-space: nowrap; }
+.swatch { display: inline-block; width: 17px; height: 9px; border-radius: 3px; border: 2px solid #64748b; background: #fff; }
+.swatch.form { border-color: #f59e0b; background: #fef3c7; }
+.swatch.wf { border-color: #2563eb; background: #fef3c7; }
+.swatch.ca { border-color: #dc2626; background: #fef3c7; }
+.swatch.pa { border-color: #2563eb; background: #eef6ff; }
+.swatch.list { border-width: 1px; border-color: #64748b; background: #f1f5f9; border-radius: 5px; }
+.swatch.sublist { border-width: 1px; border-style: dashed; border-color: #94a3b8; background: #f8fafc; border-radius: 5px; }
+.walkthrough-artifact { font-weight: 700; }
+.walkthrough-artifact.nitro-form { color: #f59e0b; }
+.walkthrough-artifact.ms-form { color: #00796b; }
+.walkthrough-artifact.wf { color: #198754; }
+.walkthrough-artifact.ca { color: #dc2626; }
+.walkthrough-artifact.pa { color: #2563eb; }
+.walkthrough-artifact.app { color: #742774; }
+.walkthrough-phases > details { margin: 8px 0; }
+.walkthrough-phases > details > summary { color: #000; font-size: 13px; font-weight: 600; padding: 4px 0; }
+.walkthrough-phase-body { margin-left: 18px; }
+#process-components tr.component-child-row > td:first-child { padding-left: 28px; font-size: 11px; }
+/* Form-associated button and link rows use the doubled first-level indent and no hierarchy arrow. */
+.config-child-row td:first-child { padding-left: 28px; font-size: 12px; }
+.config-child-row td:first-child::before { content: none; }
+.config-child-row .config-detail { margin-left: 0; }
+#process-components table,
+#process-components th,
+#process-components td,
+#process-components a {
+  font-size: 11px;
+}
+
+#process-components > details > summary {
+  font-size: 15px;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3),
+#process-components .list-detail-group,
+#process-components .list-detail-group summary,
+#process-components .view-line,
+#process-components .json-item-detail,
+#process-components .json-item-detail summary,
+#process-components .json-item,
+#process-components .json-item pre,
+#process-components .config-detail,
+#process-components .config-detail summary,
+#process-components .config-detail pre {
+  font-size: 10px;
+}
+
+.list-name-cell > .list-detail-group {
+  margin: 2px 0 0 28px;
+  padding: 0;
+  border: 0;
+  font-size: 10px;
+  line-height: 1.25;
+}
+.list-name-cell > .list-detail-group > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+  border: 0;
+}
+.list-name-cell > .list-detail-group > summary::before,
+.list-name-cell .json-item-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+  font-size: 8px;
+}
+.list-name-cell > .list-detail-group[open] > summary::before,
+.list-name-cell .json-item-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+.view-line, .json-item-detail { margin: 2px 0 2px 18px; }
+.json-item-detail > summary {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+}
+.json-item { margin: 0; }
+.json-item-label { font-weight: 600; color: var(--blue); }
+.json-item pre { margin: 3px 0 5px 0; }
+.trigger-line {
+  display: block;
+  margin: 1px 0;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  font-size: 10px;
+}
+
+.config-detail {
+  margin: 3px 0 3px 22px;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.config-detail > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 1px 0;
+}
+
+.config-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+}
+
+details.config-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+
+.config-detail pre,
+.json-item pre {
+  margin: 4px 0 0 0;
+  padding: 6px 8px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+
+
+
+/* v8.4.10 DocGen formatting locks */
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary::before { color: var(--blue); }
+.overview { border: 0; }
+.overview .label { font-weight: 600; color: #000; }
+.process-components-table th:nth-child(2),
+.process-components-table td:nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+}
+.process-components-table td:nth-child(4) { white-space: normal; }
+.group-row td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Template-only regression patch: v2.3.7-compatible display adjustments */
+.section > h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+  text-decoration: none;
+}
+.section > details > summary::before { color: var(--blue); }
+.section summary,
+.section summary:hover,
+.section summary:focus {
+  text-decoration: none;
+}
+.overview { border: 0; }
+.overview .label {
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+}
+#process-components table {
+  table-layout: auto;
+}
+#process-components th:nth-child(1),
+#process-components td:nth-child(1),
+#process-components th:nth-child(2),
+#process-components td:nth-child(2),
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  white-space: nowrap;
+}
+#process-components th:nth-child(2),
+#process-components td:nth-child(2) {
+  width: 1%;
+}
+#process-components td:nth-child(4) { white-space: normal; }
+#process-components .group-row td,
+#process-components .group-header td,
+.group-row td,
+.group-header td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+#internal-flow-routing-and-details > details > div > details {
+  margin: 6px 0;
+}
+#internal-flow-routing-and-details > details > div > details > summary {
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: none;
+  padding: 4px 0;
+}
+#internal-flow-routing-and-details .dp-action {
+  margin: 6px 0 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Batch 3 overview legend layout: keep overview details and compact emoji legend side by side. */
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: start;
+}
+.overview-layout .overview {
+  margin: 0;
+}
+.emoji-legend--overview {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 3px 10px;
+  align-content: start;
+  justify-content: start;
+}
+@media (max-width: 900px) {
+  .overview-layout {
+    grid-template-columns: 1fr;
+  }
+  .emoji-legend--overview {
+    grid-template-columns: repeat(2, max-content);
+    justify-self: start;
+  }
+}
+
+
+#issues-needs-review > details > summary,
+#issues-needs-review > details > summary::before {
+  color: #800000;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<script>
+/*
+Created: 05-22-2026
+Author: OpenAI
+Description: Template-only display cleanup for DocGen generated HTML. Adjusts Process Components presentation without changing generated data.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  var pc = document.querySelector("#process-components table tbody");
+  if (pc) {
+    var inSharePointLists = false;
+    Array.prototype.forEach.call(pc.rows, function (row) {
+      if (row.classList.contains("group-row") || row.classList.contains("group-header")) {
+        var groupText = (row.textContent || "").trim().toUpperCase();
+        inSharePointLists = groupText === "SHAREPOINT LISTS";
+        return;
+      }
+      if (inSharePointLists && row.cells.length > 1) {
+        row.cells[1].innerHTML = "";
+      }
+    });
+  }
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+
+<script>
+/*
+Created: 04-17-2026
+Author: OpenAI
+Description: Initialize Mermaid for relationship and high-level process diagrams.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+<!-- Generated from Phone_List_PDF_extracted_data_v7.3.5.zip; technical process data limited to the six extracted JSON files; presentation wording also uses the finalized Overlay and Narrative. -->
+
+<style>
+/* v7.3.8 canonical flat process header/support bundle */
+.process-header-main,
+.process-header-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto;
+  max-width: 1100px;
+}
+.process-header-main { justify-content: space-between; }
+.header-title-row { align-items: baseline; display: flex; flex-wrap: wrap; gap: 10px; }
+.header-title { font-size: 20px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.header-site { color: rgba(255,255,255,.9); font-size: 18px; line-height: 1; white-space: nowrap; }
+.header-actions { display: flex; }
+.process-header-nav { margin-top: 4px; }
+.header-links { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; width: 100%; }
+.header-links a,
+.header-link-action,
+.topbar-action-button { color: rgba(255,255,255,.96); text-decoration: none; }
+.header-links a:hover,
+.header-links a:focus,
+.header-link-action:hover,
+.header-link-action:focus { text-decoration: underline; }
+.header-link-action { background: transparent; border: 0; cursor: pointer; font: inherit; margin-left: auto; margin-right: 13px; padding: 0; }
+.topbar-action-button { align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; box-shadow: none; cursor: pointer; display: inline-flex; font: inherit; font-size: 12px; font-weight: 400; padding: 6px 12px; }
+.topbar-action-button:hover,
+.topbar-action-button:focus { background: rgba(255,255,255,.20); box-shadow: none; text-decoration: none; }
+.modal-backdrop { align-items: flex-start; background: rgba(8,27,47,.45); display: none; inset: 0; justify-content: center; padding: 80px 16px 24px; position: fixed; z-index: 1000; }
+.modal-backdrop.is-open { display: flex; }
+.modal-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,.28); max-height: calc(100vh - 120px); overflow: auto; padding: 18px 20px; width: min(960px, 100%); }
+.troubleshoot-modal .modal-card { box-sizing: border-box; max-height: none; width: min(440px, 100%); }
+.modal-header { align-items: flex-start; display: flex; gap: 14px; justify-content: space-between; margin-bottom: 10px; }
+.modal-header h2 { color: #0d6efd; font-size: 18px; line-height: 1.2; margin: 0; }
+.modal-close { background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 16px; line-height: 1.3; padding: 2px 8px; }
+.modal-card h3 { color: #084298; font-size: 14px; margin: 12px 0 5px; }
+.contact-note { color: var(--muted); margin: 0; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+.resource-links a, .modal-card a { color: var(--link); font-weight: 700; text-decoration: underline; }
+.contact-table { border-collapse: collapse; margin: 10px 0 12px; width: 100%; }
+.contact-table th, .contact-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.contact-table th { background: #eef4fb; color: #084298; }
+.troubleshoot-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.troubleshoot-actions a, .troubleshoot-actions button { border: 1px solid var(--blue); border-radius: 6px; cursor: pointer; font: inherit; padding: 7px 11px; text-decoration: none; }
+.troubleshoot-actions a { background: var(--blue); color: #fff; }
+.troubleshoot-actions button { background: #fff; color: var(--blue); }
+@media (max-width: 760px) {
+  .process-header-main { align-items: flex-start; flex-direction: column; }
+  .process-header-nav { align-items: flex-start; }
+  .header-link-action { margin-left: 0; margin-right: 0; }
+  .header-site { font-size: 16px; }
+}
+.walkthrough-artifact { font-weight: 700; }
+.walkthrough-artifact.nitro-form { color: #f59e0b; }
+.walkthrough-artifact.ms-form { color: #00796b; }
+.walkthrough-artifact.wf { color: #198754; }
+.walkthrough-artifact.ca { color: #dc2626; }
+.walkthrough-artifact.pa { color: #2563eb; }
+.walkthrough-artifact.app { color: #742774; }
+.walkthrough-button { font-weight: 700; }
+.walkthrough-phase { margin: 6px 0; }
+
+</style>
+
+</head>
+<body>
+<header data-process-name="Phone List PDF" data-documentation-location="https://siliconfallsorg.sharepoint.com/sites/CityHallITDept/SharePoint/SharePoint%20Procedures/Process-Root/Process%20Files/Phone_List">
+  <div class="process-header-main">
+    <div class="header-title-row">
+      <div class="header-title">Phone List PDF Process</div>
+      <div class="header-site">Site - Clerk</div>
+    </div>
+    <div class="header-actions">
+      <button class="topbar-action-button" id="troubleshoot-button" type="button">Troubleshoot this process</button>
+    </div>
+  </div>
+  <div class="process-header-nav">
+    <nav class="header-links" aria-label="Process resources">
+      <a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span>
+      <a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span>
+      <a href="CheatSheet/Dimpy_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a>
+      <button class="header-link-action" id="openNitroContacts" type="button">NITRO Contacts</button>
+    </nav>
+  </div>
+</header>
+<div class="modal-backdrop troubleshoot-modal" id="troubleshootModal" role="dialog" aria-modal="true" aria-labelledby="troubleshootTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h2 id="troubleshootTitle">Troubleshoot Phone List PDF</h2>
+        <p class="contact-note">A new ChatGPT window will open. Describe the problem and attach the affected process files. Include screenshots or other helpful information.</p>
+      </div>
+      <button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button>
+    </div>
+    <div class="troubleshoot-actions">
+      <button id="troubleshoot-cancel" type="button">Cancel</button>
+      <a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="nitroContactsModal" role="dialog" aria-modal="true" aria-labelledby="nitroContactsTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div><h2 id="nitroContactsTitle">NITRO / Crow Canyon Contacts</h2><p class="contact-note">Reference contacts and official resources for NITRO Studio and Crow Canyon support.</p></div>
+      <button type="button" class="modal-close" id="closeNitroContacts" aria-label="Close NITRO contacts">×</button>
+    </div>
+    <h3>Official resources</h3>
+    <div class="resource-links">
+      <a href="https://www.crowcanyon.com" target="_blank" rel="noreferrer noopener">Website</a><a href="https://www.crowcanyon.com/nitro-studio/" target="_blank" rel="noreferrer noopener">NITRO Studio</a><a href="https://www.crowcanyon.help/" target="_blank" rel="noreferrer noopener">Support</a><a href="https://www.crowcanyon.help/forum/" target="_blank" rel="noreferrer noopener">Forum</a><a href="https://www.crowcanyon.info/nitro/appmanual_v2/index.html?nitro-studio.html" target="_blank" rel="noreferrer noopener">User Manual</a><a href="https://www.crowcanyon.com/submit-support-ticket/" target="_blank" rel="noreferrer noopener">Submit Support Ticket</a>
+    </div>
+    <h3>Support path</h3><p class="contact-note">Start with the forum and user manual for known issues or configuration questions. If the answer is not clear, submit a support ticket through Crow Canyon. Do not start with individual contacts unless the issue is already part of an active project, account discussion, or escalation.</p>
+    <h3>Contacts</h3>
+    <table class="contact-table" aria-label="Crow Canyon contacts"><thead><tr><th>Name</th><th>Role / Notes</th><th>Email</th><th>Phone</th></tr></thead><tbody>
+      <tr><td>John von Neumann</td><td>Sales &amp; Account Management; account reviews, renewals, and commercial questions.</td><td><a href="mailto:john.vonneumann@example.com">john.vonneumann@example.com</a></td><td></td></tr><tr><td>Grace Hopper</td><td>Senior Project Manager; project planning, implementations, and larger enhancement efforts.</td><td><a href="mailto:grace.hopper@example.com">grace.hopper@example.com</a></td><td></td></tr><tr><td>Alan Turing</td><td>Senior Support; technical support and troubleshooting.</td><td><a href="mailto:alan.turing@example.com">alan.turing@example.com</a></td><td>(555) 010-1946</td></tr><tr><td>Ada Lovelace</td><td>Heads up support and development.</td><td><a href="mailto:ada.lovelace@example.com">ada.lovelace@example.com</a></td><td>(707) 746-5272</td></tr><tr><td>Charles Babbage</td><td>CEO; executive, contract, and relationship escalation.</td><td><a href="mailto:charles.babbage@example.com">charles.babbage@example.com</a></td><td>Office: (707) 746-5272<br/>Mobile: (555) 010-1837</td></tr>
+    </tbody></table>
+    <h3>Corporate information</h3><p class="contact-note">Crow Canyon Software, 565 Lori Drive #71, Benicia, CA 94510. Main phone: (707) 746-5272.</p>
+  </div>
+</div>
+<main>
+
+  <section class="section">
+    <h2>Overview</h2>
+    <div class="overview-layout">
+      <div class="overview">
+        <div class="label">Purpose</div><div>Maintains a published PDF copy of the employee phone list by monitoring its source Word document in Clerk Forms, converting matching changes, and saving the PDF to tenant Shared Documents.</div>
+        <div class="label">Site</div><div><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Clerk</a></div>
+        <div class="label">Primary Platform</div><div><span class="badge-group" aria-label="Power Automate"><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></div>
+        <div class="label">Entry Points</div><div>No associated form</div>
+      </div>
+      <div class="emoji-legend emoji-legend--overview"><span>🔘 Button</span><span>💻 Code</span><span>🚦 Condition</span><span>➕ Create</span><span>🆕/✏️ Created or Modified</span><span>🎯 Filter/query</span><span>📄 Generate document</span><span>🆕 Item created</span><span>✏️ Item modified</span><span>↗️ Link</span><span>🖱️ List View</span><span>📋 Microsoft Forms</span><span>👥 Multiple</span><span>📝 NITRO Forms</span><span>📫 Notification/email</span><span>🟪 Power Apps</span><span>💾 Save/update</span><span>⏰ Scheduled</span><span>👤 User/manual</span><span>👁️ View</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="process-summary">
+    <h2>Process Summary</h2>
+    <div class="indent-22 text-black"><p>Staff maintain the employee phone list as a Word document in Clerk Forms. When a configured filename is modified, Power Automate stages the document in OneDrive, converts it to PDF, publishes the PDF to tenant Shared Documents, and removes the temporary file.</p></div>
+  </section>
+
+  <!--
+FORM DISPLAY NAME LOCK
+- Prefix every rendered Form display name exactly once with 📝.
+- Apply to Form rows, Entry Points, view references, and other proven Form-name cross-references.
+- Do not prefix non-Form artifacts or ordinary prose.
+-->
+<!--
+FORM BUTTON RENDERING LOCK
+- Preserve all button records in JSON; consolidate only HTML rows.
+- Same Form + same visible button text + same effective target + Submit and Custom Action contexts => one row.
+- Trigger values: ▶️ Submit, Custom Action | ▶️ Submit | ▶️ Custom Action.
+- Proven Custom Action description: Invokes Custom Action: <CustomActionDisplayName>.
+-->
+<section class="section" id="process-components">
+    <details>
+      <summary>Index</summary>
+      <div class="indent-22">
+        <table>
+          <thead><tr><th>Name</th><th>List</th><th>Trigger / Run Context</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr class="group-row group-header"><td colspan="4">SHAREPOINT LISTS</td></tr>
+            <tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Shared Documents</a></td><td></td><td></td><td>Stores the source phone-list document used by the conversion flow.</td></tr>
+            <tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Clerk Forms</a></td><td></td><td><span class="trigger-line">✏️ Source document modified</span></td><td>Stores the source phone-list Word document monitored for PDF conversion.</td></tr>
+            <tr class="group-row group-header"><td colspan="4">POWER AUTOMATE</td></tr>
+            <tr>
+              <td><a href="Notice.html?from=power-platform" target="_blank">Clerk – Generate Phone List PDF</a></td>
+              <td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Clerk Forms</a></td>
+              <td><span class="trigger-line">✏️ Item modified</span><span class="trigger-line">🎯 Name = &quot;Phone List.doc&quot; OR Name = &quot;Phone List.docx&quot; OR Name = &quot;foo.docx&quot; OR Name = &quot;foo.doc&quot;</span></td>
+              <td>Converts qualifying modified phone-list documents to PDF and saves the result.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="process-flow-image"><details open><summary>Process Flow</summary><div class="indent-22"><figure class="process-flow-figure" style="margin:12px 0 18px;max-width:100%"><a href="Images/Phone_List_PDF_Process_Flow.png" target="_blank" rel="noopener noreferrer"><img src="Images/Phone_List_PDF_Process_Flow.png" alt="Phone List PDF process flow" style="display:block;width:100%;height:auto;max-width:100%"></a></figure></div></details></section>
+<section class="section" id="list-relationships"><details><summary>List Relationships</summary><div class="indent-22"><p>No linked columns were identified.</p></div></details></section>
+<section class="section" id="legacy-flow"><details><summary>Legacy Flow</summary><div class="indent-22 legacy-flow-card" style="margin-top:10px;padding:8px 14px;border:1px solid #d0d7de;border-radius:8px;background:#fff"><section class="section" id="process-narrative">
+    <details><summary>Walkthrough</summary><div class="indent-22 text-black">
+      <div class="diagram-legend walkthrough-legend"><div class="legend-grid"><div class="legend-item"><span class="walkthrough-artifact pa">Power Automate</span></div></div></div>
+      <div class="walkthrough-phases">
+          <details class="walkthrough-phase"><summary>Maintain the source phone list</summary><div class="indent-22"><p>Staff maintain the employee phone list as a Word document in Clerk Forms. The monitored filenames are Phone List.doc, Phone List.docx, foo.docx, and foo.doc.</p></div></details>
+          <details class="walkthrough-phase"><summary>Detect a qualifying modification</summary><div class="indent-22"><p><strong class="walkthrough-artifact pa">Clerk – Generate Phone List PDF</strong> polls Clerk Forms every five minutes for modified items and continues only when the filename matches one of the configured names.</p></div></details>
+          <details class="walkthrough-phase"><summary>Convert and publish the PDF</summary><div class="indent-22"><p>The flow reads the source file, creates a temporary OneDrive copy, converts it to PDF, and creates the PDF in tenant Shared Documents.</p></div></details>
+          <details class="walkthrough-phase"><summary>Remove the temporary file</summary><div class="indent-22"><p>After publishing the PDF, the flow deletes the temporary OneDrive file. The published PDF remains in Shared Documents.</p></div></details>
+      </div>
+    </div></details>
+  </section>
+<section class="section" id="overall-process-flow"><details><summary>Overall Process Flow</summary><div class="indent-22"><div class="mermaid">
+flowchart TD
+  A["✏️ Update the Word phone list"] --> B["Detect the modified file"]
+  B --> C{"🚦 Filename is configured?"}
+  C -->|"Yes"| D["Create a temporary copy"]
+  D --> E["📄 Convert the document to PDF"]
+  E --> F["💾 Publish the PDF"]
+  F --> G["✅ Remove the temporary copy"]
+  C -->|"No"| H["Ignore the modification"]
+  classDef step stroke:#64748b,fill:#ffffff,color:#111827
+  class A,B,C,D,E,F,G,H step
+    </div><ol><li>Staff update the source Word document in Clerk Forms.</li><li>The connector checks modifications every five minutes and evaluates the filename.</li><li>Matching files are staged in OneDrive and converted to PDF.</li><li>The PDF is published to tenant Shared Documents and the temporary file is deleted.</li><li>Other filenames do not enter the conversion path.</li></ol></div></details></section>
+<section class="section" id="action-details"><details><summary>Action Details</summary><div class="indent-22">
+      <div class="diagram-legend"><div class="legend-grid"><div class="legend-item"><span class="swatch pa"></span><span>Power Automate</span></div><div class="legend-item"><span class="swatch list"></span><span>Primary list</span></div><div class="legend-item"><span class="swatch sublist"></span><span>Supporting list</span></div></div></div>
+      <div class="mermaid">
+flowchart TB
+  S[("Clerk Forms")] -->|"modified source file"| P["Clerk – Generate Phone List PDF"]
+  P -->|"temporary copy"| O["OneDrive for Business"]
+  O -->|"convert to PDF"| P
+  P -->|"create PDF"| D[("Shared Documents")]
+  P -->|"delete temporary file"| O
+  classDef pa stroke:#2563eb,stroke-width:3px,fill:#eef6ff,color:#111827
+  classDef primary stroke:#64748b,stroke-width:2px,fill:#f1f5f9,color:#111827
+  classDef supporting stroke:#94a3b8,stroke-width:2px,fill:#f8fafc,color:#334155,stroke-dasharray:5 3
+  classDef external stroke:#7c3aed,stroke-width:2px,fill:#f5f3ff,color:#4c1d95
+  class P pa
+  class S primary
+  class D supporting
+  class O external
+      </div>
+    </div></details></section>
+<section class="section" id="internal-flow-routing-and-details"><details><summary>Internal Flow</summary><div class="indent-22 text-black">
+      <details><summary>👤✏️ Maintain the source document</summary><div class="indent-22"><p>Staff update the Word phone list in Clerk Forms.</p><ul><li class="dp-meta dp-meta-it"><strong>IT Action:</strong> Confirm the source file is named Phone List.doc or Phone List.docx when a production update does not create a PDF.</li></ul></div></details>
+      <details><summary>✏️🎯 Evaluate the modification</summary><div class="indent-22"><p>Clerk – Generate Phone List PDF polls Clerk Forms every five minutes and checks the filename.</p><ul><li class="dp-meta dp-meta-sys"><strong>System behavior:</strong> The configured condition also accepts foo.docx and foo.doc.</li><li class="dp-meta dp-meta-gotcha"><strong>Gotcha:</strong> The five-minute recurrence is connector polling, not a separate scheduled business run.</li></ul></div></details>
+      <details><summary>📄 Convert and publish the PDF</summary><div class="indent-22"><p>The flow reads the source, creates a temporary OneDrive file, converts it to PDF, and creates the result in tenant Shared Documents.</p><ul><li class="dp-meta dp-meta-it"><strong>IT Action:</strong> If conversion succeeds but the PDF is missing, check the Create pdf version in root action and its /Shared Documents destination.</li></ul></div></details>
+      <details><summary>✅ Remove temporary storage</summary><div class="indent-22"><p>After the PDF is created, the flow deletes the temporary OneDrive file.</p></div></details>
+    </div></details></section></div></details></section>
+
+    <section class="section" id="unique-notes-prerequisites"><details><summary>Notes</summary><div class="indent-22"><ul><li>Clerk Forms is the source library; tenant Shared Documents is the PDF destination.</li><li>OneDrive for Business is temporary conversion storage only.</li><li>The exported flow contains no create-file action that saves the PDF back to Clerk Forms.</li></ul></div></details></section>
+
+    <section class="section" id="faq-common-issues"><details><summary>FAQ</summary><div class="indent-22 text-black"><div class="faq-list"><details class="faq-item"><summary>What starts the conversion flow?</summary><div><p>A modified item in Clerk Forms starts the SharePoint event trigger; the flow continues only for a configured filename.</p></div></details><details class="faq-item"><summary>Which filenames are configured?</summary><div><p>Phone List.doc, Phone List.docx, foo.docx, and foo.doc.</p></div></details><details class="faq-item"><summary>Where is the PDF published?</summary><div><p>The flow creates the PDF in tenant-root Shared Documents, not in Clerk Forms.</p></div></details><details class="faq-item"><summary>Why is OneDrive involved?</summary><div><p>It provides the temporary file used by the conversion action; the flow deletes that file after publishing the PDF.</p></div></details></div></div></details></section>
+
+    <section class="section" id="issues-needs-review"><details><summary>Issues</summary><div class="indent-22"><h3>Documentation Issues</h3><ul><li><strong>Documentation defect — protected Index:</strong> The preserved Shared Documents row points to a Clerk-site path, while current source identifies the PDF destination as tenant-root Shared Documents. Impact: the Index link and description do not match the implemented destination. Recommended correction stage: update the Index only after explicit approval.</li><li><strong>JSON/HTML discrepancy — supplied narrative:</strong> The supplied narrative says the PDF is also saved to the source library, but the exported flow contains only the tenant-root create-file action. Impact: the narrative overstates implemented behavior. Recommended correction stage: process-owner/source narrative review.</li></ul><h3>Process Issues</h3><ul><li><strong>Known process/system issue — trigger filenames:</strong> The production condition accepts foo.docx and foo.doc in addition to the two Phone List filenames. Impact: unrelated test-named files can enter conversion. Recommended correction stage: process-owner/system review.</li></ul></div></details></section>
+
+</main>
+<!-- Footer date format is mm-dd-yyyy. Remove only terminal duplicate-download suffixes such as (1) immediately before .zip or .html. -->
+<footer>
+  <div>09-17-2026 | Generated with Skill DocGen v7.3.8</div>
+  <div>Phone_List_PDF_Process_Documentation_v7.3.8</div>
+</footer>
+<script>
+/* v7.3.8 canonical support controls */
+(function () {
+  var header = document.querySelector('header[data-documentation-location]');
+  var troubleshoot = document.getElementById('troubleshoot-button');
+  var troubleshootModal = document.getElementById('troubleshootModal');
+  var nitroLink = document.getElementById('openNitroContacts');
+  var nitroModal = document.getElementById('nitroContactsModal');
+  var launch = document.getElementById('troubleshoot-chat-link');
+  function show(modal, closeButton) {
+    if (!modal) return;
+    modal.classList.add('is-open');
+    if (closeButton) closeButton.focus();
+  }
+  function hide(modal, openButton) {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    if (openButton) openButton.focus();
+  }
+  if (troubleshoot) troubleshoot.addEventListener('click', function () {
+    var location = header ? header.getAttribute('data-documentation-location') : '';
+    var processName = header ? header.getAttribute('data-process-name') : '[Process Display Name]';
+    var prompt = 'Use the workflow-process-troubleshooter skill to troubleshoot the ' + processName + ' process. Published Process Documentation location: ' + location + ' Problem: Attach the relevant process files, screenshots, and runtime evidence. [describe expected behavior, actual behavior, affected item or URL, and when it occurred.]';
+    if (launch) launch.href = 'https://chatgpt.com/?q=' + encodeURIComponent(prompt);
+    show(troubleshootModal, document.getElementById('closeTroubleshoot'));
+  });
+  if (nitroLink) nitroLink.addEventListener('click', function () { show(nitroModal, document.getElementById('closeNitroContacts')); });
+  var closeTroubleshoot = document.getElementById('closeTroubleshoot');
+  var cancelTroubleshoot = document.getElementById('troubleshoot-cancel');
+  var closeNitro = document.getElementById('closeNitroContacts');
+  if (closeTroubleshoot) closeTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (cancelTroubleshoot) cancelTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (closeNitro) closeNitro.addEventListener('click', function () { hide(nitroModal, nitroLink); });
+  [troubleshootModal, nitroModal].forEach(function (modal) {
+    if (modal) modal.addEventListener('click', function (event) {
+      if (event.target === modal) hide(modal, modal === troubleshootModal ? troubleshoot : nitroLink);
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    hide(troubleshootModal, troubleshoot);
+    hide(nitroModal, nitroLink);
+  });
+})();
+</script>
+
+</body>
+</html>

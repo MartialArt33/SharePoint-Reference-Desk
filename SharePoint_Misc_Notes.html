@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<script>
+/*
+06-19-2026
+Author: Art Malin / ChatGPT
+Portable root settings for published Reference Desk and CheatSheet files.
+Root-level files use ./; CheatSheet files use ./CheatSheet/.
+*/
+window.CHEATSHEET_ROOT = "./CheatSheet/";
+window.CHEATSHEET_FILE_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
+window.CHEATSHEET_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
+window.SKILLS_URL = window.CHEATSHEET_ROOT + "Dimpy_Skills.html";
+window.SEEDS_URL = window.CHEATSHEET_ROOT + "Dimpy_Seeds.html";
+window.BEHAVIOR_GUIDE_URL = window.CHEATSHEET_ROOT + "Dimpy_Behavior_Guide.html";
+window.SHAREPOINT_REFERENCE_DESK_URL = "./SharePoint_Reference_Desk.html";
+window.SHAREPOINT_MISC_NOTES_URL = "./SharePoint_Misc_Notes.html";
+</script>
+<title>SharePoint Misc Notes</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!--
+VERSION HISTORY
+09-02-2026 - v1.8 - Restore MS Access section and convert published navigation to relative paths.
+08-04-2026 - v1.7 - Update Reference Desk header link to the Procedures folder.
+06-19-2026 - v1.6 - Update MS Access description.
+06-19-2026 - v1.5 - Rename SharePoint mailbox note labels.
+06-19-2026 - v1.4 - Highlight anchored notes and auto-expand Access More Info.
+06-19-2026 - v1.3 - Add direct anchor links for individual misc notes.
+06-19-2026 - v1.2 - Add Access SharePoint linked table note with expandable More Info.
+06-19-2026 - v1.0 - Initial misc notes handoff page.
+-->
+<style>
+:root {
+--bg: #f6f8fb;
+--surface: #ffffff;
+--surface-soft: #f9fbfe;
+--text: #1f1f1f;
+--muted: #5f6b76;
+--border: #dde5ee;
+--accent: #0c5fb0;
+--accent-dark: #083a6e;
+--link: #0c5fb0;
+--font: "Segoe UI", Tahoma, Arial, sans-serif;
+--narrow: "Arial Narrow", "Bahnschrift SemiCondensed", "Segoe UI Semibold", "Segoe UI", Tahoma, Arial, sans-serif;
+--shadow: 0 10px 24px rgba(0,0,0,.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+margin: 0;
+min-height: 100%;
+background: var(--bg);
+color: var(--text);
+font-family: var(--font);
+}
+
+body {
+font-size: 12px;
+line-height: 1.45;
+}
+
+.wrap {
+max-width: 1400px;
+margin: 0 auto;
+padding: 10px 12px 24px;
+}
+
+.topbar {
+justify-content: space-between;
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+align-items: center;
+margin-bottom: 14px;
+background: radial-gradient(900px 220px at 20% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%), linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+border-bottom: 1px solid rgba(255,255,255,.18);
+box-shadow: 0 10px 24px rgba(0,0,0,.25);
+color: #fff;
+padding: 10px 16px;
+border-radius: 10px;
+}
+
+.topbar-left,
+.header-leftwrap,
+.topbar-right {
+display: flex;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.topbar-right {
+margin-left: auto;
+justify-content: flex-end;
+}
+
+.searchbox {
+color: var(--text);
+background: #fff;
+border: 1px solid #ccc;
+border-radius: 4px;
+padding: 6px 8px;
+width: 180px;
+font-family: var(--narrow);
+font-size: 11.5px;
+line-height: 1.25;
+font-weight: 500;
+margin: auto;
+}
+
+.search-hidden { display: none !important; }
+
+.search-hit {
+background: #fff59d;
+color: #000;
+padding: 0 1px;
+border-radius: 2px;
+}
+
+.header-leftwrap { gap: 14px; }
+
+.header-titlewrap {
+display: flex;
+align-items: baseline;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.header-title {
+font-size: 22px;
+font-weight: 700;
+line-height: 1;
+color: #fff;
+letter-spacing: .2px;
+text-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+
+.header-desc {
+margin-top: 2px;
+font-size: 12px;
+color: rgba(255,255,255,.9);
+}
+
+.cheatsheet-topbar {
+display: flex;
+flex-direction: column;
+align-items: stretch;
+gap: 8px;
+}
+
+.cheatsheet-topbar .topbar-main {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+align-items: center;
+width: 100%;
+}
+
+.topbar-links {
+width: 100%;
+font-size: 12px;
+color: rgba(255,255,255,.92);
+line-height: 1.2;
+}
+
+.topbar-links a {
+color: rgba(255,255,255,.96);
+text-decoration: none;
+}
+
+.topbar-links a:hover,
+.topbar-links a:focus { text-decoration: underline; }
+
+.topbar-links .sep {
+color: rgba(255,255,255,.70);
+padding: 0 6px;
+}
+
+.page-intro {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 16px;
+box-shadow: var(--shadow);
+padding: 16px 18px;
+margin-bottom: 16px;
+}
+
+.page-intro h1 {
+margin: 0 0 4px 0;
+font-size: 18px;
+line-height: 1.2;
+color: var(--accent);
+}
+
+.page-intro p {
+margin: 0;
+color: var(--muted);
+font-size: 12.5px;
+}
+
+.notes-board {
+display: grid;
+gap: 12px;
+}
+
+.note-row {
+scroll-margin-top: 12px;
+display: grid;
+grid-template-columns: 150px minmax(0, 1fr);
+gap: 0;
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 14px;
+box-shadow: var(--shadow);
+overflow: hidden;
+}
+
+.note-row:target {
+border-left: 5px solid var(--accent);
+background: #fff8dc;
+box-shadow: 0 0 0 3px rgba(12, 95, 176, .12), var(--shadow);
+}
+
+
+.note-label {
+background: #eef4fb;
+border-right: 1px solid var(--border);
+padding: 12px 14px;
+color: var(--accent-dark);
+font-weight: 700;
+}
+
+.note-label span {
+display: block;
+margin-top: 4px;
+color: var(--muted);
+font-size: 11px;
+font-weight: 600;
+}
+
+.note-body {
+padding: 12px 14px;
+}
+
+.note-body h2 {
+margin: 0 0 6px 0;
+color: var(--accent);
+font-size: 15px;
+line-height: 1.25;
+}
+
+.note-body p {
+margin: 0 0 8px 0;
+color: var(--text);
+font-size: 12.5px;
+}
+
+.note-body ul {
+margin: 0;
+padding-left: 18px;
+color: var(--text);
+}
+
+.note-body li { margin: 3px 0; }
+
+.note-body a {
+color: var(--link);
+font-weight: 700;
+text-decoration: none;
+}
+
+.note-body a:hover,
+.note-body a:focus { text-decoration: underline; }
+
+.more-info {
+margin-top: 10px;
+border-top: 1px solid var(--border);
+padding-top: 8px;
+}
+
+.more-info summary {
+color: var(--link);
+cursor: pointer;
+font-weight: 700;
+}
+
+.more-info summary:hover,
+.more-info summary:focus { text-decoration: underline; }
+
+.more-info-content {
+margin-top: 8px;
+display: grid;
+gap: 10px;
+}
+
+.more-info-content h3 {
+margin: 0 0 4px 0;
+color: var(--accent-dark);
+font-size: 13px;
+line-height: 1.25;
+}
+
+.more-info-content p { margin-bottom: 6px; }
+
+.caution-note {
+border-left: 4px solid #c26a00;
+background: #fff8ed;
+padding: 8px 10px;
+border-radius: 8px;
+}
+
+.header-logo {
+height: 34px;
+width: auto;
+filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+}
+
+footer.topbar {
+margin-top: 16px;
+margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+.note-row { grid-template-columns: 1fr; }
+.note-label { border-right: 0; border-bottom: 1px solid var(--border); }
+.topbar,
+footer.topbar { align-items: flex-start; }
+footer.topbar { flex-direction: column; }
+.topbar-right {
+margin-left: 0;
+justify-content: flex-start;
+}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar cheatsheet-topbar">
+<div class="topbar-main">
+<div class="topbar-left">
+<div class="header-leftwrap">
+<div class="header-titlewrap">
+<div class="header-title">SharePoint Misc Notes</div>
+<div class="header-desc">Small handoff notes, reminders, and useful SharePoint leftovers.</div>
+</div>
+</div>
+</div>
+<div class="topbar-right">
+<input id="pageSearch" class="searchbox" type="search" placeholder="Search page..." />
+</div>
+</div>
+<div class="topbar-links">
+<a href="#" id="navReferenceDesk" target="_top" title="Quick reference page for SharePoint links and Dimpy help pages">SharePoint Reference Desk</a>
+<span class="sep">|</span>
+<a href="#" id="navCheat" target="_top" title="Quick snippets to accomplish specific actions">Cheat Sheet</a>
+<span class="sep">|</span>
+<a href="#" id="navSkills" target="_top" title="Compact reference for what each existing skill is for and when to use it">Skills</a>
+<span class="sep">|</span>
+<a href="#" id="navSeeds" target="_top" title="Short session-starting directive blocks">Seeds</a>
+<span class="sep">|</span>
+<a href="#" id="navBehavior" target="_top" title="Quick guide for tuning Dimpy behavior and guidance placement">Behavior Guide</a>
+<span class="sep">|</span>
+<a href="#" id="navMiscNotes" target="_top" title="Small SharePoint notes and replacement handoff reminders">Misc Notes</a>
+</div>
+</div>
+
+<main aria-label="SharePoint miscellaneous handoff notes">
+<section class="page-intro">
+<h1>Miscellaneous SharePoint Notes</h1>
+<p>Use this page for small but important handoff details that are too useful to lose, but not big enough to deserve their own full procedure. The junk drawer finally gets a label. Civilization advances.</p>
+</section>
+
+<section class="notes-board" aria-label="Miscellaneous notes list">
+<article class="note-row" id="mailbox">
+<div class="note-label">SharePoint Mailbox<span>Monitoring</span></div>
+<div class="note-body">
+<h2>Monitor SharePoint Notice Mailbox</h2>
+<p>The <a href="mailto:SP_Notice@siliconfalls.example">SharePoint Notice &lt;SP_Notice@siliconfalls.example&gt;</a> mailbox is used for mail sent by SharePoint workflows and other SharePoint-related processes.</p>
+<ul>
+<li>Monitor this mailbox for replies to workflow messages.</li>
+<li>Watch for delivery failures, workflow errors, and other general messages sent back to that address.</li>
+<li>It is currently set up as a favorite in Outlook for quick access.</li>
+</ul>
+</div>
+</article>
+
+<article class="note-row" id="access">
+<div class="note-label">MS Access<span>Linked Data</span></div>
+<div class="note-body">
+<h2>Connect MS Access to a SharePoint List or Library</h2>
+<p>Use Microsoft Access to connect directly to SharePoint lists for fast bulk querying, validation, reporting, and record maintenance against live SharePoint data.</p>
+
+<details class="more-info">
+<summary>More Info</summary>
+<div class="more-info-content">
+<section>
+<h3>Steps</h3>
+<ul>
+<li>Open Access.</li>
+<li>Go to <strong>External Data</strong>.</li>
+<li>Select <strong>New Data Source</strong>.</li>
+<li>Choose <strong>From Online Services</strong>.</li>
+<li>Select <strong>SharePoint List</strong>.</li>
+<li>Enter the full SharePoint site URL.</li>
+<li>Choose <strong>Link to the data source by creating a linked table</strong>.</li>
+<li>Select the lists. Include related lists such as lookup fields so Access can maintain relationships.</li>
+<li>Click <strong>OK</strong> to finish the wizard.</li>
+<li>Use <strong>Linked Table Manager</strong> if the connection needs refreshed later.</li>
+</ul>
+</section>
+
+<section>
+<h3>Bulk Changes</h3>
+<ul>
+<li>Linked tables display live SharePoint data.</li>
+<li>Most columns can be updated directly from the Access table.</li>
+<li>Use Select queries to verify target records before changing anything.</li>
+<li>Switch to Update, Append, or Delete queries when ready. Then let ’er rip.</li>
+</ul>
+</section>
+
+<section class="caution-note">
+<h3>Caution</h3>
+<ul>
+<li>This works against live SharePoint data. There is no magic undo button.</li>
+<li>Run the finalized query as a Make Table query first to preserve the target records.</li>
+<li>Join that backup table back to the live linked table by ID if repair is needed.</li>
+<li>For larger work, import a full local backup copy first and name it clearly, such as adding <strong>_Local</strong>.</li>
+</ul>
+</section>
+
+<section>
+<h3>Reference</h3>
+<ul>
+<li><a href="https://www.cdata.com/kb/tech/sharepoint-odbc-access-linked-tables.rst" target="_blank" rel="noreferrer noopener">Create SharePoint linked tables in Microsoft Access</a></li>
+</ul>
+</section>
+</div>
+</details>
+</div>
+</article>
+</section>
+</main>
+
+<footer class="topbar">
+<div class="topbar-left">
+<div class="header-leftwrap">
+
+<div class="header-desc">09-02-2026 Art Malin / ChatGPT - Access section restored; portable navigation.</div>
+</div>
+</div>
+<div class="topbar-right">
+<div class="header-desc">SharePoint_Misc_Notes.html</div>
+</div>
+</footer>
+</div>
+<script>
+/*
+06-19-2026
+Author: Art Malin / ChatGPT
+Filter SharePoint Misc Notes from the header search box and highlight visible search terms.
+*/
+
+// Normalize text for simple case-insensitive matching.
+function NormalizeText(value) {
+return (value || "").toLowerCase();
+}
+
+// Escape user search text before building a regular expression.
+function EscapeRegExp(value) {
+return String(value).split("").map(function (character) {
+return "\\\\^$*+?.()|[]{}-/".indexOf(character) !== -1 ? "\\\\" + character : character;
+}).join("");
+}
+
+// Remove all active search highlights before applying a new search.
+function ClearSearchHighlights() {
+Array.prototype.slice.call(document.querySelectorAll(".search-hit")).forEach(function (hit) {
+var parent = hit.parentNode;
+hit.replaceWith(document.createTextNode(hit.textContent));
+if (parent) parent.normalize();
+});
+}
+
+// Split the search string into highlightable terms.
+function GetSearchTerms(query) {
+return (query || "").split(/\s+/).filter(function (term) {
+return term.length > 0;
+});
+}
+
+// Highlight matching text inside a visible note.
+function HighlightTerms(scope, terms) {
+if (!terms.length || !scope || scope.classList.contains("search-hidden")) return;
+
+var pattern = terms.map(EscapeRegExp).join("|");
+var regex = new RegExp("(" + pattern + ")", "gi");
+var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+acceptNode: function (node) {
+var parent = node.parentElement;
+if (!parent) return NodeFilter.FILTER_REJECT;
+if (parent.closest("script, style, input, button, .search-hit")) return NodeFilter.FILTER_REJECT;
+if (!regex.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+regex.lastIndex = 0;
+return NodeFilter.FILTER_ACCEPT;
+}
+});
+
+var nodes = [];
+while (walker.nextNode()) nodes.push(walker.currentNode);
+
+nodes.forEach(function (node) {
+var text = node.nodeValue;
+var fragment = document.createDocumentFragment();
+var lastIndex = 0;
+regex.lastIndex = 0;
+
+text.replace(regex, function (match, ignored, offset) {
+if (offset > lastIndex) {
+fragment.appendChild(document.createTextNode(text.slice(lastIndex, offset)));
+}
+var mark = document.createElement("span");
+mark.className = "search-hit";
+mark.textContent = match;
+fragment.appendChild(mark);
+lastIndex = offset + match.length;
+return match;
+});
+
+if (lastIndex < text.length) {
+fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+}
+node.parentNode.replaceChild(fragment, node);
+});
+}
+
+// Show matching notes and hide non-matching notes.
+function SetSearchVisibility(query) {
+var notes = Array.prototype.slice.call(document.querySelectorAll(".note-row"));
+ClearSearchHighlights();
+
+notes.forEach(function (note) {
+var noteMatches = !query || NormalizeText(note.textContent).indexOf(query) !== -1;
+note.classList.toggle("search-hidden", !noteMatches);
+});
+
+if (query) {
+var terms = GetSearchTerms(query);
+notes.forEach(function (note) {
+HighlightTerms(note, terms);
+});
+}
+}
+
+// Main execution.
+document.addEventListener("DOMContentLoaded", function () {
+var pageSearch = document.getElementById("pageSearch");
+if (pageSearch) {
+pageSearch.addEventListener("input", function () {
+SetSearchVisibility(NormalizeText(pageSearch.value).trim());
+});
+}
+});
+</script>
+<script>
+/*
+06-19-2026
+Author: Art Malin / ChatGPT
+Wire the Dimpy and SharePoint top navigation links from the configured page URLs.
+*/
+
+// Main execution.
+document.addEventListener("DOMContentLoaded", function () {
+var map = {
+navReferenceDesk: window.SHAREPOINT_REFERENCE_DESK_URL,
+navCheat: window.CHEATSHEET_URL,
+navSkills: window.SKILLS_URL,
+navSeeds: window.SEEDS_URL,
+navBehavior: window.BEHAVIOR_GUIDE_URL,
+navMiscNotes: window.SHAREPOINT_MISC_NOTES_URL
+};
+Object.keys(map).forEach(function (id) {
+var el = document.getElementById(id);
+if (el) el.href = map[id];
+});
+});
+</script>
+<script>
+/*
+06-19-2026
+Author: Art Malin / ChatGPT
+Open targeted note details when a direct anchor link is used.
+*/
+
+// Open the More Info section inside the targeted note when available.
+function OpenTargetedNoteDetails() {
+var hash = window.location.hash;
+if (!hash) return;
+
+var targetNote = document.querySelector(hash);
+if (!targetNote) return;
+
+var details = targetNote.querySelector("details.more-info");
+if (details) details.setAttribute("open", "open");
+}
+
+// Main execution.
+document.addEventListener("DOMContentLoaded", function () {
+OpenTargetedNoteDetails();
+window.addEventListener("hashchange", OpenTargetedNoteDetails);
+});
+</script>
+
+</body>
+</html>

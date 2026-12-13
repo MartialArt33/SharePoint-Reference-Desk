@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>M365 DocGen - Operator Guide</title><link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- UPDATE HISTORY
+09-23-2026 - Added M365 DocGen help card beside Overview.
+09-23-2026 - Changed script-name emphasis to the standard gray code style.
+09-23-2026 - Highlighted scripts and linked the reference table to page search.
+09-23-2026 - Added converter manifest handoff and operator steps.
+-->
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-soft: #f9fbfe;
+    --text: #1f1f1f;
+    --muted: #5f6b76;
+    --border: #dde5ee;
+    --accent: #0c5fb0;
+    --accent-dark: #083a6e;
+    --link: #0c5fb0;
+    --font: "Segoe UI", Tahoma, Arial, sans-serif;
+    --narrow: "Arial Narrow", "Bahnschrift SemiCondensed", "Segoe UI Semibold", "Segoe UI", Tahoma, Arial, sans-serif;
+    --shadow: 0 10px 24px rgba(0,0,0,.08);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+  }
+  body { font-size: 12px; line-height: 1.45; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover, a:focus { text-decoration: underline; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 11.5px; }
+
+  .wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 12px 24px;
+  }
+
+  .topbar {
+    justify-content: space-between;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+    background: radial-gradient(900px 220px at 20% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%), linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+  }
+
+  .guide-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .topbar-main {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+  }
+
+  .topbar-left,
+  .header-leftwrap,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-right {
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+
+  .header-titlewrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: .2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+
+  .header-desc {
+    margin-top: 2px;
+    font-size: 12px;
+    color: rgba(255,255,255,.9);
+  }
+
+  .searchbox {
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 8px;
+    width: 200px;
+    font-family: var(--narrow);
+    font-size: 11.5px;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  .topbar-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    width: 100%;
+    font-size: 12px;
+    color: rgba(255,255,255,.92);
+    line-height: 1.2;
+  }
+
+  .topbar-links a {
+    color: rgba(255,255,255,.96);
+    text-decoration: none;
+  }
+  .topbar-links a:hover,
+  .topbar-links a:focus { text-decoration: underline; }
+  .topbar-links .sep { color: rgba(255,255,255,.70); padding: 0 6px; }
+
+  main { max-width: 1100px; margin: 0 auto; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  .overview-grid > .intro-card { min-width: 0; }
+  .help-card { background: #edf5ff; border-color: #a9c9ed; }
+  .help-card .intro-body { background: #edf5ff; }
+  .help-card .prompt-line { white-space: normal; }
+
+  .intro-card,
+  .steps-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .intro-card h2,
+  .steps-card > h2 {
+    margin: 0;
+    padding: 10px 18px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: .2px;
+  }
+
+  .intro-body {
+    padding: 12px 18px 14px;
+    color: var(--text);
+    font-size: 12.5px;
+  }
+  .intro-body p { margin: 0 0 8px; }
+  .intro-body p:last-child { margin-bottom: 0; }
+
+  .steps-list { padding: 8px 18px 16px; }
+
+  details.step-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    margin: 8px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(8,27,47,.06);
+  }
+
+  details.step-item > summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    padding: 9px 12px;
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    background: #fff;
+  }
+
+  details.step-item > summary::-webkit-details-marker { display: none; }
+  details.step-item > summary::before {
+    content: "▶";
+    display: inline-block;
+    width: 16px;
+    color: var(--accent);
+    font-size: 10px;
+  }
+  details.step-item[open] > summary::before { content: "▼"; }
+
+  .step-number {
+    display: inline-block;
+    min-width: 28px;
+    color: var(--accent);
+  }
+
+  .step-body {
+    padding: 10px 14px 12px 42px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .step-body p { margin: 0 0 8px; }
+  .step-body p:last-child { margin-bottom: 0; }
+  .step-body ul { margin: 4px 0 8px 18px; padding: 0; }
+  .step-body li { margin: 3px 0; }
+
+  .prompt-line,
+  .file-line,
+  .account-line {
+    display: block;
+    margin: 6px 0;
+    padding: 7px 9px;
+    border: 1px solid #cfdced;
+    border-radius: 6px;
+    background: #fff;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11.5px;
+    word-break: break-word;
+  }
+
+  .note {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-left: 4px solid var(--accent);
+    background: #eef5fc;
+    border-radius: 6px;
+  }
+
+  .gotcha {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-left: 4px solid #b45309;
+    background: #fff7ed;
+    border-radius: 6px;
+  }
+
+  .package-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 4px;
+    background: #fff;
+  }
+  .package-table th,
+  .package-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  .package-table th {
+    background: #eaf3ff;
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+
+  .search-hidden { display: none !important; }
+  .search-hit {
+    background: #fff59d;
+    color: #000;
+    padding: 0 1px;
+    border-radius: 2px;
+  }
+
+  .header-logo {
+    height: 34px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  }
+
+  footer.topbar {
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 860px) {
+    .overview-grid { grid-template-columns: 1fr; gap: 0; }
+    .topbar,
+    footer.topbar { align-items: flex-start; }
+    footer.topbar { flex-direction: column; }
+    .topbar-right { margin-left: 0; justify-content: flex-start; }
+    .step-body { padding-left: 14px; }
+    .searchbox { width: 100%; min-width: 220px; }
+  }
+  pre.file-line { white-space: pre-wrap; }
+  mark.script-name {
+    background: #eef1f4;
+    color: #1f1f1f;
+    border: 1px solid #d5dce3;
+    border-radius: 3px;
+    padding: 0 2px;
+    font-weight: 700;
+  }
+  .script-search-button {
+    border: 0;
+    background: transparent;
+    color: var(--link);
+    padding: 0;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .script-search-button:hover, .script-search-button:focus { color: var(--accent-dark); }
+</style></head><body><div class="wrap">
+<header class="topbar guide-topbar"><div class="topbar-main"><div class="topbar-left"><div class="header-leftwrap"><div class="header-titlewrap"><div class="header-title">M365 DocGen — Operator Guide</div><div class="header-desc">Collect deployed M365 evidence, generate documentation, and publish through Process-Root.</div></div></div></div><div class="topbar-right"><input id="pageSearch" class="searchbox" type="search" placeholder="Search page..." aria-label="Search this guide" /></div></div><nav class="topbar-links" aria-label="Guide navigation"><a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Up to IT Reference</a><span class="sep">|</span><a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">SharePoint Reference Desk</a><span class="sep">|</span><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Process Root</a></nav></header>
+<main><div class="overview-grid"><section class="intro-card searchable-section"><h2>Overview</h2><div class="intro-body"><p>Use <strong>M365 DocGen</strong> after converting NITRO/Crow Canyon flows to M365 Power Automate, or after creating a new M365 process. It documents the deployed SharePoint/Microsoft Lists and Power Automate configuration.</p><p>For a conversion, start with the process name, folder, and draft manifest from the NITRO M365 Converter handoff. Verify them against the deployed process, collect fresh evidence, and publish the accepted documentation.</p></div></section><aside class="intro-card help-card searchable-section" aria-label="Help with this guide"><h2>Need help with these steps?</h2><div class="intro-body"><p>If these steps aren't clear, ask Dimpy for clarification. Attach a copy of this HTML file to a new Dimpy chat and paste this prompt:</p><span class="prompt-line">Use the M365 DocGen skill as the primary source for documenting the deployed &lt;Process Name&gt;. This attached HTML is the operator guide. Review the page and help me prepare the current files in the &lt;Process Name&gt; folder. Tell me which files to attach; when the inputs are ready, start the skill in Full Generate mode using the current M365 evidence and the naming instructions in this guide. Guide me through the remaining operator actions as they come up. Ask whether I want a quick list or detailed instructions before we start. Pause after each grouped step for my result or question. If I say “quick list” or “detailed instructions” at any time, switch to that level of detail.</span><p>Remember - Dimpy's your friend! 📎</p></div></aside></div><section class="steps-card"><h2>Documentation and Publishing Steps</h2><div class="steps-list"><details id="step-1" class="step-item searchable-section"><summary><span class="step-number">1.</span>Add the Process-Root shortcut to OneDrive</summary><div class="step-body"><p>Check whether the shortcut already appears in File Explorer.</p><ul><li>If it is missing, open <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Process-Root in SharePoint</a>; go to its parent and select the Process-Root folder.</li><li>Choose <strong>Add shortcut to OneDrive</strong> and locate the folder under <code>%OneDriveCommercial%</code>.</li><li>Wait for OneDrive to finish syncing before working in the folder.</li></ul><p><a href="https://support.microsoft.com/en-us/onedrive/sync/documents-and-library/view-sharepoint-files-in-file-explorer" target="_blank" rel="noopener noreferrer">Microsoft shortcut instructions</a></p></div></details>
+<details id="step-2" class="step-item searchable-section"><summary><span class="step-number">2.</span>Use the converter’s process folder and export the deployed solution</summary><div class="step-body"><p>Use the exact process name and Process Files folder identified by the NITRO M365 Converter handoff.</p><ul><li>If the converter did not establish a folder, create one under <code>Process-Root\Process Files</code> using its deployed M365 process name.</li><li>Export a <strong>fresh unmanaged ZIP</strong> of the deployed solution from <a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">Power Automate Solutions</a>. Save it in that process folder.</li><li>The converter may also return setup instructions (deployment steps), provisioning scripts (SharePoint setup), a solution import ZIP (flow deployment), optional data-copy scripts, formatting JSON, and a candidate-column report. Check its actual package; these are not live evidence for DocGen.</li></ul></div></details>
+<details id="step-3" class="step-item searchable-section"><summary><span class="step-number">3.</span>Complete the converter’s M365 DocGen manifest</summary><div class="step-body"><p>Open <code>process-manifest.json</code> from the converter handoff and save it in the exact process folder.</p><ul><li>Confirm the process display name and folder match the deployed replacement.</li><li>Confirm deployed site/list IDs, list roles, approved configuration rows and fields, and Power Automate environment.</li><li>Fill the <code>zipPath</code> for the fresh unmanaged solution ZIP exported in step 2.</li><li>Resolve any fields the converter marked unknown before running the SharePoint collector.</li></ul><p>This file is the M365 DocGen scope and collection plan. The converter prepopulates it; the operator verifies it against the deployed process.</p></div></details>
+<details id="step-4" class="step-item searchable-section"><summary><span class="step-number">4.</span>Run <mark class="script-name">Export-M365SharePointEvidence.ps1</mark></summary><div class="step-body"><p>Collect read-only SharePoint site, list, form, view, formatting, and permission configuration. Flow definitions come from the unmanaged solution ZIP.</p><ul><li>Open PowerShell 7 with PnP.PowerShell and the normal profile. Work from <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT - Scripts - All Documents</a> through the OneDrive shortcut.</li><li>Replace the folder placeholder with the exact converter folder. Use the actual local shortcut path if it differs.</li></ul><pre class="file-line">$ProcessRoot = Join-Path $env:OneDriveCommercial 'IT - SharePoint Stuff\SharePoint Procedures\Process-Root'
+$ProcessFolder = '&lt;Exact converter process folder&gt;'
+$ProcessPath = Join-Path (Join-Path $ProcessRoot 'Process Files') $ProcessFolder
+Set-Location (Join-Path $ProcessRoot 'Supporting Files\Scripts')
+.\<mark class="script-name">Export-M365SharePointEvidence.ps1</mark> `
+    -ManifestPath (Join-Path $ProcessPath "process-manifest.json") `
+    -OutputDirectory (Join-Path $ProcessPath "extracted_data")</pre><p>Check <code>extracted_data</code> for <code>manifest.json</code>, <code>sharepoint.json</code>, raw evidence, and any reported collection issues.</p></div></details>
+<details id="step-5" class="step-item searchable-section"><summary><span class="step-number">5.</span>Optional: Run <mark class="script-name">Export-M365FlowMetadata.ps1</mark></summary><div class="step-body"><p>Collect current flow state, ownership, and access when the documentation must make those claims. The solution ZIP alone does not establish them.</p><ul><li>Use PowerShell 7 and an account permitted to read Power Platform administrative metadata.</li><li>Keep the variables and script location from step 4; update the exported solution filename below.</li></ul><pre class="file-line">$SolutionZip = Join-Path $ProcessPath "&lt;Fresh solution export filename&gt;.zip"
+.\<mark class="script-name">Export-M365FlowMetadata.ps1</mark> `
+    -EnvironmentName "Default-deadbeef-0000-4000-8000-00000000c0de" `
+    -SolutionZipPath $SolutionZip `
+    -OutputPath (Join-Path $ProcessPath "flow-metadata.json")</pre><p>If this read is unavailable, tell Dimpy which live facts remain unverified.</p></div></details>
+<details id="step-6" class="step-item searchable-section"><summary><span class="step-number">6.</span>Send the current process inputs to Dimpy</summary><div class="step-body"><p>Zip the current process folder and attach the ZIP to Dimpy.</p><ul><li>Include <code>process-manifest.json</code>, the fresh unmanaged solution ZIP, and the complete <code>extracted_data</code> folder.</li><li>Optional: include <code>flow-metadata.json</code> if collected.</li><li>If the process folder contains old result packages, zip a clean copy of only the current inputs.</li></ul><span class="prompt-line">Use the M365 DocGen skill in Full Generate mode.<br>Document the deployed &lt;Process Name&gt; using only the attached current M365 evidence.<br>Published documentation base: https://siliconfallsorg.sharepoint.com/sites/CityHallITDept/SharePoint/SharePoint%20Procedures/Process-Root/Process%20Files.<br>Process folder name: &lt;Exact converter process folder&gt;.<br>Name the validated published HTML &lt;Process_Name&gt;_Process_Documentation.html and return the complete M365 DocGen result ZIP.</span></div></details>
+<details id="step-7" class="step-item searchable-section"><summary><span class="step-number">7.</span>Review Dimpy’s result for the process</summary><div class="step-body"><p>Review the <strong>&lt;Process Name&gt;</strong> page, its links, Index, diagrams, and validation status. Give Dimpy corrections or fresh evidence until the exact returned package validates.</p><p>The published HTML inside the result ZIP must be named <code>&lt;Process_Name&gt;_Process_Documentation.html</code>. This explicitly overrides the M365 DocGen skill’s default filename; ask Dimpy to validate the final package after applying it.</p><table class="package-table"><thead><tr><th>File returned</th><th>Purpose</th></tr></thead><tbody><tr><td>M365 DocGen result ZIP</td><td>Complete validated delivery package.</td></tr><tr><td>Versionless Process Documentation HTML</td><td>Published page with the requested filename.</td></tr><tr><td>Extracted-data ZIP</td><td>Normalized/raw evidence and process model.</td></tr><tr><td>Validation and dependency reports</td><td>Completion checks and unresolved gaps.</td></tr><tr><td>Optional <code>process-context.md</code></td><td>Human-supplied purpose and support guidance.</td></tr></tbody></table></div></details>
+<details id="step-8" class="step-item searchable-section"><summary><span class="step-number">8.</span>Save the accepted result ZIP in the process folder</summary><div class="step-body"><p>Save it in <code>Process-Root\Process Files\&lt;Exact converter process folder&gt;</code>.</p><p>Wait for OneDrive to finish syncing.</p></div></details>
+<details id="step-9" class="step-item searchable-section"><summary><span class="step-number">9.</span>Run <mark class="script-name">ProcessDocs_Publish-Latest</mark> to stage the HTML</summary><div class="step-body"><p>Copy the accepted HTML from the result ZIP into <code>Published_Pages</code>. The publisher can select packages for other process folders, so inspect the full preview.</p><ul><li>Open PowerShell 7 in <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT - Scripts - All Documents</a>.</li><li>Set the filename to the current approved publisher script in that folder.</li><li>Run <code>-WhatIf</code>; confirm the intended result ZIP, HTML name, and every other proposed change.</li><li>Run normally only after the preview matches the intended changes.</li></ul><pre class="file-line">$ProcessRoot = Join-Path $env:OneDriveCommercial 'IT - SharePoint Stuff\SharePoint Procedures\Process-Root'
+Set-Location (Join-Path $ProcessRoot 'Supporting Files\Scripts')
+$PublisherName = Read-Host "Enter the approved <mark class="script-name">ProcessDocs_Publish-Latest</mark> script filename"
+$Publisher = Join-Path (Get-Location) $PublisherName
+&amp; $Publisher -WhatIf
+&amp; $Publisher</pre><p>Verify <code>&lt;Process_Name&gt;_Process_Documentation.html</code> in <code>Process-Root\Published_Pages</code>.</p></div></details>
+<details id="step-10" class="step-item searchable-section"><summary><span class="step-number">10.</span>Update the SharePoint Reference Desk link</summary><div class="step-body"><p>Use the latest <code>SharePoint_Reference_Desk.html</code> from <code>Published_Pages</code> and the accepted documentation filename.</p><ul><li>Give both to Dimpy and use the page maintainer skill when available; otherwise use the SharePoint HTML author and HTML standards skills.</li><li>Save the returned complete HTML back to <code>Published_Pages</code> and wait for OneDrive to sync.</li></ul><span class="prompt-line">Update the attached SharePoint Reference Desk page.<br>Add or update the link for &lt;Process Name&gt; to &lt;Process_Name&gt;_Process_Documentation.html.<br>Preserve all unrelated links, styling, search behavior, and version history.<br>Return the complete updated HTML. Do not publish it.</span></div></details>
+<details id="step-11" class="step-item searchable-section"><summary><span class="step-number">11.</span>Run <mark class="script-name">PublishedPages_Sync-eniac-svr</mark> to publish the pages</summary><div class="step-body"><p>Mirror the complete <code>Published_Pages</code> set to eniac-svr. The normal run removes files found only at the destination.</p><ul><li>Open PowerShell 7 in <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT - Scripts - All Documents</a>.</li><li>Run <code>-WhatIf</code>; review every proposed copy and deletion.</li><li>Run normally if the preview is correct; check the log in the script folder’s <code>Output</code> subfolder.</li><li>Open the <a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">published SRD Reference Desk</a>, follow the process link, and verify the live page.</li></ul><pre class="file-line">$ProcessRoot = Join-Path $env:OneDriveCommercial 'IT - SharePoint Stuff\SharePoint Procedures\Process-Root'
+Set-Location (Join-Path $ProcessRoot 'Supporting Files\Scripts')
+$SyncName = Read-Host "Enter the approved sync script filename"
+$SyncScript = Join-Path (Get-Location) $SyncName
+&amp; $SyncScript -WhatIf
+&amp; $SyncScript</pre></div></details>
+<details id="step-12" class="step-item searchable-section"><summary><span class="step-number">12.</span>Take a break</summary><div class="step-body"><p>You deserve it. The live page and its Reference Desk link have been checked.</p></div></details></div></section><section class="intro-card searchable-section"><h2>File and location reference</h2><div class="intro-body">
+<table class="package-table"><thead><tr><th>Location</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Process-Root in SharePoint</a></td><td>Shared master and OneDrive shortcut source.</td></tr>
+<tr><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Process Files</a></td><td>Current inputs, converter handoff and accepted results.</td></tr>
+<tr><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT - Scripts - All Documents</a></td><td>Operator scripts and their logs.</td></tr>
+<tr><td><a href="index.html" target="_blank" rel="noopener noreferrer">Published_Pages</a></td><td>Deployable HTML and Reference Desk.</td></tr>
+<tr><td><a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">Power Automate Solutions</a></td><td>Fresh unmanaged solution export.</td></tr>
+<tr><td><a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Published SRD Reference Desk</a></td><td>Live site and process links.</td></tr>
+</tbody></table>
+<table class="package-table"><thead><tr><th>Operator script</th><th>Purpose</th><th>Usage</th></tr></thead><tbody>
+<tr><td><button type="button" class="script-search-button" data-script-search="Export-M365SharePointEvidence.ps1"><code>Export-M365SharePointEvidence.ps1</code></button></td><td>Collect SharePoint and list configuration.</td><td>Step 4</td></tr>
+<tr><td><button type="button" class="script-search-button" data-script-search="Export-M365FlowMetadata.ps1"><code>Export-M365FlowMetadata.ps1</code></button></td><td>Read optional live flow metadata.</td><td>Step 5</td></tr>
+<tr><td><button type="button" class="script-search-button" data-script-search="ProcessDocs_Publish-Latest"><code>ProcessDocs_Publish-Latest*.ps1</code></button></td><td>Stage accepted HTML in Published_Pages.</td><td>Step 9</td></tr>
+<tr><td><button type="button" class="script-search-button" data-script-search="PublishedPages_Sync-eniac-svr"><code>PublishedPages_Sync-eniac-svr*.ps1</code></button></td><td>Publish the staged pages to SRD.</td><td>Step 11</td></tr>
+</tbody></table>
+</div></section></main><footer class="topbar"><div class="topbar-left"><div class="header-leftwrap"><div class="header-desc">09-23-2026 | Art Malin / ChatGPT - changed script-name emphasis to gray.</div></div></div><div class="topbar-right"><div class="header-desc">M365_DocGen_Operator_Guide.html</div></div></footer></div><script>
+/*
+  09-23-2026
+  Author: Art Malin / ChatGPT
+  Filter guide sections from the header search box and highlight visible search terms.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  var pageSearch = document.getElementById("pageSearch");
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".searchable-section"));
+
+  function NormalizeText(value) {
+    return (value || "").toLowerCase();
+  }
+
+  function EscapeRegExp(value) {
+    return String(value).split("").map(function (character) {
+      return "\\^$*+?.()|[]{}-/".indexOf(character) !== -1 ? "\\" + character : character;
+    }).join("");
+  }
+
+  function ClearSearchHighlights() {
+    Array.prototype.slice.call(document.querySelectorAll(".search-hit")).forEach(function (hit) {
+      var parent = hit.parentNode;
+      hit.replaceWith(document.createTextNode(hit.textContent));
+      if (parent) parent.normalize();
+    });
+  }
+
+  function GetSearchTerms(query) {
+    return (query || "").split(/\s+/).filter(function (term) {
+      return term.length > 0;
+    });
+  }
+
+  function HighlightTerms(scope, terms) {
+    if (!terms.length || !scope || scope.classList.contains("search-hidden")) return;
+
+    var pattern = terms.map(EscapeRegExp).join("|");
+    var regex = new RegExp("(" + pattern + ")", "gi");
+    var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (parent.closest("script, style, input, button, .search-hit")) return NodeFilter.FILTER_REJECT;
+        if (!regex.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        regex.lastIndex = 0;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      regex.lastIndex = 0;
+
+      text.replace(regex, function (match, ignored, offset) {
+        if (offset > lastIndex) {
+          fragment.appendChild(document.createTextNode(text.slice(lastIndex, offset)));
+        }
+        var mark = document.createElement("span");
+        mark.className = "search-hit";
+        mark.textContent = match;
+        fragment.appendChild(mark);
+        lastIndex = offset + match.length;
+        return match;
+      });
+
+      if (lastIndex < text.length) {
+        fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+      node.parentNode.replaceChild(fragment, node);
+    });
+  }
+
+  function SetSearchVisibility(query) {
+    ClearSearchHighlights();
+
+    sections.forEach(function (section) {
+      var matches = !query || NormalizeText(section.textContent).indexOf(query) !== -1;
+      section.classList.toggle("search-hidden", !matches);
+    });
+
+    if (query) {
+      var terms = GetSearchTerms(query);
+      sections.forEach(function (section) {
+        HighlightTerms(section, terms);
+      });
+    }
+  }
+
+  if (pageSearch) {
+    pageSearch.addEventListener("input", function () {
+      SetSearchVisibility(NormalizeText(pageSearch.value).trim());
+    });
+  }
+
+  /* Find and open the step named by a script reference button. */
+  document.querySelectorAll("[data-script-search]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var query = button.getAttribute("data-script-search") || "";
+      if (!pageSearch) return;
+      pageSearch.value = query;
+      SetSearchVisibility(NormalizeText(query).trim());
+      sections.forEach(function (section) {
+        if (section.matches("details.step-item") && !section.classList.contains("search-hidden")) {
+          section.open = true;
+        }
+      });
+      pageSearch.focus();
+      pageSearch.scrollIntoView({ block: "start" });
+    });
+  });
+});
+</script></body></html>

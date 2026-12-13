@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<!--
+STATUS: WORKING COPY
+VERSION: v4.28
+DATE: 09-29-2026
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+    /*
+      03-25-2026
+      Author: Art Malin / ChatGPT
+      Root folder settings for SharePoint-hosted Dimpy files.
+      Update CHEATSHEET_ROOT once if the folder moves.
+    */
+    window.CHEATSHEET_ROOT = "./";
+window.CHEATSHEET_FILE_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
+window.CHEATSHEET_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
+window.SKILLS_URL = window.CHEATSHEET_ROOT + "Dimpy_Skills.html";
+window.SEEDS_URL = window.CHEATSHEET_ROOT + "Dimpy_Seeds.html";
+window.BEHAVIOR_GUIDE_URL = window.CHEATSHEET_ROOT + "Dimpy_Behavior_Guide.html";
+window.SHAREPOINT_REFERENCE_DESK_URL = "../SharePoint_Reference_Desk.html";
+  </script>
+<title>Dimpy Skills v4.28</title>
+<link href="../Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!--
+Version History (append-only; newest first)
+09-29-2026 — v4.28 — Show the M365 DocGen two-ZIP preparation and documentation workflow.
+09-29-2026 — v4.27 — Show Knowledge Navigator as Hail Mary first in Best Bets.
+09-28-2026 — v4.26 — Set three Best Bets in the requested order.
+09-28-2026 — v4.25 — Add SharePoint Knowledge Navigator.
+09-23-2026 — v4.24 — Update Best Bets order and membership; strengthen M365 DocGen guidance.
+09-23-2026 — v4.23 — Add M365 DocGen and rename DocGen to DocGen Directives.
+09-23-2026 — v4.22 — Route header navigation to published SRD pages.
+09-21-2026 — v4.21 — Refresh NITRO M365 Converter guidance to current v1.6.0 parallel-migration workflow.
+09-14-2026 — v4.20 — Refresh documented update metadata from supplied skill packages.
+09-14-2026 — v4.19 — Restore the established blue-pill format for Best Bet markers.
+09-14-2026 — v4.18 — Add the approved Best Bets group and filter with subtle right-aligned labels.
+09-14-2026 — v4.17 — Add Dimpy Skills Page Maintainer; refresh changed skill entries and add safe search highlighting.
+09-11-2026 — v4.16 — Add DocGen, DocGen Maintainer, and NITRO M365 Converter; refresh current skill guidance.
+08-11-2026 — v4.15 — Rename and feature Workflow Troubleshooter as Best Bet.
+08-11-2026 — v4.14 — Update Skill Location guidance for all skill entries.
+08-11-2026 — v4.13 — Add Workflow Process Troubleshooter and remove Process DocGen.
+08-04-2026 — v4.12 — Update Reference Desk header link to the Procedures folder.
+05-13-2026 — v4.11 — Refresh nine skill entries after skill metadata and description updates.
+05-13-2026 — v4.9 — Align selected skill header right metadata with the detail content edge.
+05-13-2026 — v4.8 — Apply aligned selected skill header layout from template.
+05-13-2026 — v4.7 — Refresh Edit Guardrails, Skills Page Update, and HTML JS Standards entries after skill metadata updates.
+05-13-2026 — v4.6 — Refresh Artifact File Handling skill entry.
+05-13-2026 — v4.5 — Match selected skill header metadata text to detail body style.
+05-13-2026 — v4.4 — Simplify selected skill header metadata line.
+05-13-2026 — v4.3 — Revise selected skill header and add arrow-key navigation.
+05-13-2026 — v4.1 — Refresh Skills Page Update entry after skill rename.
+05-13-2026 — v4.0 — Add selected skill version and updated-date display.
+05-06-2026 — v3.23 — Update header descriptions and navigation links.
+05-06-2026 — v3.22 — Match Cheat Sheet header links, favicon, title, and footer.
+05-06-2026 — v3.21 — Add quick guide info link and tighten card spacing
+05-06-2026 — v3.20 — Rewrite Quick Guide content
+05-05-2026 — v3.19 — Review and update skill categories
+05-05-2026 — v3.18 — Remove page-level scrolling and keep skill panels fixed with internal scrollbars
+05-05-2026 — v3.17 — Make skill panels sticky with independent scrollbars and persistent selected highlighting
+05-05-2026 — v3.16 — Remove right-side best-use label and refine left skill summaries
+05-05-2026 — v3.15 — Clean left list metadata and distinguish right-side description
+05-05-2026 — v3.14 — Swap Skill Location link and internal-name order
+05-05-2026 — v3.13 — Move selected skill title and best-use summary to aligned detail header, remove visible priority, and move internal name to Skill Location
+05-05-2026 — v3.12 — Update skill display names, links, categories, metadata, and quick guide
+05-05-2026 — v3.11 — Add Task Focus Control skill entry
+05-05-2026 — v3.10 — Clarify Skill Location install wording
+05-05-2026 — v3.9 — Enlarge Clippy note and adjust Skill Location spacing
+05-05-2026 — v3.8 — Add Clippy help note spacing under Skill Location
+05-05-2026 — v3.7 — Change Skill Location steps to compact creative bullets
+05-05-2026 — v3.6 — Style Skill Location steps as compact light-blue box
+05-05-2026 — v3.5 — Simplify Skill Location instructions and add Dimpy help note
+05-05-2026 — v3.4 — Add direct skill links and install fallback guidance
+05-05-2026 — v3.3 — Move system skill to end and clarify Skill Location install guidance
+05-05-2026 — v3.2 — Add Reference Desk link, alphabetize skills, and replace Skill Library link with navigation path
+05-04-2026 — v3.1 — Identify system skills in list and detail views
+05-04-2026 — v3.0 — Add expanded guide content for all current skills
+05-04-2026 — v2.7-test — Add expanded HTML JS Standards guide entry
+05-04-2026 — v2.6-test — Add generated DocGen and PowerShell Standards guide entries
+05-04-2026 — v2.5-test — Test expanded Tech Support Triage skill guide entry
+03-31-2026 — v2.4 — Restore footer image and keep footer in normal document flow
+03-31-2026 — v2.3 — Remove full-height layout and internal scroll so footer follows content naturally
+03-26-2026 — v2.1 — Change Skill path display text to Open Skill Library
+03-26-2026 — v2.0 — Update live skill path base, marketing description, and Cheat Sheet link
+03-26-2026 — v1.9 — Updated skill path URLs to chatgpt.com/skills, renamed stable base links, reordered header links, added NITRO and placeholder filter text, and fixed header-only scrolling
+03-26-2026 — v1.8 — Rebuilt the header controls from the last known-good page, restored links and full page rendering, and added Favorites to the category filter
+03-26-2026 — v1.5 — Updated preview block descriptions to use the latest cleaned source-based descriptions
+03-26-2026 — v1.4 — Updated finalized skill names, left-column summaries, and right-column descriptions
+03-26-2026 — v1.3 — Updated left-column Existing Skills descriptions to use generated summaries only
+03-26-2026 — v1.2 — Replaced left-column descriptions with summaries and updated right-column descriptions from revised inventory
+03-26-2026 — v1.1 — Replaced placeholder skill data with real extracted skill inventory and fixed rendering
+03-25-2026 — v1.0 — Initial compact skills reference page
+-->
+<style>
+:root {
+  --bg: #fdfefe;
+  --text: #1f1f1f;
+  --muted: #666;
+  --border: #e2e6ea;
+  --accent: #0078d4;
+  --font: "Segoe UI", Tahoma, Arial, sans-serif;
+  --narrow: "Arial Narrow", "Bahnschrift SemiCondensed", "Segoe UI", Tahoma, Arial, sans-serif;
+  --shadow: 0 2px 6px rgba(0,0,0,.1);
+  --topbar-offset: 0px;
+  --skill-sticky-offset: 0px;
+  --skill-panel-total-height: 65vh;
+}
+* { box-sizing: border-box; }
+html { height: 100%; overflow: hidden; }
+body { height: 100%; overflow: hidden; margin: 0; background: var(--bg); font-family: var(--font); color: var(--text); font-size: 11.5px; line-height: 1.28; }
+.wrap { max-width: 1400px; height: 100vh; margin: 0 auto; padding: 12px; padding-bottom: 12px; display: flex; flex-direction: column; overflow: hidden; }
+.topbar.cheatsheet-topbar { position: relative; z-index: 50; flex-shrink: 0; }
+.page-scroll { padding-top: 10px; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.topbar { justify-content: space-between; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; background: radial-gradient(900px 220px at 20% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%), linear-gradient(180deg, #0c5fb0 0%, #083a6e 100%); border-bottom: 1px solid rgba(255,255,255,.18); box-shadow: 0 10px 24px rgba(0,0,0,.25); color: #fff; padding: 10px 16px; border-radius: 10px; }
+.cheatsheet-topbar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.topbar-main { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; width: 100%; }
+.topbar-left, .header-leftwrap, .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.topbar-right { margin-left: auto; justify-content: flex-end; }
+.header-title { font-size: 22px; font-weight: 700; line-height: 1; color: #fff; letter-spacing: .2px; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.header-desc { margin-top: 2px; font-size: 12px; color: rgba(255,255,255,.88); font-weight: 500; }
+.header-titlewrap { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.header-logo { height: 34px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.topbtn, .searchbox, select { height: 30px; }
+.topbtn { cursor: pointer; padding: 6px 10px; border-radius: 6px; font-family: var(--narrow); font-size: 11.5px; line-height: 1.25; font-weight: 500; background: #0b4f93; color: #fff; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 -1px 0 rgba(0,0,0,.25) inset, 0 2px 0 rgba(0,0,0,.35), 0 6px 12px rgba(0,0,0,.2); }
+.topbtn:hover { filter: brightness(1.08); border-color: rgba(255,255,255,.45); }
+.topbtn:active { transform: translateY(1px); }
+#filterSelect { padding: 4px 8px; font-size: 11px; }
+.quick-guide-row { position: relative; z-index: 45; width: 100%; margin: 0 0 10px 0; flex-shrink: 0; }
+.quick-guide-content { background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 8px 12px; }
+.quick-guide-content[hidden] { display: none !important; }
+.quick-guide-content ul { margin: 0; padding-left: 19px; list-style-position: outside; }
+.quick-guide-content li { margin: 0 0 7px 0; padding-left: 3px; line-height: 1.45; }
+.quick-guide-content li:last-child { margin-bottom: 0; }
+.topbar-links { width: 100%; font-size: 12px; color: rgba(255,255,255,.92); line-height: 1.2; }
+.topbar-links a { color: rgba(255,255,255,.96); text-decoration: none; }
+.topbar-links a:hover, .topbar-links a:focus { text-decoration: underline; }
+.topbar-links .sep { color: rgba(255,255,255,.70); padding: 0 6px; }
+.searchbox { color: var(--text); background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: 6px 8px; width: 190px; font-family: var(--narrow); font-size: 11.5px; }
+.page { padding: 4px 2px 0 2px; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.page section { margin: 0 0 14px 0; }
+.skill-sticky-section { position: relative; z-index: 30; display: grid; grid-template-rows: auto minmax(0,1fr); height: 100%; min-height: 0; overflow: hidden; }
+.page h2 { margin: 0 0 6px 0; font-size: 14px; color: #0c5fb0; }
+.page p, .page li, .page td, .page th { font-size: 12px; line-height: 1.4; }
+.page p { margin: 0 0 8px 0; }
+.page ul { margin: 0; padding-left: 18px; }
+.page ol { margin: 0; padding-left: 22px; }
+.page li { margin: 0 0 5px 0; }
+.page table { width: 100%; border-collapse: collapse; background: #fff; }
+.page th, .page td { padding: 7px 6px; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+.page tr:first-child th, .page tr:first-child td { border-top: none; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.mini-note, .skill-list, .skill-preview { background: #fff; border: 1px solid rgba(226,232,240,.9); border-radius: 10px; padding: 10px 12px; }
+.skill-list, .skill-preview { min-height: 0; overflow-y: auto; }
+.mini-note { background: #f8fbff; border: 1px solid rgba(12,95,176,.18); padding: 8px 12px; }
+.skill-layout { display: grid; grid-template-columns: 310px minmax(0,1fr); gap: 18px; align-items: stretch; min-height: 0; margin-top: 8px; }
+.skill-section-header { display: grid; grid-template-columns: 310px minmax(0,1fr); gap: 18px; align-items: baseline; margin: 0 0 6px 0; background: var(--bg); padding: 0 0 2px 0; }
+.skill-section-header h2 { margin: 0; }
+.skill-detail-header { color: #0c5fb0; font-size: 14px; line-height: 1.2; padding: 0 12px; }
+.skill-detail-header .skill-detail-title { font-weight: 700; }
+.skill-detail-header .skill-detail-best { color: #555; font-size: 12px; font-weight: 500; }
+.skill-detail-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; }
+.skill-detail-line .skill-detail-title { font-weight: 700; min-width: 0; }
+.skill-detail-line .skill-detail-meta { margin-left: auto; color: var(--text); font-family: var(--font); font-size: 12px; font-weight: 400; line-height: 1.4; text-align: right; white-space: nowrap; }
+.skill-location-line { margin: 0 0 6px 0; }
+.skill-location-line .internal-name { color: #aa4a4a; font-family: var(--narrow); font-size: 12.5px; }
+.skill-link { display: block; padding: 7px 0; color: inherit; cursor: pointer; border-bottom: 1px solid rgba(226,232,240,.9); }
+.skill-link:last-child { border-bottom: none; }
+.skill-link.active { background: #f1f7ff; border-left: 3px solid #0c5fb0; padding-left: 8px; margin-left: -8px; border-radius: 6px; }
+.skill-link.active .skill-name { text-decoration: underline; }
+.skill-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; }
+.skill-name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skill-desc { font-size: 12px; color: #666; margin-top: 2px; }
+.best-bet-badge { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.skill-name .best-bet-badge { margin-left: auto; }
+.skill-detail-title .best-bet-badge { margin-left: 8px; vertical-align: middle; }
+.system-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.skill-meta { font-size: 12px; color: #555; margin-top: 4px; }
+.skill-intro-text { margin-top: 0; padding: 7px 9px; background: #f8fbff; border-left: 3px solid #0c5fb0; color: #334f6f; font-style: italic; }
+.preview-block { margin: 0 0 12px 0; }
+.preview-block:last-child { margin-bottom: 0; }
+.mini-title { font-size: 12px; font-weight: 700; color: #0c5fb0; margin: 0 0 4px 0; }
+.path-code, pre, code { margin: 0; font-family: var(--narrow); font-size: 12.5px; white-space: pre-wrap; word-break: break-word; line-height: 1.45; color: #aa4a4a; }
+.ask-preview { background: #fde8e6; border: 1px solid #f2c8c2; border-radius: 8px; padding: 10px 12px; }
+.skill-location-help { margin-top: 14px !important; display: flex; align-items: center; gap: 6px; }
+.skill-location-help .clippy-icon { font-size: 1.8em; line-height: 1; }
+.skill-location-disclaimer { margin-left: auto; color: var(--muted); font-size: 11px; font-style: italic; text-align: right; white-space: nowrap; }
+footer.topbar { margin-top: 10px; flex-shrink: 0; }
+.search-highlight { background: #fff176; color: inherit; padding: 0 .05em; border-radius: 2px; }
+.skill-link.not-published { opacity: .58; }
+.skill-preview.not-published, .skill-detail-header.not-published { opacity: .58; }
+.publication-notice { margin: 4px 0 8px; color: #7a4d00; font-weight: 700; }
+.skill-link .publication-notice { margin: 2px 0 0; font-size: 10.5px; }
+[hidden] { display:none !important; }
+@media (max-width: 900px) { html, body { overflow: auto; height: auto; } .wrap { height: auto; min-height: 100vh; overflow: visible; } .page-scroll, .page, .skill-sticky-section { overflow: visible; height: auto; } .skill-layout, .skill-section-header { grid-template-columns: 1fr; } .skill-list, .skill-preview { max-height: none; overflow-y: visible; } .skill-location-help { align-items: flex-start; flex-wrap: wrap; } .skill-location-disclaimer { flex-basis: 100%; margin-left: calc(1.8em + 6px); text-align: left; white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar cheatsheet-topbar">
+    <div class="topbar-main">
+      <div class="topbar-left"><div class="header-leftwrap"><div class="header-titlewrap"><div class="header-title">Dimpy Skills</div><div class="header-desc">Find the right Dimpy skill and start with a proven workflow.</div></div></div></div>
+      <div class="topbar-right">
+        <input id="pageSearch" class="searchbox" type="search" placeholder="Search skills..." />
+        <select id="filterSelect" class="topbtn" title="Filter skills"><option value="" selected>Filter skills</option><option value="all">All</option><option value="best-bets">Best Bets</option><option value="dimpy">Dimpy</option><option value="it">IT</option><option value="nitro">NITRO</option><option value="published-actions">Published Actions</option><option value="script">Script</option><option value="sharepoint">SharePoint</option><option value="standards">Standards</option><option value="system">System</option><option value="troubleshooting">Troubleshooting</option></select>
+        <button id="quickGuideBtn" class="topbtn" type="button" aria-expanded="false" aria-controls="quickGuideContent">Quick Guide</button>
+      </div>
+    </div>
+    <div class="topbar-links">
+<a href="#" id="navReferenceDesk" target="_top" title="Quick reference page for SharePoint links and Dimpy help pages">SharePoint Reference Desk</a>
+<span class="sep">|</span>
+<a href="#" id="navCheat" target="_top" title="Quick snippets to accomplish specific actions">Cheat Sheet</a>
+<span class="sep">|</span>
+<a href="#" id="navSkills" target="_top" title="Compact reference for what each existing skill is for and when to use it">Skills</a>
+<span class="sep">|</span>
+<a href="#" id="navSeeds" target="_top" title="Short session-starting directive blocks">Seeds</a>
+<span class="sep">|</span>
+<a href="#" id="navBehavior" target="_top" title="Quick guide for tuning Dimpy behavior and guidance placement">Behavior Guide</a>
+</div>
+  </div>
+
+  <div class="page-scroll">
+  <div class="quick-guide-row">
+    <div class="quick-guide-content" id="quickGuideContent" hidden>
+      <section>
+        <p>Skills are like saved workflows for ChatGPT. They save time, keep the steps consistent, and help avoid rebuilding the same instructions over and over. <a href="https://chatgpt.com/?q=Tell+me+about+ChatGPT+skills" target="_blank" rel="noopener">More Info on Dimpy Skills</a></p>
+      </section>
+      <section class="two-col">
+        <div class="mini-note"><h2>Find the right skill</h2><ul><li>Start with a Best Bet or pick the skill that matches the job you need help with.</li><li>Use the filter to narrow the list by recommendation or type of work.</li><li>Use the search box when you know a keyword, tool, or topic.</li></ul></div>
+        <div class="mini-note"><h2>Use the detail pane</h2><ul><li>The detail pane explains what the selected skill does and how to use it.</li><li>Check what files, links, or details are needed before you start.</li><li>Use the kickoff prompt to begin, then review the output and follow-up steps.</li></ul></div>
+        <div class="mini-note"><h2>Open or install</h2><ul><li>Skill Location at the bottom of each entry includes a direct link to the shared workspace skill.</li><li>If the link opens the skill, install or enable it if prompted.</li><li>If the skill is unavailable, ask Dimpy or a workspace administrator for the current location or access.</li></ul></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="page"><section class="skill-sticky-section"><div class="skill-section-header"><h2>Select skill below</h2><div class="skill-detail-header" id="skillDetailHeader">Select a skill.</div></div><div class="skill-layout"><div class="skill-list" id="msSkillList"></div><div class="skill-preview" id="msSkillPreview">Select a skill on the left.</div></div></section></div>
+  </div>
+
+  <footer class="topbar"><div class="topbar-left"><div class="header-leftwrap"><div class="header-desc">09-29-2026 Art Malin / ChatGPT - mark Knowledge Navigator as Hail Mary.</div></div></div><div class="topbar-right"><div class="header-desc">Dimpy_Skills_v4.27.html</div></div></footer>
+</div>
+
+<script type="application/json" id="SkillData">{"skills":[{"name":"artifact-versioning","label":"Artifact Versioning","summary":"Apply version bumps, filenames, and append-only history consistently.","description":"Artifact Versioning helps users keep modified files traceable with consistent version bumps, filenames, and history entries. Use this skill when editing scripts, HTML, documents, or other artifacts that need a clear version record before being returned or published.","source_path":"artifact-versioning/SKILL.md","path":"https://chatgpt.com/?skill_id=69b88b920b30819196b23e0dc6156819","example":"Use the File Versioning skill to bump the version and update the history for this modified file.","categories":["Script","Standards"],"opening_summary":"This skill is used to keep artifact versions and version history consistent. Use it whenever an existing file is changed and the update should be traceable with a bumped version, updated filename or title references, and a newest-first history entry.","what_needed":["The file being modified.","The current version number or existing version history block, if present.","A concise description of the change.","Any required filename pattern or existing naming convention to preserve."],"kickoff_prompt":"Use the Artifact Versioning skill to bump the version and update the history for this modified file.","outputs":["An updated file with the version bumped.","A newest-first version history entry.","Updated in-file version references when needed."],"steps_after":"Use the returned versioned file as the new authoritative copy and keep the version history append-only.","gotchas":["Every modification gets a version bump, even small same-day edits.","Do not invent earlier history when the file has no existing history block.","Preserve the existing compatible history style.","Do not make unrelated edits while applying version updates."],"title":"Artifact Versioning","internal_name":"artifact-versioning","skill_url":"https://chatgpt.com/?skill_id=69b88b920b30819196b23e0dc6156819","best_used_for":"Version bumps and append-only history","skill_updated":"05/13/2026"},{"name":"cheatsheet-cards-maintainer","label":"Cheat Sheet Cards Maintainer","summary":"Maintain and validate the authoritative Cheat Sheet card data.","description":"Maintain SharePoint-hosted Cheat Sheet card data in the authoritative cards-data.txt file. Use it to add, update, delete, validate, merge, reorder, or apply explicitly scoped mass updates while preserving the renderer-aware schema and physical sort order.","source_path":"cheatsheet-cards-maintainer/SKILL.md","path":"https://chatgpt.com/?skill_id=69c19dfba6ec8191913ab0b8e0a70824","example":"Use the Cheat Sheet Cards skill to add or update Cheat Sheet card data.","categories":["Dimpy","IT","Published Actions","SharePoint"],"opening_summary":"This skill updates the authoritative data behind the ChatGPT Cheat Sheet. Use it to add, change, delete, validate, reorder, merge, or clean up cards while preserving the renderer-aware schema, approved topics, filtered one-line structures, and physical sort order.","what_needed_intro":"Provide the current authoritative card data and the exact card change requested.","what_needed":["The latest authoritative cards-data.txt file.","The target card title or id, or the exact new card content to add.","The requested operation: add, update, delete, validate, merge, reorder, or approved mass update.","ChatGPT_CheatSheet.html only if the requested data change needs matching renderer support.","Explicit scope for a mass update, including target set, fields, rule, and overwrite behavior."],"kickoff_prompt":"Use the Cheat Sheet card maintainer skill to update this cards-data.txt file with the following card change.","outputs":["One complete UTF-8 file named cards-data.txt.","Exact validation findings when schema or renderer-dependent issues are present.","A required notice to copy the same returned content over both SharePoint cards-data.txt and cards-data.js."],"steps_after":"Copy the returned cards-data.txt over both SharePoint cards-data.txt and cards-data.js, then test the Cheat Sheet page.","gotchas":["cards-data.txt is authoritative; do not edit ChatGPT_CheatSheet.html unless explicitly requested.","Return one complete file named cards-data.txt; the same content is copied to cards-data.js.","Keep id exactly equal to title and preserve the approved topics values.","Preserve directiveItems and directiveDisplay for filtered one-line cards; do not flatten them into directives.","Keep the physical file order sorted by tier, sortOrder, and title.","Stop when a requested data structure needs renderer support that was not included in scope."],"title":"Cheat Sheet Cards Maintainer","internal_name":"cheatsheet-cards-maintainer","skill_url":"https://chatgpt.com/?skill_id=69c19dfba6ec8191913ab0b8e0a70824","best_used_for":"Maintaining Cheat Sheet card data","skill_updated":"05/13/2026"},{"name":"common-artifact-guardrails","label":"Common Artifact Guardrails","summary":"Keep artifact edits controlled, clean, and inside approved scope.","description":"Keep artifact edits controlled and within approved scope by verifying the authoritative source, allowed changes, dependencies, clean replacement or removal behavior, versioning needs, and applicable artifact standards before editing.","source_path":"common-artifact-guardrails/SKILL.md","path":"https://chatgpt.com/?skill_id=69b88b9b41148191ac19ae250e2ce839","example":"Use the Edit Guardrails skill and make only the following approved change to this file.","categories":["Dimpy","Script","Standards"],"opening_summary":"Use this skill before creating or changing an artifact when scope control matters. It identifies the authoritative source and approved change area, prevents unrelated cleanup, and removes superseded material cleanly within scope instead of stacking another patch on top.","what_needed":["The most recently provided, downloaded, or patched authoritative artifact.","The exact requested change and sections allowed to change.","The old block, function, selector, content section, or behavior being replaced or removed.","Any names, IDs, selectors, links, layout, interfaces, or related behavior that must remain stable.","Whether the output is a test copy or the new authoritative file."],"kickoff_prompt":"Use the Common Artifact Guardrails skill and make only the following approved change to this file.","outputs":["A controlled update limited to the approved scope.","Superseded code or content removed cleanly within that scope.","Validation that unrelated structure and behavior remain unchanged.","A clear stop or question when the requested scope cannot be applied safely."],"steps_after":"Review the returned file against the requested scope before accepting it as the new working copy.","gotchas":["Treat the most recently provided, downloaded, or patched file as authoritative.","Do not add unrelated cleanup, redesign, renaming, refactoring, or convenience changes.","Check callers, handlers, imports, selectors, links, IDs, and related dependencies before removing anything.","Remove superseded material within the approved scope instead of leaving duplicate, disabled, fallback, or backup versions behind.","Use the matching versioning, file-handling, PowerShell, or HTML standards skill when applicable."],"title":"Common Artifact Guardrails","internal_name":"common-artifact-guardrails","skill_url":"https://chatgpt.com/?skill_id=69b88b9b41148191ac19ae250e2ce839","best_used_for":"Scope control and clean artifact changes","skill_version":"v1.1","skill_updated":"06/18/2026"},{"name":"dimpy-skills-page-maintainer","label":"Dimpy Skills Page Maintainer","summary":"Reconcile and maintain the Dimpy Skills page, including Best Bets.","description":"Create, summarize, validate, and incrementally update Dimpy Skills HTML entries from authoritative inventories and current skill packages while preserving the established design, publication status, search behavior, and approved Best Bets.","source_path":"dimpy-skills-page-maintainer/SKILL.md","example":"Use the Dimpy Skills Page Maintainer skill to reconcile this page with the complete Workspace Admin Skills inventory.","categories":["Dimpy","IT","SharePoint"],"opening_summary":"Use this skill to add or refresh skill entries, reconcile publication status, standardize version and published-date metadata, maintain search highlighting, and preserve the approved Best Bets without redesigning the Dimpy Skills page.","what_needed_intro":"Provide the current page and enough source authority for the requested comparison.","what_needed":["The current authoritative Dimpy_Skills.html file.","For a workspace-wide publication audit, a complete Workspace Admin - Skills inventory showing every row and its Updated date.","Readable current SKILL.md files, accessible installed skills, or exported skill packages for the entries being reviewed.","The exact update scope, including whether the output is a test copy or authoritative revision."],"kickoff_prompt":"Use the Dimpy Skills Page Maintainer skill to reconcile this Dimpy Skills page with the complete Workspace Admin Skills inventory.","outputs":["A complete validated UTF-8 Dimpy Skills HTML file when a page update is requested.","Added or refreshed source-supported skill entries without unrelated page redesign.","A validation report identifying current, missing, stale, unsupported, duplicate, inaccessible, and retained unpublished entries as applicable."],"steps_after":"Open the returned test copy, verify updated entries and search behavior, then publish or replace the SharePoint copy only after approval.","gotchas":["Use a complete Workspace Admin Skills inventory—not the per-chat catalog—to establish publication status and published Updated dates.","Read each current SKILL.md before changing its entry; do not infer content from filenames, memory, or stale page text.","Do not delete entries absent from an inventory; retain and mark them only after confirming the inventory is complete.","Do not invent missing versions, dates, URLs, inputs, outputs, or operational requirements.","Stop on malformed skill data, conflicting version markers, unreadable required sources, or failed validation.","Best Bets are an explicit editorial list; do not infer them from categories, invocation counts, or supporting-skill relationships.","Best Bet markers use the established compact blue pill with white text in both the skill list and detail heading."],"title":"Dimpy Skills Page Maintainer","internal_name":"dimpy-skills-page-maintainer","best_used_for":"Maintaining the Dimpy Skills reference page","skill_version":"v1.2.1","skill_updated":"09/14/2026"},{"name":"docgen-directives","label":"DocGen Directives","summary":"Create, refresh, validate, and package process documentation using the approved DocGen directives.","description":"Run City of Silicon Falls DocGen process-documentation workflows for SharePoint, Crow Canyon/NITRO, Power Automate, and related process artifacts. Use it to create, refresh, validate, or surgically update process documentation; run Narrative Refresh; process one or multiple processes serially; preserve protected Index content; maintain overlays and narratives; package final DocGen result ZIPs; and follow the approved Published_Pages and SRD synchronization workflow.","source_path":"docgen-directives/SKILL.md","path":"https://chatgpt.com/?skill_id=6a7cd15b41648191aa5af4451fa67fa1","example":"Use the DocGen Directives skill to run a Full Refresh for this process using the attached current documentation and source files.","categories":["IT","NITRO","SharePoint"],"opening_summary":"This skill runs the approved City of Silicon Falls DocGen process-documentation workflow. Use it for full or section-specific refreshes, Narrative work, source preparation, serial batches, validated packaging, and the documented Published_Pages/SRD workflow while preserving protected content and process-specific evidence boundaries.","what_needed_intro":"Provide one complete process group, or multiple clearly pairable process groups for a serial batch.","what_needed":["The current process documentation HTML when updating an existing process.","The authoritative source ZIP and extracted-data ZIP when available.","The current Overlay and Narrative candidates when available.","The requested DocGen operation, named section, or legacy mode.","Any new current-run narrative or approved change instructions."],"kickoff_prompt":"Use the DocGen Directives skill to run a Full Refresh - Existing Process - Preserve Index on this process group. Use only the attached process files as process-specific authority.","outputs":["One validated process results ZIP for each completed process.","A versionless published documentation HTML file inside each results package.","Final source-supported Overlay and Narrative files.","Applicable extracted data and validation reports.","For batches, a final batch report and combined ZIP after all process groups are attempted."],"steps_after":"Review the returned process package and validation result. After acceptance, use the documented operator-run publishing workflow to place the versionless HTML and supporting files in their approved locations.","gotchas":["Keep process groups isolated; never borrow evidence, versions, overlays, narratives, or decisions between processes.","Preserve Overview and Index exactly when the selected operation protects them.","Do not change List Relationships without source evidence.","Skill release and process-output version are separate version streams; the active Runtime is the minimum successful output version.","Normal DocGen execution returns files only; it does not automatically publish or synchronize them."],"title":"DocGen Directives","internal_name":"docgen-directives","skill_url":"https://chatgpt.com/?skill_id=6a7cd15b41648191aa5af4451fa67fa1","best_used_for":"Process documentation generation, refresh, and publishing workflow guidance","skill_version":"v7.3.8","skill_updated":"09/23/2026"},{"name":"docgen-maintainer","label":"DocGen Maintainer","summary":"Maintain and release DocGen without scope drift.","description":"Maintain and release the City of Silicon Falls DocGen skill. Use it to update Runtime or Maintainer workflows, controls, templates, scripts, version metadata, regression cases, or packaging while preserving accepted behavior outside the approved change.","source_path":"docgen-maintainer/SKILL.md","path":"https://chatgpt.com/?skill_id=6a7cd7fb0ac48191988b5137c527a360","example":"Use the DocGen Maintainer skill to update the DocGen Runtime with this approved change and run the required regression tests.","categories":["Dimpy","IT","NITRO","Standards"],"opening_summary":"This skill maintains and releases DocGen itself. Use it when changing the Runtime or Maintainer package, approved behavior, templates, bundled scripts, release metadata, validators, regression cases, or packaging—not for ordinary process-document generation.","what_needed_intro":"Define the exact release goal before changing either DocGen package.","what_needed":["The newest explicitly accepted DocGen skill package supplied for maintenance.","The exact approved change and the files or resources allowed to change.","Any current defect evidence, accepted comparison output, or regression case.","Unresolved decisions that could change the implementation.","Byte-exact locked script copies when a bundled PowerShell asset must be replaced."],"kickoff_prompt":"Use the DocGen Maintainer skill to update the current DocGen Runtime for this approved change. Preserve all unrelated behavior and validate the complete release.","outputs":["Complete updated Runtime and/or Maintainer skill packages within the approved scope.","Updated release and version metadata.","Validator and regression-test results.","A packaged release only after the required checks pass."],"steps_after":"Review the release scope and test evidence, install the returned package, then run a real representative DocGen job before treating the release as production-ready.","gotchas":["Use DocGen—not DocGen Maintainer—for ordinary process-document generation.","Obtain approval for the exact release goal and scope before making changes.","Never reconstruct current behavior or locked scripts from chat memory, summaries, or snippets.","Every accepted modification requires a DocGen skill release bump.","Do not claim parity or test success without validator and regression evidence."],"title":"DocGen Maintainer","internal_name":"docgen-maintainer","skill_url":"https://chatgpt.com/?skill_id=6a7cd7fb0ac48191988b5137c527a360","best_used_for":"Maintaining and releasing DocGen","skill_version":"v7.3.5"},{"name":"artifact-file-handling","label":"File Output","summary":"Create complete downloadable files with clean UTF-8 output.","description":"create and return complete downloadable files with consistent handling for missing inputs, encoding, and output format. use when a task needs a new or updated artifact, a clean utf-8 file, a download link, or copy-paste-ready content instead of patch fragments.","source_path":"artifact-file-handling/SKILL.md","path":"https://chatgpt.com/?skill_id=69b88b83653c8191b873f87089fa2dc2","example":"Use the File Output skill to create a complete downloadable file from this content.","categories":["Script","Standards"],"opening_summary":"This skill is used to create, update, and return complete files cleanly. Use it when a task needs a downloadable artifact, UTF-8 output, clear handling of missing inputs, or copy-paste-ready content instead of fragments or patch instructions.","what_needed":["The file to update, or enough content and requirements to create a new file.","The intended filename and file type when it matters.","Any required paths, parameters, or source inputs needed to produce the file.","Confirmation if required inputs are missing or assumptions would affect the output."],"kickoff_prompt":"Use the File Handling skill to create a complete downloadable file from this content.","outputs":["A complete UTF-8 file.","A download link using the filename as the link text.","Copy-paste-ready content when a downloadable file is not needed."],"steps_after":"Download the returned file, review it, and place it in the target location or workflow.","gotchas":["Do not return patch fragments unless the user explicitly asks for a patch.","Stop when required inputs are missing and safe assumptions cannot be made.","Pair with versioning when modifying an existing artifact.","Avoid canvas unless the user explicitly asks for it."],"title":"File Output","internal_name":"artifact-file-handling","skill_url":"https://chatgpt.com/?skill_id=69b88b83653c8191b873f87089fa2dc2","best_used_for":"File creation and download handling","skill_version":"v1.0","skill_updated":"05/13/2026"},{"name":"html-js-standards","label":"HTML JS Standards","summary":"Keep standalone HTML and embedded JavaScript clean and maintainable.","description":"HTML JS Standards helps create and maintain clean standalone HTML and embedded JavaScript. Use it when building or editing SharePoint-hosted pages, HTML artifacts, or email-safe HTML that needs valid structure, semantic layout, versioning, and organized script behavior.","source_path":"html-js-standards/SKILL.md","path":"https://chatgpt.com/?skill_id=69b88ba4e7a4819191dcd293d0d353cf","example":"Use the HTML/JS Standards skill to review and clean up this HTML file.","categories":["Script","Standards"],"opening_summary":"This skill is used to keep standalone HTML pages and embedded JavaScript clean, valid, and maintainable. Use it when creating or editing SharePoint-hosted pages, HTML artifacts, or email-safe HTML that needs predictable structure and organized script behavior.","what_needed":["The HTML file to create or update, or a clear description of the page you need.","Any required page title, description, filename, or versioning expectations.","Details about the JavaScript behavior needed, if the page requires embedded scripting.","Confirmation of whether the page is a normal standalone page or email-safe HTML.","Any existing structure, selectors, or behavior that must be preserved."],"kickoff_prompt":"Use the HTML JS Standards skill to review and update this HTML file.","outputs":["A complete valid HTML5 file or updated HTML artifact.","Embedded JavaScript organized with clear script structure when JavaScript is needed.","Brief notes about assumptions or important structure decisions when helpful."],"steps_after":"Open the file locally or in the intended SharePoint location to confirm the layout and JavaScript behavior still work as expected.","gotchas":["Do not add JavaScript unless the page actually needs it.","Preserve existing structure and selectors when updating a working page.","Use tables only for tabular data.","Match the HTML title to the versioned filename when versioning applies.","Keep executable JavaScript logic organized instead of scattering it through the page."],"title":"HTML JS Standards","internal_name":"html-js-standards","skill_url":"https://chatgpt.com/?skill_id=69b88ba4e7a4819191dcd293d0d353cf","best_used_for":"HTML and embedded JavaScript standards","skill_updated":"05/13/2026"},{"name":"memory-audit","label":"Memory Audit","summary":"Audit memory, seeds, cards, prompts, and skills for overlap and clutter.","description":"Memory Audit helps users clean up saved instructions, prompts, seeds, cards, and skills by finding duplicates, contradictions, clutter, and misplaced content. Use this skill when reviewing uploaded prompt assets and deciding what to keep, merge, split, remove, or move into memory, seeds, cards, or skills.","source_path":"memory-audit/SKILL.md","path":"https://chatgpt.com/?skill_id=69b9a7f108488191b171a11cae05f4d2","example":"Use the Memory Cleanup skill to review these memory, seed, card, and skill files for cleanup recommendations.","categories":["Dimpy"],"opening_summary":"This skill is used to review Dimpy memory-related content and reduce clutter. Use it when permanent memory, seeds, cards, prompt files, or skills have grown messy and you need clear recommendations about what to keep, merge, remove, split, or move somewhere better.","what_needed_intro":"Provide the files or text that should be audited.","what_needed":["Permanent memory exports or copied memory text.","Seed files, prompt files, or card data that should be reviewed.","Existing skill files if the audit needs to compare skills against memory or seeds.","Any known concern, such as duplicates, contradictions, bloat, or unclear categories."],"kickoff_prompt":"Use the Memory Audit skill to review these memory, seed, card, prompt, and skill files for cleanup recommendations.","outputs":["Candidates to keep.","Candidates to merge or remove.","Candidates to recategorize as memory, seed, skill, or discard.","Recommended cleaned-up target structure."],"steps_after":"Review the recommendations, decide which changes to accept, then apply updates to the source memory, seed, card, or skill files one group at a time.","gotchas":["Use uploaded files as the source of truth.","Do not ask it to invent hidden memory or audit sources that were not provided.","The goal is fewer, stronger prompt assets, not more categories for their own sake.","Ask for recommendations first; do not delete or rewrite source material until you approve the changes."],"title":"Memory Audit","internal_name":"memory-audit","skill_url":"https://chatgpt.com/?skill_id=69b9a7f108488191b171a11cae05f4d2","best_used_for":"Memory and prompt-asset cleanup","skill_updated":"05/13/2026"},{"name":"nitro-m365-converter","label":"NITRO M365 Converter","summary":"Convert NITRO/Crow Canyon processes to a parallel Microsoft 365 replacement.","description":"Convert NITRO/Crow Canyon processes to Microsoft 365 Government using a preserve-first parallel migration. The skill analyzes DocGen and source evidence, duplicates SharePoint configuration, converts forms/workflows/custom actions to native SharePoint and Power Automate where practical, validates dependencies, and supports testing and cutover while existing in-flight items remain in NITRO.","source_path":"nitro-m365-converter/SKILL.md","path":"https://chatgpt.com/?skill_id=6aa1f1d63fb08191a700bae4242ae0ee","example":"Use the NITRO M365 Converter skill to convert this process using the attached DocGen extracted_data ZIP and original NITRO source ZIP.","categories":["IT","NITRO","SharePoint"],"opening_summary":"Use this skill to migrate a NITRO/Crow Canyon process to a parallel Microsoft 365 implementation. It preserves source behavior and list definitions, creates M365-suffixed replacement objects, converts automation to native SharePoint and Power Automate where practical, validates field and flow dependencies, and supports divide-and-conquer testing and parallel cutover.","what_needed_intro":"Start with the strongest available process evidence.","what_needed":["The DocGen extracted_data ZIP as the primary source when available.","The original NITRO source ZIP when the extracted data does not establish required behavior.","Overlay, Narrative, or Process Documentation when additional business context is needed.","Any process-specific decisions or values that cannot be derived from the submitted evidence."],"kickoff_prompt":"Use the NITRO M365 Converter skill to convert this process. Use the attached source files and ask before guessing about any unclear behavior, mapping, naming, or data-copy decision.","outputs":["A conversion package with the SharePoint provisioning script and process-specific setup instructions.","A Power Automate solution/package and supporting SharePoint form, view, JSON, or configuration artifacts when needed.","A referenced-column and behavior mapping with validation of dependencies and required replacement behavior.","A report of potentially unnecessary columns that are candidates for review only and are not removed automatically.","Testing guidance, validation results, and clearly identified unresolved blockers or decisions."],"steps_after":"Provision the parallel M365 lists, import the Power Automate solution, complete the user-facing forms and configuration, then test the process end to end. Keep existing/in-flight items in NITRO and cut new items over to M365 only after acceptance.","gotchas":["The default deployment is parallel: existing/in-flight items finish in NITRO while new items use the M365 replacement after cutover.","Duplicated list display names use \u003cOriginal List Display Name> M365; new list internal names remove spaces/encoded characters and end in M365.","Preserve complete list definitions, including views, JSON, lookups, permissions, validation, indexes, content types, and lookup delete behavior.","Referenced columns cannot be classified as unnecessary; the skill inventories and preserves the behavior they support.","Use divide-and-conquer testing and batch non-stopping defects rather than repeatedly rebuilding for one cosmetic issue at a time.","Do not retire the NITRO process until the M365 replacement is tested and accepted."],"title":"NITRO M365 Converter","internal_name":"nitro-m365-converter","skill_url":"https://chatgpt.com/?skill_id=6aa1f1d63fb08191a700bae4242ae0ee","best_used_for":"Parallel migration of NITRO processes to Microsoft 365","is_best_bet":true,"skill_version":"v1.6.0"},{"name":"powershell-standards","label":"PowerShell Standards","summary":"Create or clean up production-safe PowerShell scripts.","description":"Apply consistent PowerShell structure, headers, configuration placement, current command syntax, operational safety, performance, and idempotence. For Silicon Falls SharePoint scripts, use the profile-based PnP.PowerShell connection standard.","source_path":"powershell-standards/SKILL.md","path":"https://chatgpt.com/?skill_id=69b88baaf45c819186894593fd8dc66b","example":"Use the PowerShell Standards skill to clean up this script and make it production-safe.","categories":["Script","Standards"],"opening_summary":"Use this skill to create or revise maintainable, production-safe PowerShell. It standardizes script layout, configuration, service connections, functions, main execution, current command usage, and repeat-safe behavior.","what_needed":["An existing PowerShell script, or a clear description of the script to create.","Configuration values and target details that the script must use.","For Silicon Falls SharePoint scripts, the site name; TenantURL, AdminURL, TenantId, and ClientID are expected from the PowerShell profile.","Errors, observed behavior, or version constraints when troubleshooting.","Explicit approval before destructive, overwrite, delete, or bulk-modifying operations."],"kickoff_prompt":"Use the PowerShell Standards skill to clean up this script and make it production-safe.","outputs":["A complete PowerShell script with the applicable header and Global Variables block.","A clear structure for settings, imports, service connections, functions, and main execution.","Current supported commands, production-safety checks, and repeat-safe behavior when practical.","Brief assumptions and validation guidance."],"steps_after":"Review the global variables and target settings, test with read-only behavior first when possible, then run against production only after confirming the target and impact.","gotchas":["Treat the environment as production unless told otherwise.","For Silicon Falls SharePoint scripts, set SiteName, build SiteURL from TenantURL, and connect interactively with ClientID from the profile.","Do not hard-code or re-derive Silicon Falls tenant URLs, tenant IDs, or client IDs unless explicitly instructed.","Verify current documentation when module syntax, parameters, or authentication behavior may have changed.","Keep service connections outside loops and executable logic in the main execution block.","Check for existing resources and current state before creating or modifying them."],"skill_url":"https://chatgpt.com/?skill_id=69b88baaf45c819186894593fd8dc66b","title":"PowerShell Standards","internal_name":"powershell-standards","best_used_for":"Structured, production-safe PowerShell","skill_updated":"05/13/2026"},{"name":"sharepoint-dev","label":"Sharepoint Dev","summary":"Build or troubleshoot SharePoint Online and PnP scripts.","description":"SharePoint Dev helps users build and troubleshoot SharePoint Online and PnP.PowerShell solutions from tasks, scripts, errors, or site/list details. Use this skill when you need a practical SharePoint script, fix, or troubleshooting path with clear assumptions and production-aware guidance.","source_path":"sharepoint-dev/SKILL.md","path":"https://chatgpt.com/?skill_id=69b9a76d86188191875d4f91d861e82e","example":"Use the SharePoint Scripts skill to build or troubleshoot this SharePoint Online script.","categories":["SharePoint","Script","Troubleshooting"],"opening_summary":"This skill is used to build or troubleshoot SharePoint Online scripting solutions. Use it when you need a practical PnP.PowerShell or SharePoint-focused answer based on a task, script, error, site or list details, and production-safety constraints.","what_needed_intro":"Provide the SharePoint target and the specific task or issue.","what_needed":["The SharePoint task to perform or the exact error to fix.","Site, list, library, or other target identifiers when relevant.","The authoritative existing script when one is being modified or debugged.","Error messages, current behavior, and constraints that affect the solution.","Explicit confirmation before destructive or bulk-modifying operations."],"kickoff_prompt":"Use the SharePoint Dev skill to build or troubleshoot this SharePoint Online script.","outputs":["A working PnP.PowerShell script, command sequence, or SharePoint configuration path.","Brief notes describing the solution and its assumptions.","The smallest useful validation step."],"steps_after":"Run the validation step first, then apply the solution to production only after confirming the target and impact.","gotchas":["Treat the environment as production unless told otherwise.","Prefer PnP.PowerShell for SharePoint Online unless another method is explicitly required.","For Silicon Falls, use TenantURL and ClientID from the profile, set SiteName, build SiteURL, and connect with Connect-PnPOnline -Url $SiteURL -Interactive -ClientId $ClientID.","Do not refactor unrelated parts of an authoritative script.","Prefer read-only or low-risk approaches when the request is ambiguous.","Ask only for the next input that blocks a safe solution."],"title":"Sharepoint Dev","internal_name":"sharepoint-dev","skill_url":"https://chatgpt.com/?skill_id=69b9a76d86188191875d4f91d861e82e","best_used_for":"SharePoint/PnP scripting","skill_updated":"05/13/2026"},{"name":"sharepoint-html-author","label":"SharePoint HTML Author","summary":"Create maintainable SharePoint-hosted HTML and companion resources.","description":"SharePoint HTML Author helps users create and maintain SharePoint-hosted HTML pages for IT documentation, procedures, reference pages, and lightweight utilities. Use this skill when building or updating standalone HTML, template-based pages, or companion CSS/JavaScript while preserving team conventions and simple maintainable structure.","source_path":"sharepoint-html-author/SKILL.md","path":"https://chatgpt.com/?skill_id=69b9e773c0a08191a0cb934a6c656d40","example":"Use the SharePoint HTML skill to create or update this internal SharePoint HTML page.","categories":["SharePoint","Script","Standards"],"opening_summary":"This skill is used to create or update internal IT HTML pages intended for SharePoint hosting. Use it for procedure pages, reference pages, lightweight utility pages, and related CSS or JavaScript resources that need to stay clean, maintainable, and SharePoint-friendly.","what_needed_intro":"Provide the page goal and any existing files that should be preserved.","what_needed":["The existing HTML file if updating a page, or the content and purpose for a new page.","The intended title, description, filename, and latest change note when known.","Any companion CSS or JavaScript files that must be used or preserved.","Confirmation when the page should be standalone or use companion resource files.","Any required SharePoint location or page family conventions."],"kickoff_prompt":"Use the SharePoint HTML Author skill to create or update this SharePoint-hosted HTML page.","outputs":["A complete updated or newly created HTML file.","Companion CSS or JavaScript files only when the page actually needs them.","Brief notes about any assumptions or required resource files."],"steps_after":"Upload the returned HTML and any required companion files to the intended SharePoint location, then open the page to verify layout and behavior.","gotchas":["Default to a simple procedure page unless richer interactivity is clearly needed.","Do not add optional CSS or JavaScript files unless their selectors or behavior are used.","Preserve working selectors, filenames, and structure when updating an existing page.","Do not silently redesign a working page.","Use tables only for tabular data."],"title":"SharePoint HTML Author","internal_name":"sharepoint-html-author","skill_url":"https://chatgpt.com/?skill_id=69b9e773c0a08191a0cb934a6c656d40","best_used_for":"SharePoint-hosted HTML pages","skill_updated":"05/13/2026"},{"name":"shout-out-html","label":"Shout Out HTML","summary":"Format employee recognition as polished intranet HTML.","description":"Transform employee recognition submissions into polished HTML snippets for the intranet Shout Out web part while preserving the original text, meaning, tone, and useful existing formatting.","source_path":"shout-out-html/SKILL.md","path":"https://chatgpt.com/?skill_id=69bb3a270e588191baf4c092fc9006b7","example":"Use the Shout Out Formatter skill to format this recognition for the intranet Shout Out web part.","categories":["IT","Published Actions","SharePoint"],"opening_summary":"This skill is used to turn employee recognition, testimonials, resident notes, or announcements into polished HTML for the intranet Shout Out web part. Use it when the original wording should be preserved but the presentation needs to be cleaner, easier to read, and ready to paste.","what_needed_intro":"Provide the recognition content and any context that affects formatting.","what_needed":["The original recognition text, email, quote, testimonial, or announcement.","Any title, recognized person, team, department, or submitter information that should appear.","Any existing HTML that should be preserved or lightly normalized.","Any photo or web part context if spacing around the photo matters."],"kickoff_prompt":"Use the Shout Out HTML skill to format this recognition for the intranet Shout Out web part.","outputs":["A polished HTML snippet ready to paste into the Shout Out workflow or list item.","A title, summary, body card, and wrap-up when the source content supports that structure."],"steps_after":"Paste the returned HTML into the Shout Out web part or list item, then preview it in the intranet page before publishing.","gotchas":["Do not rewrite existing submission text; make only very minor spelling or grammar corrections when strongly indicated.","Long submissions should be split into paragraphs for readability, not shortened or paraphrased.","Preserve useful existing HTML instead of forcing the standard template over substantial formatting.","Keep generated summaries to about two lines and 130 characters or fewer.","Quotes and testimonials need careful italic and quotation handling so narrator text does not inherit quote styling."],"title":"Shout Out HTML","internal_name":"shout-out-html","skill_url":"https://chatgpt.com/?skill_id=69bb3a270e588191baf4c092fc9006b7","best_used_for":"Intranet recognition HTML","skill_updated":"05/13/2026"},{"name":"dimpy-skill-page-guide","label":"Skills Page Update","summary":"Create or refresh Dimpy Skills page entries and templates.","description":"Skills Page Update creates and refreshes Dimpy Skills page entries from actual skill packages. Use it when documenting a skill for Dimpy_Skills.html, updating version/date/internal-name metadata, or maintaining the page template without disrupting the existing layout.","source_path":"dimpy-skill-page-guide/SKILL.md","path":"https://chatgpt.com/?skill_id=69f928e8875c8191927f2a6b5c031637","example":"Use the Skills Page Update skill to generate or refresh a Dimpy Skills page entry.","categories":["Dimpy","IT","SharePoint"],"opening_summary":"This skill is used to create and refresh Dimpy Skills page entries from actual skill packages. Use it when a skill entry, skill metadata, or the Dimpy Skills template needs to be updated while preserving the existing page layout and renderer behavior.","what_needed":["The skill package or skill name to document.","The current Dimpy_Skills.html file when updating the page directly.","The specific skill entries to update, or approval to refresh all entries.","The skill version and last-updated date from the source skill metadata.","Whether the update should be made to a test copy or the authoritative page."],"kickoff_prompt":"Use the Skills Page Update skill to refresh the matching Dimpy_Skills.html entry for this updated skill.","outputs":["A human-facing skill guide entry.","An updated Dimpy_Skills.html file when a page update is requested.","A versioned complete HTML file when updating the actual page.","Visible skill version and updated-date metadata when the source skill provides it."],"steps_after":"Review the updated page in a browser, confirm the selected skill header and right-side content read correctly, then publish or replace the SharePoint copy when approved.","gotchas":["Do not copy raw SKILL.md content directly into the page.","Keep simple skills simple and avoid forcing every entry into a long format.","Mention bundled resources only when the user needs to provide, run, replace, or intentionally override them.","Store expanded content in skill data rather than hard-coding it in the renderer when practical.","Preserve skill version and last-updated date exactly from the source skill metadata when available.","Use a test copy unless the user explicitly asks to update the authoritative page."],"title":"Skills Page Update","internal_name":"dimpy-skill-page-guide","skill_url":"https://chatgpt.com/?skill_id=69f928e8875c8191927f2a6b5c031637","best_used_for":"Refreshing Dimpy Skills page entries","skill_version":"v1.9","skill_updated":"05/13/2026"},{"name":"task-focus-control","label":"Task Focus Control","summary":"Keep one task active, prevent drift, and park side ideas.","description":"Task Focus Control helps users keep a chat focused on one active task while parking side ideas and preventing scope drift. Use this skill when starting or continuing focused work, summarizing current progress, moving work to a new chat, or requiring confirmation before switching tasks.","source_path":"task-focus-control/SKILL.md","path":"https://chatgpt.com/?skill_id=69fa3c77c910819190b5465d8d95470c","example":"Use the Task Focus skill for this chat. Current task: \u003ctask>. Next step: \u003cnext step if known>.","categories":["Dimpy"],"opening_summary":"This skill is used to keep a chat focused on one active task. Use it when the conversation needs stricter task discipline, less rabbit-hole chasing, a clear next step, and a parking lot for side ideas until the current work is done.","what_needed_intro":"Provide the task you want to focus on and any known side items that should be parked.","what_needed":["The current task or goal.","The next action, if already known.","Any side ideas that should be parked instead of handled immediately.","Confirmation before switching tasks or running work in parallel."],"kickoff_prompt":"Use the Task Focus Control skill for this chat. Current task: \u003ctask>. Next step: \u003cnext step if known>.","outputs":["A focused conversation that stays on the active task.","A parked list of side ideas when drift appears.","A current task / one next step / parking lot summary when requested."],"steps_after":"Use it at the start of a focused work session or when a conversation starts wandering. When the task is complete, confirm before switching to the next task.","gotchas":["This is a task-control skill, not a personality or writing-style skill.","It works best when you name the current task up front.","Do not use it to manage multiple active tasks unless you explicitly approve parallel work.","Custom Instructions should still handle tone, command rules, and general response style."],"title":"Task Focus Control","internal_name":"task-focus-control","skill_url":"https://chatgpt.com/?skill_id=69fa3c77c910819190b5465d8d95470c","best_used_for":"Keeping one active task on track","skill_updated":"05/13/2026"},{"name":"tech-support-triage","label":"Tech Support Triage","summary":"Turn technical symptoms into a focused troubleshooting path.","description":"Tech Support Triage helps users turn symptoms, errors, screenshots, logs, and prior troubleshooting into a focused diagnosis path. Use this skill when you need likely causes, clear uncertainty, ordered checks, and one best next action without generic troubleshooting filler.","source_path":"tech-support-triage/SKILL.md","path":"https://chatgpt.com/?skill_id=69b9a7e7c59c8191aee816529002b0e3","example":"Use the Tech Support Triage skill. Here are the symptoms, error message, and what I already tried.","categories":["IT","Troubleshooting"],"opening_summary":"This skill is used to turn a rough technical problem report into a clear troubleshooting path. Use it when you have symptoms, errors, screenshots, logs, or prior troubleshooting steps and need to isolate the likely failure domain quickly without getting buried in generic checklist noise.","what_needed_intro":"Provide whatever evidence is available:","what_needed":["Problem description or user report.","Exact error message or screenshot.","Logs, if available.","What changed recently.","Who or what is affected.","Steps already tried.","Relevant environment details, such as device, browser, app, network, permissions, or system name."],"kickoff_prompt":"Use the Tech Support Triage skill. Here are the symptoms, error message, and what I already tried.","outputs":["Likely cause, clearly separated from confirmed facts.","Short explanation of why that cause fits the evidence.","Ordered troubleshooting plan.","One recommended next action."],"steps_after":"Run the recommended next action first. Use the result to either confirm the likely cause or narrow the failure domain before making broader changes.","gotchas":["Do not use it as a generic troubleshooting checklist generator.","Include what has already been tried so it does not waste time repeating steps.","The skill works best when there is actual evidence: error text, screenshots, logs, scope, or recent changes.","It should avoid risky fixes until basic isolation is done.","If the evidence is thin, expect a targeted information request instead of a full diagnosis."],"title":"Tech Support Triage","internal_name":"tech-support-triage","skill_url":"https://chatgpt.com/?skill_id=69b9a7e7c59c8191aee816529002b0e3","best_used_for":"Issue diagnosis and next action","skill_updated":"05/13/2026"},{"name":"workflow-process-troubleshooter","label":"Workflow Troubleshooter","summary":"Find the first bad transition in NITRO and Power Automate processes.","description":"Diagnose workflow-driven business-process problems from submitted source artifacts and runtime evidence. Use for NITRO/Crow Canyon, Power Automate, or mixed SharePoint processes when a technician needs a fast preliminary diagnosis, the first bad transition, targeted evidence requests, an immediate instance fix, or a permanent process fix.","source_path":"workflow-process-troubleshooter/SKILL.md","path":"https://chatgpt.com/?skill_id=6a7a4bd09b7c819181b0d13e550d250c","example":"Use the Workflow Troubleshooter skill. Here are the process files, expected behavior, actual behavior, and affected item.","categories":["IT","NITRO","SharePoint","Troubleshooting"],"opening_summary":"This skill is used to diagnose failures in NITRO/Crow Canyon, Power Automate, and mixed SharePoint processes. It correlates the supplied process artifacts and runtime evidence to find the first bad transition, separate the originating defect from downstream symptoms, and give the technician the smallest useful next action.","what_needed_intro":"Provide the process evidence already available. The skill will request only the next missing item that materially improves the diagnosis.","what_needed":["Original process or source ZIP, when available.","Extracted-data ZIP and final process documentation HTML, when available.","Concise problem description showing expected versus actual behavior.","Affected SharePoint item IDs or URLs.","Screenshots of the problem, when useful."],"kickoff_prompt":"Use the Workflow Troubleshooter skill. Analyze these process files and the reported expected-versus-actual behavior, identify the first bad transition, and give me the preliminary diagnosis and one best next action.","outputs":["A compact preliminary diagnosis with calibrated certainty.","The first suspicious or incorrect process transition and the platform that owns it.","One focused request for additional evidence when needed.","Separate immediate instance and permanent fixes when supported by evidence.","A small verification or regression test.","A concise diagnostic image showing the expected path, failure point, actual path, and symptom when a diagram is requested."],"steps_after":"Collect the one requested evidence item or perform the recommended next action. Export or back up the affected form, workflow, custom action, or Power Automate flow before making any configuration change.","gotchas":["Do not start by gathering every available log; let the suspected first bad transition determine the next evidence source.","Do not treat an inference as confirmed without direct configuration or runtime evidence.","Do not change live production items merely to prove a theory; prefer read-only history and logs first.","Separate the immediate affected-item recovery from the permanent process correction.","Back up the affected NITRO or Power Automate artifact before changing it.","A troubleshooting diagram should focus on the failure, not redraw the entire process."],"title":"Workflow Troubleshooter","internal_name":"workflow-process-troubleshooter","skill_url":"https://chatgpt.com/?skill_id=6a7a4bd09b7c819181b0d13e550d250c","best_used_for":"Diagnosing workflow process failures","skill_version":"v1.4.1"},{"name":"skill-creator","label":"Dimpy: Skill Creator","summary":"Create, update, validate, and package reusable ChatGPT skills.","description":"Guide for creating and updating high-quality skills by translating workflows, conventions, and reusable processes into well-structured skills.","source_path":"skill-creator/SKILL.md","path":"https://chatgpt.com/skills","example":"Use the Skill Creator skill to create or update this skill package.","categories":["Dimpy","Standards","System"],"opening_summary":"This skill is used to create, update, validate, and package ChatGPT skills. Use it when a repeatable workflow, team convention, script-backed process, or reusable reference should become a skill instead of being pasted into every chat.","what_needed_intro":"Provide enough detail to define the skill before building or updating it.","what_needed":["The workflow or task the skill should handle.","Concrete examples of how the skill will be used.","Expected inputs, expected outputs, and any connectors or tools involved.","Existing skill ZIP or skill folder when updating a current skill.","Any templates, references, scripts, or assets the skill should include."],"kickoff_prompt":"Use the Skill Creator skill to create a skill for this repeatable workflow.","outputs":["A new or updated skill package.","A validated skill.zip file ready to upload when packaging is requested.","Validation errors and required fixes if the package does not pass checks."],"steps_after":"Upload the returned skill.zip to the Skill library, test it on a real task, then iterate if the skill misses steps or produces inconsistent output.","gotchas":["Clarify expected input, expected output, and connector needs before building.","Do not bundle large assets that would push the skill over the upload limit.","Remove unused example files created by the initializer before packaging.","For existing-skill updates, return the complete repackaged skill, not just a patch.","Keep SKILL.md focused and move large details into references when needed."],"is_system_skill":true,"skill_type":"System skill","internal_name":"skill-creator","best_used_for":"Creating, updating, validating, and packaging skills","skill_url":"https://chatgpt.com/skills"},{"name":"m365-docgen","label":"M365 DocGen","summary":"Export a solution, run one script, upload two ZIPs, and document the deployed M365 process.","description":"M365 DocGen documents deployed SharePoint and Power Automate processes from a source ZIP and an unchanged unmanaged solution export. It returns validated HTML, an evidence-backed Process Flow image when supported, and a complete result package.","source_path":"m365-docgen/SKILL.md","example":"Use the M365 DocGen skill in Full Generate mode with the attached source ZIP and unchanged unmanaged solution ZIP.","categories":["IT","SharePoint"],"opening_summary":"Use M365 DocGen to document the current deployed Microsoft 365 process. Export the unmanaged solution, run one preparation script, and attach its source ZIP with the original solution ZIP.","what_needed_intro":"Have PowerShell 7, PnP.PowerShell, and the normal SharePoint connection profile available for the preparation script.","what_needed":["The original, unchanged unmanaged Power Automate solution ZIP exported from the deployed environment.","The source ZIP created by M365DocGen_PrepareSource.ps1 for that solution.","Optional process context for purpose or support guidance that cannot be established from the deployed configuration."],"kickoff_prompt":"Use the M365 DocGen skill in Full Generate mode for [process name]. The attached files are the source ZIP from M365DocGen_PrepareSource.ps1 and the unchanged unmanaged solution ZIP. Verify that they match, document the deployed M365 process, generate an evidence-backed Process Flow image where supported, validate the outputs, and return the complete result ZIP. Report unresolved dependencies or unsupported claims as INCOMPLETE. Do not publish the page.","outputs":["A complete validated M365 DocGen result ZIP containing the standalone HTML page and a separate Process Flow PNG under Images/ when source coverage supports the image.","The extracted evidence ZIP, validation report, and dependency report.","Specific INCOMPLETE findings for unresolved dependencies, inaccessible evidence, or unsupported claims."],"steps_after":"Review the returned HTML, Process Flow image, and validation/dependency reports; correct material evidence gaps, then publish the approved page through the separate publishing workflow.","gotchas":["Upload two ZIPs: the script-generated source ZIP and the unchanged original unmanaged solution ZIP.","If the script finds more than one possible solution export, provide the exact original ZIP path rather than guessing.","No Process Flow image needs to exist before Full Generate; it is created from verified evidence when source coverage supports it.","The preparation script excludes transaction/history rows by default and reports unresolved references explicitly.","M365 DocGen returns files for review; it does not publish the page."],"title":"M365 DocGen","internal_name":"m365-docgen","best_used_for":"Documenting deployed Microsoft 365 processes from current evidence","skill_version":"v1.4.8","is_best_bet":true,"workflow_steps":["Export the deployed unmanaged Power Automate solution to its process folder. Keep the original ZIP unchanged.","Run M365DocGen_PrepareSource.ps1 from Process-Root\\Supporting Files\\Scripts in PowerShell 7. It creates a source ZIP under Process Files\\\u003cSolutionNameWithoutPunctuation>. If the script cannot find one solution ZIP, provide the original ZIP\u2019s full path when prompted or set $SolutionZipPath.","Upload the new source ZIP and the unchanged original solution ZIP to Dimpy. On a rerun, use the latest source ZIP with an _R2, _R3, etc. suffix.","Use the Full Generate prompt below with both ZIPs attached. The skill verifies their identity, builds the model, HTML and evidence-backed Process Flow PNG where supported, validates the output, and returns a result ZIP with evidence and reports.","Review the returned page, image, and validation/dependency reports. Publish approved documentation through the separate publishing workflow."]},{"name":"sharepoint-knowledge-navigator","internal_name":"sharepoint-knowledge-navigator","label":"SharePoint Knowledge Navigator","title":"SharePoint Knowledge Navigator","summary":"Find current SharePoint procedures and answer questions with source links.","categories":["IT","SharePoint"],"opening_summary":"Ask a plain-language question about City Hall IT SharePoint procedures. The skill finds current sources, consults relevant installed skills, and drills into the answer. It can also build a topic summary or index on request.","what_needed":["A question or a request for a topic summary, index, or exhaustive index.","Optional process name, folder, or other scope limit."],"kickoff_prompt":"Use the SharePoint Knowledge Navigator to explain how I create documentation for a SharePoint process. Link the current sources and identify any relevant skills.","outputs":["A practical answer with source links and relevant skill guidance, or the requested on-demand topic list."],"steps_after":"Ask a follow-up question to drill into a procedure or related files in the same chat.","gotchas":["It does not maintain a standing index or change SharePoint content.","For NITRO questions, it asks whether to include NITROlocalHelp sources.","If the library cannot be accessed, it identifies the gap and labels any skill-based guidance accordingly."],"skill_url":"https://chatgpt.com/skills?skill_id=6abae62d8e108191b5ae976eda7376db","path":"https://chatgpt.com/skills?skill_id=6abae62d8e108191b5ae976eda7376db","best_used_for":"Finding and understanding current SharePoint procedures","is_best_bet":true}]}</script>
+<script>
+/*
+  09-14-2026
+  Author: Art Malin / ChatGPT
+  Render, filter, navigate, and safely highlight entries in the Dimpy Skills page.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  var map = { navReferenceDesk: window.SHAREPOINT_REFERENCE_DESK_URL, navCheat: window.CHEATSHEET_URL, navSkills: window.SKILLS_URL, navSeeds: window.SEEDS_URL, navBehavior: window.BEHAVIOR_GUIDE_URL };
+  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) el.href = map[id]; });
+  var data = JSON.parse(document.getElementById("SkillData").textContent).skills || [];
+  var listEl = document.getElementById("msSkillList");
+  var previewEl = document.getElementById("msSkillPreview");
+  var detailHeaderEl = document.getElementById("skillDetailHeader");
+  var pageSearch = document.getElementById("pageSearch");
+  var filterSelect = document.getElementById("filterSelect");
+  var quickGuideBtn = document.getElementById("quickGuideBtn");
+  var quickGuideContent = document.getElementById("quickGuideContent");
+  var active = 0;
+  data.sort(compareSkills);
+  var visibleSkills = data.slice();
+
+  // Escape untrusted text before inserting it into generated markup.
+  function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+
+  // Escape regular-expression metacharacters in a search query.
+  function escapeRegExp(str) { return String(str).replace(/[.*+?^$\{}()|[\]\\]/g, "\\$&"); }
+
+  // Escape text and then wrap each case-insensitive search match safely.
+  function highlightText(str) {
+    var text = String(str == null ? "" : str);
+    var query = (pageSearch && pageSearch.value || "").trim();
+    if (!query) return escapeHtml(text);
+    var expression = new RegExp(escapeRegExp(query), "gi");
+    var htmlText = "";
+    var lastIndex = 0;
+    var match;
+    while ((match = expression.exec(text)) !== null) {
+      htmlText += escapeHtml(text.slice(lastIndex, match.index));
+      htmlText += '<mark class="search-highlight">' + escapeHtml(match[0]) + '</mark>';
+      lastIndex = match.index + match[0].length;
+    }
+    return htmlText + escapeHtml(text.slice(lastIndex));
+  }
+
+  // Render the optional Best Bet marker for active regular-user skills.
+  function renderBestBetBadge(skill) { return skill && skill.is_best_bet && skill.publication_status !== "not-published" && !skill.is_system_skill ? '<span class="best-bet-badge">' + highlightText(skill.internal_name === 'sharepoint-knowledge-navigator' ? '🙏 Hail Mary' : 'Best Bet') + '</span>' : ''; }
+
+  // Render the optional System marker.
+  function renderSystemBadge(skill) { return skill && skill.is_system_skill ? '<span class="system-badge">' + highlightText('System') + '</span>' : ''; }
+
+  // Render the standardized published date and documented version line.
+  function renderSkillVersionDate(skill) {
+    if (!skill) return "";
+    var version = skill.skill_version || skill.version || "";
+    var updated = skill.published_updated || skill.skill_updated || skill.updated_date || skill.last_updated || "";
+    if (updated && version) return "Updated " + updated + " (" + version + ")";
+    if (updated) return "Updated " + updated;
+    if (version) return "(" + version + ")";
+    return "";
+  }
+
+  // Render a publication-status notice when an entry is retained but not currently published.
+  function renderPublicationNotice(skill) {
+    if (!skill || skill.publication_status !== "not-published") return "";
+    return '<div class="publication-notice">' + highlightText(skill.publication_notice || 'Not currently published in Workspace Admin Skills.') + '</div>';
+  }
+
+  // Render the selected skill heading and metadata.
+  function renderSkillDetailHeader(skill) {
+    if (!skill) return "Select a skill.";
+    var label = highlightText(skill.label || skill.title || "");
+    var versionDate = renderSkillVersionDate(skill);
+    var versionHtml = versionDate ? '<span class="skill-detail-meta skill-detail-version">' + highlightText(versionDate) + '</span>' : '';
+    return '<div class="skill-detail-line"><span class="skill-detail-title">' + label + renderBestBetBadge(skill) + '</span>' + versionHtml + '</div>' + renderSystemBadge(skill);
+  }
+
+  // Render the System-skill explanation block.
+  function renderSkillTypeBlock(skill) { if (!skill || !skill.is_system_skill) return ''; return '<div class="preview-block"><div class="mini-title">Skill type</div><p><span class="system-badge">' + highlightText('System') + '</span> ' + highlightText('This is a system-provided skill.') + '</p></div>'; }
+
+  // Normalize a category name for filter matching.
+  function normalizeCategory(value) { return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+
+  // Sort active Best Bets in the approved editorial order, then other active skills alphabetically, retained unpublished skills, and System skills.
+  function compareSkills(left, right) {
+    var bestBetOrder = [
+      "sharepoint-knowledge-navigator",
+      "nitro-m365-converter",
+      "m365-docgen"
+    ];
+    function key(skill) { return skill.internal_name || skill.name || ""; }
+    function group(skill) {
+      if (skill.is_system_skill) return 3;
+      if (skill.publication_status === "not-published") return 2;
+      return skill.is_best_bet ? 0 : 1;
+    }
+    var groupDifference = group(left) - group(right);
+    if (groupDifference) return groupDifference;
+    if (group(left) === 0) {
+      var leftRank = bestBetOrder.indexOf(key(left));
+      var rightRank = bestBetOrder.indexOf(key(right));
+      if (leftRank !== rightRank) return leftRank - rightRank;
+    }
+    var leftName = left.label || left.title || left.internal_name || left.name || "";
+    var rightName = right.label || right.title || right.internal_name || right.name || "";
+    return leftName.localeCompare(rightName, "en", { sensitivity: "base" });
+  }
+
+  // Keep the existing page-height variables synchronized.
+  function updateStickyLayout() { document.documentElement.style.setProperty("--topbar-offset", "0px"); document.documentElement.style.setProperty("--skill-sticky-offset", "0px"); document.documentElement.style.setProperty("--skill-panel-total-height", "100%"); }
+
+  // Render a list of safely escaped and highlighted text values.
+  function renderList(items) { if (!items || !items.length) return ""; return '<ul>' + items.map(function (item) { return '<li>' + highlightText(item) + '</li>'; }).join("") + '</ul>'; }
+
+  // Render ordered operator steps for skills that require preparation before kickoff.
+  function renderWorkflowSteps(items) {
+    if (!items || !items.length) return "";
+    return '<div class="preview-block"><div class="mini-title">' + highlightText('From solution export to documentation') + '</div><ol>' + items.map(function (item) { return '<li>' + highlightText(item) + '</li>'; }).join("") + '</ol></div>';
+  }
+
+  // Render one plain-text detail block.
+  function renderTextBlock(title, content) { if (!content) return ""; return '<div class="preview-block"><div class="mini-title">' + highlightText(title) + '</div><p>' + highlightText(content) + '</p></div>'; }
+
+  // Render a titled list block with an optional introduction.
+  function renderListBlock(title, intro, items) { if (!items || !items.length) return ""; return '<div class="preview-block"><div class="mini-title">' + highlightText(title) + '</div>' + (intro ? '<p>' + highlightText(intro) + '</p>' : '') + renderList(items) + '</div>'; }
+
+  // Render the skill location and access guidance.
+  function renderSkillLocation(skill) {
+    var skillName = skill && (skill.label || skill.title || skill.name) || "this";
+    var internalName = skill && (skill.internal_name || skill.name) || "";
+    var linkHtml = skill && skill.skill_url ? '<p class="skill-location-line"><a href="' + escapeHtml(skill.skill_url) + '" target="_blank" rel="noopener">' + highlightText('Open skill: ' + skillName) + '</a>' + (internalName ? ' <span class="internal-name">(' + highlightText(internalName) + ')</span>' : '') + '</p>' : '<p class="skill-location-line">' + highlightText('No direct skill link is listed for ' + skillName + ' yet.') + (internalName ? ' <span class="internal-name">(' + highlightText(internalName) + ')</span>' : '') + '</p>';
+    return '<div class="preview-block"><div class="mini-title">' + highlightText('Skill Location') + '</div>' + linkHtml + '<p>' + highlightText('If the skill does not open, use the Quick Guide above or ask Dimpy or a workspace administrator for the current location or access.') + '</p><p class="skill-location-help"><span class="clippy-icon">📎</span><span>' + highlightText('Looks like you’re installing a skill. Need a hand? Ask Dimpy.') + '</span><span class="skill-location-disclaimer">' + highlightText('Location is subject to change at Dimpy’s whim.') + '</span></p></div>';
+  }
+
+  // Render operator-run preparation scripts when a skill documents them.
+  function renderPreparationScripts(items) {
+    if (!items || !items.length) return "";
+    var htmlText = '<div class="preview-block"><div class="mini-title">' + highlightText('Preparation scripts') + '</div>';
+    items.forEach(function (item) {
+      htmlText += '<p><strong>' + highlightText(item.title || "Preparation script") + '</strong></p>';
+      if (item.script) htmlText += '<div class="path-code">' + highlightText(item.script) + '</div>';
+      if (item.summary) htmlText += '<p>' + highlightText(item.summary) + '</p>';
+      if (item.variables && item.variables.length) htmlText += '<p><strong>' + highlightText('Set these variables:') + '</strong></p>' + renderList(item.variables);
+      if (item.outputs && item.outputs.length) htmlText += '<p><strong>' + highlightText('Expected output:') + '</strong></p>' + renderList(item.outputs);
+    });
+    return htmlText + '</div>';
+  }
+
+  // Build the complete detail pane for one skill.
+  function buildPreview(skill) {
+    if (!skill) return highlightText("No matching skills.");
+    var hasGuideFields = !!(skill.opening_summary || skill.preparation_scripts || skill.workflow_steps || skill.what_needed || skill.kickoff_prompt || skill.outputs || skill.steps_after || skill.gotchas);
+    var notice = renderPublicationNotice(skill);
+    if (hasGuideFields) {
+      return notice + '<div class="preview-block"><p class="skill-intro-text">' + highlightText(skill.opening_summary || skill.description || "") + '</p></div>' + '<div class="preview-block"><div class="mini-title">' + highlightText('Categories') + '</div><p>' + highlightText((skill.categories || []).join(", ")) + '</p></div>' + renderSkillTypeBlock(skill) + renderWorkflowSteps(skill.workflow_steps) + renderPreparationScripts(skill.preparation_scripts) + renderListBlock('What is needed for this skill?', skill.what_needed_intro || '', skill.what_needed) + (skill.kickoff_prompt ? '<div class="preview-block"><div class="mini-title">' + highlightText('How to kick off the skill') + '</div><p>' + highlightText('Ask:') + '</p><div class="ask-preview"><pre><code>' + highlightText(skill.kickoff_prompt) + '</code></pre></div></div>' : '') + renderListBlock('Output', '', skill.outputs) + renderTextBlock('Steps after', skill.steps_after) + renderListBlock('Gotchas', '', skill.gotchas) + renderSkillLocation(skill);
+    }
+    return notice + '<div class="preview-block"><p class="skill-intro-text">' + highlightText(skill.description || "") + '</p></div>' + renderSkillTypeBlock(skill) + '<div class="preview-block"><div class="mini-title">' + highlightText('Categories') + '</div><p>' + highlightText((skill.categories || []).join(", ")) + '</p></div><div class="preview-block"><div class="mini-title">' + highlightText('Example ask') + '</div><div class="ask-preview"><pre><code>' + highlightText(skill.example || "") + '</code></pre></div></div>' + renderSkillLocation(skill);
+  }
+
+  // Render the filtered skill list and active detail pane.
+  function render(skillList) {
+    listEl.innerHTML = "";
+    if (!skillList.length) { previewEl.textContent = "No matching skills."; if (detailHeaderEl) detailHeaderEl.textContent = "No matching skills."; return; }
+    if (active >= skillList.length) active = 0;
+    var activeSkill = skillList[active];
+    var activeIsUnpublished = activeSkill && activeSkill.publication_status === "not-published";
+    if (detailHeaderEl && activeSkill) {
+      detailHeaderEl.innerHTML = renderSkillDetailHeader(activeSkill);
+      detailHeaderEl.classList.toggle("not-published", activeIsUnpublished);
+    }
+    previewEl.classList.toggle("not-published", activeIsUnpublished);
+    skillList.forEach(function (skill, index) {
+      var item = document.createElement("div");
+      item.className = "skill-link" + (skill.is_best_bet ? " best-bet" : "") + (skill.publication_status === "not-published" ? " not-published" : "") + (index === active ? " active" : "");
+      item.innerHTML = '<div class="skill-name"><span class="skill-name-text">' + highlightText(skill.label || skill.title || "") + renderSystemBadge(skill) + '</span>' + renderBestBetBadge(skill) + '</div><div class="skill-desc">' + highlightText(skill.summary || skill.description || "") + '</div>' + renderPublicationNotice(skill);
+      item.addEventListener("click", function () { active = index; render(skillList); });
+      listEl.appendChild(item);
+    });
+    previewEl.innerHTML = buildPreview(skillList[active]);
+    var activeItem = listEl.querySelector(".skill-link.active");
+    if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
+  }
+
+  // Move the active selection with the keyboard.
+  function moveActiveSkill(delta) {
+    if (!visibleSkills.length) return;
+    active = Math.max(0, Math.min(visibleSkills.length - 1, active + delta));
+    render(visibleSkills);
+  }
+
+  // Filter entries by search text and category, then rerender with highlights.
+  function applyFilters() {
+    var q = (pageSearch && pageSearch.value || "").trim().toLowerCase();
+    var selected = (filterSelect && filterSelect.value || "").toLowerCase();
+    visibleSkills = data.filter(function (skill) {
+      var textMatch = !q || [skill.title || "", skill.label || "", skill.internal_name || "", skill.name || "", skill.best_used_for || "", skill.summary || "", skill.description || "", skill.path || "", skill.example || "", skill.opening_summary || "", skill.what_needed_intro || "", (skill.workflow_steps || []).join(" "), (skill.what_needed || []).join(" "), skill.kickoff_prompt || "", (skill.outputs || []).join(" "), skill.steps_after || "", (skill.gotchas || []).join(" "), (skill.categories || []).join(" "), skill.skill_version || "", skill.published_updated || skill.skill_updated || skill.updated_date || skill.last_updated || "", skill.publication_notice || ""].join(" ").toLowerCase().indexOf(q) !== -1;
+      var categoryMatch = !selected || selected === "all" || (selected === "best-bets" ? skill.is_best_bet && skill.publication_status !== "not-published" && !skill.is_system_skill : (skill.categories || []).some(function (cat) { return normalizeCategory(cat) === selected; }));
+      return textMatch && categoryMatch;
+    });
+    active = 0;
+    render(visibleSkills);
+  }
+
+  if (pageSearch) pageSearch.addEventListener("input", applyFilters);
+  if (filterSelect) filterSelect.addEventListener("change", applyFilters);
+  document.addEventListener("keydown", function (event) {
+    var tagName = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";
+    if (["input", "select", "textarea", "button"].indexOf(tagName) !== -1) return;
+    if (event.key === "ArrowDown") { event.preventDefault(); moveActiveSkill(1); }
+    if (event.key === "ArrowUp") { event.preventDefault(); moveActiveSkill(-1); }
+  });
+  if (quickGuideBtn && quickGuideContent) { quickGuideBtn.addEventListener("click", function () { var isHidden = quickGuideContent.hasAttribute("hidden"); if (isHidden) { quickGuideContent.removeAttribute("hidden"); quickGuideBtn.setAttribute("aria-expanded", "true"); } else { quickGuideContent.setAttribute("hidden", ""); quickGuideBtn.setAttribute("aria-expanded", "false"); } updateStickyLayout(); }); }
+  window.addEventListener("resize", updateStickyLayout);
+  updateStickyLayout();
+  render(visibleSkills);
+});
+</script>
+
+<script>
+    /*
+      05-06-2026
+      Author: Art Malin / ChatGPT
+      Wire Dimpy top navigation links from configured page URLs.
+    */
+    document.addEventListener("DOMContentLoaded", function () {
+      var map = {
+        navReferenceDesk: window.SHAREPOINT_REFERENCE_DESK_URL,
+        navCheat: window.CHEATSHEET_URL,
+        navSkills: window.SKILLS_URL,
+        navSeeds: window.SEEDS_URL,
+        navBehavior: window.BEHAVIOR_GUIDE_URL
+      };
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.href = map[id];
+      });
+    });
+  </script>
+</body>
+</html>

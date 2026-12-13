@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<!--
+STATUS: WORKING COPY
+VERSION: v1.7
+DATE: 04-02-2026
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>City of Silicon Falls SharePoint Search Reference</title>
+<!--
+04-02-2026 - v1.7 - Move Search Pages separators inline with text column
+04-02-2026 - v1.6 - Replace hyphen separators with centered horizontal lines
+04-02-2026 - v1.5 - Add visual separators to Search Pages list
+04-02-2026 - v1.4 - Update links/ordering, add icons, list help sources
+04-02-2026 - v1.3 - Move help after Search Pages, add admin page title link, add external help links
+04-02-2026 - v1.2 - Verify active managed/crawled properties, add admin search page, indent content, add title links and footer logo
+04-02-2026 - v1.0 - Create compact tenant search reference page
+-->
+<style>
+  :root {
+    --bg: #fdfefe;
+    --text: #1f1f1f;
+    --muted: #666;
+    --border: #e2e6ea;
+    --accent: #0c5fb0;
+    --font: "Segoe UI", Tahoma, Arial, sans-serif;
+    --fs: 11.5px;
+    --indent: 0.5in;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs);
+    line-height: 1.25;
+    overflow: hidden;
+  }
+
+  .wrap {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px;
+    padding-bottom: 24px;
+  }
+
+  .topbar {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+    background: linear-gradient(180deg, #0c5fb0 0%, #083a6e 100%);
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-logo {
+    height: 34px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  }
+
+  .header-title { font-size: 22px; font-weight: 700; line-height: 1; }
+  .header-desc { margin-top: 2px; font-size: 12px; color: rgba(255,255,255,.88); }
+
+  .page-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding-top: 10px;
+  }
+
+  .page { padding: 4px 2px 0 2px; }
+  .page section { margin: 0 0 14px 0; }
+  .page h2 { margin: 0 0 6px 0; font-size: 14px; color: var(--accent); }
+  .page h2 a { color: var(--accent); text-decoration: none; }
+  .page h2 a:hover, .page h2 a:focus { text-decoration: underline; }
+  .page p, .page li, .page td, .page th { font-size: 12px; line-height: 1.4; }
+  .page p, .page ul, .page table, .page .page-links { margin-left: var(--indent); }
+  .page p { margin-top: 0; margin-bottom: 8px; }
+  .page ul { margin-top: 0; margin-bottom: 0; padding-left: 18px; }
+  .page li { margin: 0 0 4px 0; }
+
+  .page table {
+    width: calc(100% - var(--indent));
+    border-collapse: collapse;
+    background: #fff;
+    table-layout: fixed;
+  }
+
+  .page th, .page td {
+    padding: 7px 8px;
+    border-top: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+
+  .page tr:first-child th, .page tr:first-child td { border-top: none; }
+  .muted { color: var(--muted); }
+  .page a { color: var(--accent); text-decoration: none; }
+  .page a:hover, .page a:focus { text-decoration: underline; }
+  .page-links div { margin: 0 0 4px 0; }
+  .icon-link { font-size: 12px; vertical-align: middle; }
+
+  .managed-table col:nth-child(1) { width: 26%; }
+  .managed-table col:nth-child(2) { width: 30%; }
+  .managed-table col:nth-child(3) { width: 20%; }
+  .managed-table col:nth-child(4) { width: 24%; }
+
+  .crawled-table col:nth-child(1) { width: 30%; }
+  .crawled-table col:nth-child(2) { width: 26%; }
+  .crawled-table col:nth-child(3) { width: 20%; }
+  .crawled-table col:nth-child(4) { width: 24%; }
+
+  .sources-table col:nth-child(1) { width: 26%; }
+  .sources-table col:nth-child(2) { width: 74%; }
+
+  footer.topbar { margin-top: 16px; }
+
+  .page-links .group-sep {
+    width: 72ch;
+    max-width: 100%;
+    margin: 6px 0 6px 0;
+    border: 0;
+    border-top: 1px solid var(--muted);
+    opacity: 0.65;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+<div class="header-left">
+
+<div>
+<div class="header-title">SharePoint Search Reference</div>
+<div class="header-desc">City of Silicon Falls search configuration, admin access, and search page reference.</div>
+</div>
+</div>
+</div>
+<div class="page-scroll">
+<div class="page">
+<section>
+<h2>Tenant Search Configuration <a aria-label="Tenant Search Configuration link" class="icon-link" href="Notice.html?from=sp-admin" rel="noreferrer noopener" target="_blank">🔗</a></h2>
+<p>Tenant-level search schema and result source reference. Active items only.</p>
+</section>
+<section>
+<h2>Managed Properties <a aria-label="Managed properties link" class="icon-link" href="Notice.html?from=sp-admin" rel="noreferrer noopener" target="_blank">🔗</a></h2>
+<p>Active custom managed properties used by search pages and refiners, with associated crawled properties where mapped.</p>
+<table class="managed-table">
+<colgroup><col/><col/><col/><col/></colgroup>
+<tr>
+<th>Managed Property</th>
+<th>Associated Crawled Property</th>
+<th>Used For</th>
+<th>Notes</th>
+</tr>
+<tr>
+<td>ProjIDOWSTEXT</td>
+<td>ProjID</td>
+<td>Project ID</td>
+<td>Custom</td>
+</tr>
+<tr>
+<td>ActiveDepartmentOWSCHCM</td>
+<td>Active Department; ows_Active_x0020_Department</td>
+<td>Active Department</td>
+<td>Custom</td>
+</tr>
+<tr>
+<td>IsTrainingOWSBOOL</td>
+<td>ows_IsTraining</td>
+<td>Training flag</td>
+<td>Custom; not retrievable</td>
+</tr>
+<tr>
+<td>TrainingTypeText</td>
+<td>ows_TrainingType</td>
+<td>Training type</td>
+<td>Custom; also mapped to PID 1000000900</td>
+</tr>
+<tr>
+<td>NewMultiText</td>
+<td>ows_NewMulti</td>
+<td>Multi-value field</td>
+<td>Custom</td>
+</tr>
+</table>
+</section>
+<section>
+<h2>Crawled Properties <a aria-label="Crawled properties link" class="icon-link" href="Notice.html?from=sp-admin" rel="noreferrer noopener" target="_blank">🔗</a></h2>
+<p>Active crawled properties currently tied to custom or overridden managed properties used in this search setup.</p>
+<table class="crawled-table">
+<colgroup><col/><col/><col/><col/></colgroup>
+<tr>
+<th>Crawled Property</th>
+<th>Associated Managed Property</th>
+<th>Used For</th>
+<th>Notes</th>
+</tr>
+<tr>
+<td>ProjID</td>
+<td>ProjIDOWSTEXT</td>
+<td>Project ID</td>
+<td>Custom mapping</td>
+</tr>
+<tr>
+<td>Active Department</td>
+<td>ActiveDepartmentOWSCHCM</td>
+<td>Active Department</td>
+<td>Custom mapping</td>
+</tr>
+<tr>
+<td>ows_Active_x0020_Department</td>
+<td>ActiveDepartmentOWSCHCM</td>
+<td>Active Department</td>
+<td>Custom mapping</td>
+</tr>
+<tr>
+<td>ows_IsTraining</td>
+<td>IsTrainingOWSBOOL</td>
+<td>Training flag</td>
+<td>Custom mapping</td>
+</tr>
+<tr>
+<td>ows_TrainingType</td>
+<td>TrainingTypeText; TopicsRefiner / PID 1000000900</td>
+<td>Training type and refiner</td>
+<td>Shared mapping</td>
+</tr>
+<tr>
+<td>ows_NewMulti</td>
+<td>NewMultiText</td>
+<td>Multi-value field</td>
+<td>Custom mapping</td>
+</tr>
+<tr>
+<td>ows_Department</td>
+<td>Department</td>
+<td>Department</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>Department</td>
+<td>Department</td>
+<td>Department</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>urn:schemas-microsoft-com:sharepoint:portal:profile:Department</td>
+<td>Department</td>
+<td>Department</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>ows_ITClassification</td>
+<td>ITClassification</td>
+<td>IT classification</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>ows_ITCategory</td>
+<td>ITCategory</td>
+<td>IT category</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>ows_SiteName</td>
+<td>SiteName</td>
+<td>Site name</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>ows_q_BOOL_BestBet</td>
+<td>BestBet</td>
+<td>Best bet flag</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>urn:schemas-microsoft-com:sharepoint:portal:profile:Manager</td>
+<td>Manager</td>
+<td>Manager</td>
+<td>Built-in override</td>
+</tr>
+</table>
+</section>
+<section>
+<h2>Built-in managed properties with overridden mappings <a aria-label="Built-in managed properties link" class="icon-link" href="Notice.html?from=sp-admin" rel="noopener noreferrer" target="_blank">🔗</a></h2>
+<p>These do not behave like untouched defaults. Edits here can change refiners, filters, result displays, and page-level queries across multiple search pages. <strong>Verify mapped crawled properties before changing any built-in search field.</strong></p>
+<table class="managed-table">
+<colgroup><col/><col/><col/><col/></colgroup>
+<tr>
+<th>Managed Property</th>
+<th>Associated Crawled Property</th>
+<th>Used For</th>
+<th>Notes</th>
+</tr>
+<tr>
+<td>Department</td>
+<td>Department; ows_Department; urn:schemas-microsoft-com:sharepoint:portal:profile:Department</td>
+<td>Department</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>ITCategory</td>
+<td>ows_ITCategory</td>
+<td>IT category</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>ITClassification</td>
+<td>ows_ITClassification</td>
+<td>IT classification</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>SiteName</td>
+<td>ows_SiteName</td>
+<td>Site name</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>BestBet</td>
+<td>ows_q_BOOL_BestBet</td>
+<td>Best bet flag</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>urn:schemas-microsoft-com:sharepoint:portal:profile:Manager</td>
+<td>Manager</td>
+<td>Built-in override</td>
+</tr>
+<tr>
+<td>TopicsRefiner / PID 1000000900</td>
+<td>ows_TrainingType</td>
+<td>Training topics refiner</td>
+<td>Alias and built-in override</td>
+</tr>
+</table>
+</section>
+<section>
+<h2>Result Sources <a aria-label="Result Sources link" class="icon-link" href="Notice.html?from=sp-admin" rel="noreferrer noopener" target="_blank">🔗</a></h2>
+<p>Tenant result sources currently used to suppress common search noise in user-facing search experiences.</p>
+<table class="sources-table">
+<colgroup><col/><col/></colgroup>
+<tr>
+<th>Result Source</th>
+<th>Query Transform</th>
+</tr>
+<tr>
+<td>Exclude CCS (Crow Canyon)</td>
+<td><code>{searchTerms} -Filename:CCS* -Title:CCS*</code></td>
+</tr>
+<tr>
+<td>Excluded Extensions</td>
+<td><code>{searchTerms} -fileextension:xml -fileextension:js</code></td>
+</tr>
+</table>
+</section>
+<section>
+<h2>Admin Search Page <a aria-label="Admin Search Page link" class="icon-link" href="Notice.html?from=sharepoint" rel="noreferrer noopener" target="_blank">🔗</a></h2>
+<p>IT admin search page used by Dimpy when accessing Business Data (SharePoint App) and other technical content. It bypasses the user-facing <strong>Result Sources</strong> exclusions, so it can surface XML, JS, CCS, and other files hidden from standard search views. IT can also use it manually for full technical searches. <strong>Do not delete or repurpose this page unless you understand the downstream impact on admin troubleshooting and Dimpy-assisted search work.</strong></p>
+</section>
+<section>
+<h2>Search Pages that have been customized</h2>
+<div class="page-links"><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Search Results</a> — custom results page; PnP not confirmed</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">PeopleFinder</a> — people search; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">PNP Search</a> — training/reference page; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Search Center</a> — custom search page; PnP not confirmed</div><hr class="group-sep"/><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Capital Improvement Projects Home</a> — project site search; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">CD Search</a> — community development search; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">CommDev Search</a> — community development search; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">CommDevSearch</a> — community development search; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Community Development Page</a> — search page; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Community Development Projects Search</a> — project search; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Department Heads Home</a> — site home search; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Engineering</a> — department search; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">ProjectHome</a> — budget/project search; PnP Modern Search</div><hr class="group-sep"/><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Dept People Search</a> — people search; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Search Everything for Y2K Lawsuit</a> — matter search; PnP Modern Search</div><hr class="group-sep"/><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">PNP Modern Search Testing</a> — test page; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Search Testing</a> — test page; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Test Search All with Site Filter</a> — test page; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Test Search Page 1</a> — test page; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Test Search Page 2</a> — test page; PnP Modern Search</div><div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Test Search Page People</a> — people-search test; PnP Modern Search</div></div>
+</section><section><h2>How to get help <a aria-label="How to get help link" class="icon-link" href="https://chatgpt.com/?q=Help%20me%20with%20SharePoint%20search.%20Use%20the%20IT%20admin%20search%20page%20%28technical%20search%2C%20no%20exclusions%29%20unless%20I%20say%20otherwise." rel="noopener noreferrer" target="_blank">🔗</a></h2><p>For help with SharePoint search, start a new ChatGPT session with Dimpy and describe the issue plus the section of this page you want help with. <a href="https://chatgpt.com/?q=Help%20me%20with%20SharePoint%20search.%20Use%20the%20IT%20admin%20search%20page%20%28technical%20search%2C%20no%20exclusions%29%20unless%20I%20say%20otherwise." rel="noopener noreferrer" target="_blank">Open Dimpy and enter a question</a>.</p><ul><li><a href="https://learn.microsoft.com/sharepoint/search/search-overview" rel="noopener noreferrer" target="_blank">Microsoft Learn: SharePoint search overview</a></li><li><a href="https://learn.microsoft.com/sharepoint/manage-search-schema" rel="noopener noreferrer" target="_blank">Manage the search schema</a></li><li><a href="https://learn.microsoft.com/sharepoint/manage-result-sources" rel="noopener noreferrer" target="_blank">Manage result sources</a></li><li><a href="https://microsoft-search.github.io/pnp-modern-search/" rel="noopener noreferrer" target="_blank">PnP Modern Search docs</a></li></ul></section>
+</div>
+<footer class="topbar">
+<div class="header-left">
+
+<div class="header-desc">04-02-2026 | Art Malin / ChatGPT - move Search Pages separators inline with text.</div>
+</div>
+<div class="header-desc">SharePoint_Search_Reference_v1.7_inline-rule-separators.html</div>
+</footer>
+</div>
+</div>
+</body>
+</html>

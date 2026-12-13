@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<script>
+    /*
+      03-25-2026
+      Author: Art Malin / ChatGPT
+      Root folder settings for SharePoint-hosted Dimpy files.
+      Update CHEATSHEET_ROOT once if the folder moves.
+    */
+    window.CHEATSHEET_ROOT = "./CheatSheet/";
+window.CHEATSHEET_FILE_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
+window.CHEATSHEET_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
+window.SKILLS_URL = window.CHEATSHEET_ROOT + "Dimpy_Skills.html";
+window.SEEDS_URL = window.CHEATSHEET_ROOT + "Dimpy_Seeds.html";
+window.BEHAVIOR_GUIDE_URL = window.CHEATSHEET_ROOT + "Dimpy_Behavior_Guide.html";
+window.SHAREPOINT_REFERENCE_DESK_URL = "./SharePoint_Reference_Desk.html";
+window.SHAREPOINT_MISC_NOTES_URL = "./SharePoint_Misc_Notes.html";
+window.SHAREPOINT_SEARCH_REFERENCE_URL = "./SharePoint_Search_Reference.html";
+window.CHATGPT_PROFILE_USAGE_URL = "./ChatGPT_Profile_Usage.html";
+window.TIPS_TRICKS_USAGE_URL = "./Tips_Tricks_Usage.html";
+window.PRTG_HYPERV_MONITORING_URL = "./PRTG_HyperV_Monitoring.html";
+  </script>
+<title>SharePoint Reference Desk v1.65</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!--
+Suggested shorter page names:
+1. SharePoint Reference Desk
+2. SharePoint Quick Reference
+3. IT Reference Desk
+
+VERSION HISTORY
+09-29-2026 - v1.65 - Mark Knowledge Navigator and SharePoint exploration as Hail Mary starting points.
+09-28-2026 - v1.64 - Mark the NITRO migration guide and SharePoint Knowledge Navigator as Best Bets.
+09-28-2026 - v1.63 - Add a SharePoint Knowledge Navigator launch link in Dimpy Quick Help.
+09-28-2026 - v1.62 - Add code and flow standards links; order NITRO practice processes from simpler to more involved.
+09-28-2026 - v1.61 - Group the Access Requests migration pair and outline NITRO processes awaiting an updated counterpart.
+09-23-2026 - v1.60 - Open the exploration prompt directly in ChatGPT.
+09-23-2026 - v1.59 - Add documentation and scripts exploration prompt to Dimpy Quick Help.
+09-23-2026 - v1.58 - Open all Reference Desk links in new tabs.
+09-23-2026 - v1.57 - Add M365 DocGen operator guide to Skills Procedures.
+09-21-2026 - v1.56 - Add Skills Procedures section with NITRO M365 Converter migration guide.
+09-16-2026 - v1.55 - Correct the Building Access Requests entry using the current NITRO process documentation.
+09-16-2026 - v1.54 - Update Access Requests documentation entry and add Access Requests Migrated and Upcoming Topics process links.
+09-09-2026 - v1.53 - Correct Tips and Tricks and Employee Probation Tracking process documentation link filenames.
+09-02-2026 - v1.52 - Convert portable SRD links to relative paths and add Up to IT Reference header link.
+08-04-2026 - v1.50 - Update the header Reference Desk link to the authoritative SharePoint Procedures page.
+07-14-2026 - v1.49 - Update 11 process documentation links to the SharePoint Procedures folder.
+07-02-2026 - v1.48 - Add shadow styling to cards in each section.
+07-01-2026 - v1.47 - Restore NITRO Contacts modal title styling and use normal-weight NITRO Contacts pill text.
+07-01-2026 - v1.46 - Use header-blue section title bars and remove NITRO Contacts yellow dot.
+07-01-2026 - v1.45 - Remove NITRO Contacts pulse dot and use dark section title bars.
+07-01-2026 - v1.44 - Remove Procedures legend and style NITRO Contacts as a glowing pill.
+07-01-2026 - v1.41 - Shorten SharePoint Reference category pill labels to one word.
+07-01-2026 - v1.40 - Format SharePoint Reference categories as colored pills.
+07-01-2026 - v1.39 - Rename compact Dimpy link card and add brief description.
+07-01-2026 - v1.38 - Use three reference columns and compact Cheat Sheet card links.
+06-29-2026 - v1.37 - Swap PRTG and Misc Notes order in SharePoint Reference.
+06-29-2026 - v1.36 - Group SharePoint Reference links by reference type and update procedure summary.
+06-29-2026 - v1.35 - Add PRTG Hyper-V Monitoring handoff link.
+06-22-2026 - v1.34 - Add Tips & Tricks Usage link.
+06-19-2026 - v1.33 - Rename Building Access Requests link.
+06-19-2026 - v1.32 - Update MS Access link description.
+06-19-2026 - v1.31 - Rename MS Access anchor link and add Access icon.
+06-19-2026 - v1.30 - Add MS Access misc note anchor link.
+06-19-2026 - v1.29 - Format NITRO Contacts as a wrapping header text link.
+06-19-2026 - v1.28 - Move NITRO Contacts link to header navigation.
+06-19-2026 - v1.27 - Add SharePoint Misc Notes link.
+06-18-2026 - v1.26 - Highlight Reference Desk search terms.
+06-18-2026 - v1.25 - Feature Company Knowledge as Best Bet in Dimpy Quick Help.
+06-16-2026 - v1.24 - Restore two-line legend and place NITRO contacts link before the legend.
+06-16-2026 - v1.23 - Move NITRO contacts link before legend and keep heading line unwrapped.
+06-16-2026 - v1.22 - Add plain NITRO contacts link, overlay card, support ticket link, and updated escalation guidance.
+06-12-2026 - v1.19 - Update link descriptions and remove Power Automate Flow Inventory entry.
+06-12-2026 - v1.18 - Add Dimpy Company Knowledge link.
+05-28-2026 - v1.17 - Add ChatGPT Field Guide for IT Technicians link.
+05-06-2026 - v1.16 - Update header descriptions and navigation links.
+05-06-2026 - v1.15 - Add Reference Desk search box.
+05-06-2026 - v1.14 - Match Cheat Sheet header and footer format.
+05-06-2026 - v1.13 - Match Cheat Sheet header links, favicon, title, and footer.
+04-28-2026 - v1.12 - Put NITRO above Power Automate in the SharePoint Procedures legend.
+04-28-2026 - v1.11 - Align SharePoint Procedures legend badges with card badges and bold legend labels.
+04-28-2026 - v1.10 - Tighten SharePoint Procedures description and align stacked badge legend.
+04-28-2026 - v1.9 - Stack SharePoint Procedures badge legend beside the section heading.
+04-28-2026 - v1.8 - Add inline badge legend to SharePoint Procedures intro.
+04-28-2026 - v1.7 - Add NITRO and Power Automate badges to SharePoint Procedures links.
+04-28-2026 - v1.6 - Move SharePoint Procedures to the first column and place SharePoint Reference above Dimpy Quick Help in the second column.
+04-22-2026 - v1.5 - Add favicon and generated process documentation links in CheatSheet using absolute URLs.
+04-08-2026 - v1.4 - Rename SharePoint Procedures section and add Building Access, IT Orders and Assets, and Travel Requests links.
+04-08-2026 - v1.3 - Replace row cards with two-column quick-reference layout and placeholder procedures section.
+04-02-2026 - v1.2 - Updated page and link descriptions to more conversational copy.
+04-02-2026 - v1.1 - Renamed page to SharePoint Reference Desk, simplified layout to single-row link entries, and added ChatGPT Profile Usage.
+04-02-2026 - v1.0 - Initial page with modern expandable link cards for Dimpy Cheat Sheet and SharePoint Search Reference.
+-->
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-soft: #f9fbfe;
+    --text: #1f1f1f;
+    --muted: #5f6b76;
+    --border: #dde5ee;
+    --accent: #0c5fb0;
+    --accent-dark: #083a6e;
+    --link: #0c5fb0;
+    --font: "Segoe UI", Tahoma, Arial, sans-serif;
+    --narrow: "Arial Narrow", "Bahnschrift SemiCondensed", "Segoe UI Semibold", "Segoe UI", Tahoma, Arial, sans-serif;
+    --shadow: 0 10px 24px rgba(0,0,0,.08);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+  }
+
+  body {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 12px 24px;
+  }
+
+  .topbar {
+    justify-content: space-between;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+    background: radial-gradient(900px 220px at 20% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%), linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+  }
+
+  .topbar-left,
+  .header-leftwrap,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-right {
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+
+  .searchbox {
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 8px;
+    width: 180px;
+    font-family: var(--narrow);
+    font-size: 11.5px;
+    line-height: 1.25;
+    font-weight: 500;
+    margin: auto;
+  }
+
+  .search-hidden {
+    display: none !important;
+  }
+
+  .search-hit {
+    background: #fff59d;
+    color: #000;
+    padding: 0 1px;
+    border-radius: 2px;
+  }
+
+  .header-leftwrap {
+    gap: 14px;
+  }
+
+  .header-titlewrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: .2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+
+  .header-desc {
+    margin-top: 2px;
+    font-size: 12px;
+    color: rgba(255,255,255,.9);
+  }
+
+  .cheatsheet-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .cheatsheet-topbar .topbar-main {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .section-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 0;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .section-block h2 {
+    display: block;
+    margin: 0;
+    padding: 10px 18px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: .2px;
+  }
+
+  .section-block > .section-intro,
+  .section-block > .link-list {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+
+  .section-block > .section-intro {
+    margin-top: 10px;
+  }
+
+  .section-block > .link-list {
+    margin-bottom: 16px;
+  }
+
+
+  .section-block .modal-header h2 {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .section-heading-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 3px 8px;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-right: 12px;
+  }
+
+  .section-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .section-heading-grid h2 {
+    margin: 0;
+    flex: 0 0 auto;
+  }
+
+  .section-heading-grid .section-intro {
+    margin: 0;
+    grid-column: 1;
+  }
+
+  .legend-label {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .legend-badge {
+    justify-self: end;
+  }
+
+  .section-intro {
+    margin: 0 0 12px 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .link-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .process-pair {
+    display: grid;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #93b6db;
+    border-radius: 14px;
+    background: #f3f8ff;
+  }
+
+  .process-pair-label {
+    margin: 0;
+    color: #17456f;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .process-pair:not(:has(.link-item:not(.search-hidden))) {
+    display: none;
+  }
+
+  .compact-link-list {
+    margin: 4px 0 0 16px;
+    padding: 0;
+    columns: 2;
+    column-gap: 18px;
+  }
+
+  .compact-link-list li {
+    margin: 1px 0;
+    break-inside: avoid;
+  }
+
+  .compact-link-list a {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .link-item {
+    padding: 10px 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 14px rgba(8, 27, 47, 0.10);
+  }
+
+  .link-item.nitro-unpaired {
+    border-color: #F59E0B;
+  }
+
+  .link-item.best-bet {
+    background: linear-gradient(180deg, #f4f9ff 0%, #eaf3ff 100%);
+    border-left: 5px solid var(--accent);
+    box-shadow: 0 6px 18px rgba(12, 95, 176, 0.12);
+  }
+
+  .best-bet-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .link-item h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .ref-group-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .ref-group-admin {
+    background: #eaf3ff;
+    border-color: #b9d7f5;
+    color: #083a6e;
+  }
+
+  .ref-group-knowledge {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+  }
+
+  .ref-group-misc {
+    background: #f5f3ff;
+    border-color: #ddd6fe;
+    color: #4c1d95;
+  }
+
+  .ref-group-operations {
+    background: #fff7ed;
+    border-color: #fed7aa;
+    color: #9a3412;
+  }
+
+
+  .link-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    vertical-align: -3px;
+  }
+
+  .link-icon img {
+    display: block;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+
+  .link-item a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .badge-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    flex: 0 0 auto;
+    margin-left: 8px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 18px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .badge-nitro {
+    background: #F59E0B;
+  }
+
+  .badge-powerautomate {
+    background: #2563EB;
+  }
+
+  .link-item a:hover,
+  .link-item a:focus {
+    text-decoration: underline;
+  }
+
+  .link-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .placeholder {
+    padding: 12px;
+    border: 1px dashed #b9c9da;
+    border-radius: 12px;
+    background: #fbfcfe;
+    color: var(--muted);
+  }
+
+  .placeholder strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  .header-logo {
+    height: 34px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  }
+
+
+  .topbar-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    width: 100%;
+    font-size: 12px;
+    color: rgba(255,255,255,.92);
+    line-height: 1.2;
+  }
+
+  .topbar-link-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .topbar-link-action {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .topbar-links a,
+  .topbar-action-button {
+    color: rgba(255,255,255,.96);
+    text-decoration: none;
+  }
+
+  .topbar-action-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.42);
+    border-radius: 999px;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.08), 0 0 16px rgba(255,255,255,.24);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 400;
+    padding: 6px 12px;
+  }
+
+  .topbar-links a:hover,
+  .topbar-links a:focus {
+    text-decoration: underline;
+  }
+
+  .topbar-action-button:hover,
+  .topbar-action-button:focus {
+    background: rgba(255,255,255,.20);
+    text-decoration: none;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.12), 0 0 22px rgba(255,255,255,.36);
+  }
+
+  .topbar-links .sep {
+    color: rgba(255,255,255,.70);
+    padding: 0 6px;
+  }
+
+  footer.topbar {
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+
+
+
+  .heading-text-link {
+    color: var(--link);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0 0 0 6px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    white-space: nowrap;
+    justify-self: end;
+    line-height: 1.2;
+  }
+
+  .heading-text-link:hover,
+  .heading-text-link:focus {
+    color: var(--accent-dark);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 80px 16px 24px;
+    background: rgba(8, 27, 47, 0.45);
+  }
+
+  .modal-backdrop.is-open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: min(960px, 100%);
+    max-height: calc(100vh - 120px);
+    overflow: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    padding: 18px 20px;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .modal-header h2 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .modal-close {
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 16px;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+
+  .resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 8px 0 12px;
+  }
+
+  .resource-links a,
+  .modal-card a {
+    color: var(--link);
+    text-decoration: underline;
+    font-weight: 700;
+  }
+
+  .contact-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 12px;
+  }
+
+  .contact-table th,
+  .contact-table td {
+    border: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .contact-table th {
+    background: #eef4fb;
+    color: var(--accent-dark);
+  }
+
+  .contact-note {
+    margin: 8px 0;
+    color: var(--muted);
+  }
+
+  .modal-card h3 {
+    margin: 12px 0 5px;
+    color: var(--accent-dark);
+    font-size: 14px;
+  }
+
+  @media (max-width: 1100px) {
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+
+    .topbar,
+    footer.topbar {
+      align-items: flex-start;
+    }
+
+    footer.topbar {
+      flex-direction: column;
+    }
+
+    .topbar-right {
+      margin-left: 0;
+      justify-content: flex-start;
+    }
+  }
+</style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:MediaServiceImageTags msdt:dt="string"></mso:MediaServiceImageTags>
+<mso:lcf76f155ced4ddcb4097134ff3c332f msdt:dt="string"></mso:lcf76f155ced4ddcb4097134ff3c332f>
+<mso:TaxCatchAll msdt:dt="string"></mso:TaxCatchAll>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar cheatsheet-topbar">
+    <div class="topbar-main">
+      <div class="topbar-left">
+        <div class="header-leftwrap">
+          <div class="header-titlewrap">
+            <div class="header-title">SharePoint Reference Desk</div>
+            <div class="header-desc">Quick links for SharePoint procedures and Dimpy reference pages.</div>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <input id="pageSearch" class="searchbox" type="search" placeholder="Search page..." />
+      </div>
+    </div>
+    <div class="topbar-links">
+      <div class="topbar-link-main">
+<a href="Notice.html?from=server" target="_blank" title="Return to the IT Reference home page" rel="noreferrer noopener">Up to IT Reference</a>
+<span class="sep">|</span>
+<a href="#" id="navReferenceDesk" target="_blank" title="Quick reference page for SharePoint links and Dimpy help pages" rel="noreferrer noopener">SharePoint Reference Desk</a>
+<span class="sep">|</span>
+<a href="#" id="navCheat" target="_blank" title="Quick snippets to accomplish specific actions" rel="noreferrer noopener">Cheat Sheet</a>
+<span class="sep">|</span>
+<a href="#" id="navSkills" target="_blank" title="Compact reference for what each existing skill is for and when to use it" rel="noreferrer noopener">Skills</a>
+<span class="sep">|</span>
+<a href="#" id="navSeeds" target="_blank" title="Short session-starting directive blocks" rel="noreferrer noopener">Seeds</a>
+<span class="sep">|</span>
+<a href="#" id="navBehavior" target="_blank" title="Quick guide for tuning Dimpy behavior and guidance placement" rel="noreferrer noopener">Behavior Guide</a>
+<span class="sep">|</span>
+<a href="#" id="navMiscNotes" target="_blank" title="Small SharePoint notes and replacement handoff reminders" rel="noreferrer noopener">Misc Notes</a>
+      </div>
+      <div class="topbar-link-action">
+        <button type="button" class="topbar-action-button" id="openNitroContacts">NITRO Contacts</button>
+      </div>
+</div>
+  </div>
+
+  <main class="columns" aria-label="Reference page links">
+    <section aria-label="SharePoint procedures column">
+      <section class="section-block">
+        <h2>SharePoint Procedures</h2>
+        <p class="section-intro">Process documentation for Custom NITRO and Power Automate workflows. The simpler NITRO processes appear first for migration practice.</p>
+        <div class="modal-backdrop" id="nitroContactsModal" role="dialog" aria-modal="true" aria-labelledby="nitroContactsTitle">
+          <div class="modal-card">
+            <div class="modal-header">
+              <div>
+                <h2 id="nitroContactsTitle">NITRO / Crow Canyon Contacts</h2>
+                <p class="contact-note">Reference contacts and official resources for NITRO Studio and Crow Canyon support.</p>
+              </div>
+              <button type="button" class="modal-close" id="closeNitroContacts" aria-label="Close NITRO contacts">×</button>
+            </div>
+
+            <h3>Official resources</h3>
+            <div class="resource-links">
+              <a href="https://www.crowcanyon.com" target="_blank" rel="noreferrer noopener">Website</a>
+              <a href="https://www.crowcanyon.com/nitro-studio/" target="_blank" rel="noreferrer noopener">NITRO Studio</a>
+              <a href="https://www.crowcanyon.help/" target="_blank" rel="noreferrer noopener">Support</a>
+              <a href="https://www.crowcanyon.help/forum/" target="_blank" rel="noreferrer noopener">Forum</a>
+              <a href="https://www.crowcanyon.info/nitro/appmanual_v2/index.html?nitro-studio.html" target="_blank" rel="noreferrer noopener">User Manual</a>
+              <a href="https://www.crowcanyon.com/submit-support-ticket/" target="_blank" rel="noreferrer noopener">Submit Support Ticket</a>
+            </div>
+
+            <h3>Support path</h3>
+            <p class="contact-note">Start with the forum and user manual for known issues or configuration questions. If the answer is not clear, submit a support ticket through Crow Canyon. Do not start with individual contacts unless the issue is already part of an active project, account discussion, or escalation.</p>
+
+            <h3>Contacts</h3>
+            <table class="contact-table" aria-label="Crow Canyon contacts">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Role / Notes</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>John von Neumann</td>
+                  <td>Sales &amp; Account Management; account reviews, renewals, and commercial questions.</td>
+                  <td><a href="mailto:john.vonneumann@example.com" target="_blank" rel="noreferrer noopener">john.vonneumann@example.com</a></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Grace Hopper</td>
+                  <td>Senior Project Manager; project planning, implementations, and larger enhancement efforts.</td>
+                  <td><a href="mailto:grace.hopper@example.com" target="_blank" rel="noreferrer noopener">grace.hopper@example.com</a></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Alan Turing</td>
+                  <td>Senior Support; technical support and troubleshooting.</td>
+                  <td><a href="mailto:alan.turing@example.com" target="_blank" rel="noreferrer noopener">alan.turing@example.com</a></td>
+                  <td>(555) 010-1946</td>
+                </tr>
+                <tr>
+                  <td>Ada Lovelace</td>
+                  <td>Heads up support and development.</td>
+                  <td><a href="mailto:ada.lovelace@example.com" target="_blank" rel="noreferrer noopener">ada.lovelace@example.com</a></td>
+                  <td>(707) 746-5272</td>
+                </tr>
+                <tr>
+                  <td>Charles Babbage</td>
+                  <td>CEO; executive, contract, and relationship escalation.</td>
+                  <td><a href="mailto:charles.babbage@example.com" target="_blank" rel="noreferrer noopener">charles.babbage@example.com</a></td>
+                  <td>Office: (707) 746-5272<br />Mobile: (555) 010-1837</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>Corporate information</h3>
+            <p class="contact-note">Crow Canyon Software, 565 Lori Drive #71, Benicia, CA 94510. Main phone: (707) 746-5272.</p>
+          </div>
+        </div>
+        <!-- PROCESS MIGRATION TRACKING: Pair a legacy NITRO article with its verified updated counterpart inside .process-pair; label pilot versus production accurately. Give every unpaired article bearing .badge-nitro the .nitro-unpaired class. Remove that orange border only when its matching updated card is grouped here. A PA badge on the same article does not prove migration. Verify the corresponding process before updating its status. -->
+        <div class="link-list">
+          <div class="process-pair" role="group" aria-label="Building Access Requests legacy and M365 pilot">
+            <p class="process-pair-label">Access Requests · NITRO → M365 pilot</p>
+          <article class="link-item">
+            <h3><a href="./Access_Requests_Process_Documentation.html" target="_blank" rel="noreferrer noopener">🔐 Building Access Requests</a><span class="badge-group" aria-label="NITRO"><span class="badge badge-nitro" title="NITRO">N</span></span></h3>
+            <p>Access request submission, per-access-point approval routing, IT fulfillment in Velocity, notifications, and status history.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="./Access_Requests_Process_Migrated_Documentation.html" target="_blank" rel="noreferrer noopener">🔄 Access Requests Migrated</a><span class="badge-group" aria-label="Power Automate"><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>Migrated M365 pilot using modern SharePoint lists and Power Automate for per-access-point decisions, IT fulfillment, history, and notifications.</p>
+          </article>
+
+          </div>
+
+          <!-- NITRO migration practice order: simplest first. Preserve this order unless the syllabus is revised. -->
+          <article class="link-item nitro-unpaired">
+            <h3><a href="./Shout_Outs_Process_Documentation.html" target="_blank" rel="noreferrer noopener">👏 Shout Outs</a><span class="badge-group" aria-label="NITRO"><span class="badge badge-nitro" title="NITRO">N</span></span></h3>
+            <p>Shout Out submission, approval, and publishing workflow, including NITRO routing and support notes.</p>
+          </article>
+
+          <article class="link-item nitro-unpaired">
+            <h3><a href="./Vehicle_Maintenance_Requests_Process_Documentation.html" target="_blank" rel="noreferrer noopener">🚚 Vehicle Maintenance Requests</a><span class="badge-group" aria-label="NITRO and Power Automate"><span class="badge badge-nitro" title="NITRO">N</span><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>Vehicle maintenance request intake, routing, reminders, completion handling, and support notes.</p>
+          </article>
+
+          <article class="link-item nitro-unpaired">
+            <h3><a href="./New_Employee_IT_Processing_Process_Documentation.html" target="_blank" rel="noreferrer noopener">👤 New Employee IT Processing</a><span class="badge-group" aria-label="NITRO and Power Automate"><span class="badge badge-nitro" title="NITRO">N</span><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>New-hire IT setup process, including request intake, task creation, account/equipment work, routing, notices, and completion.</p>
+          </article>
+
+          <article class="link-item nitro-unpaired">
+            <h3><a href="./IT_Orders_and_Assets_Process_Documentation.html" target="_blank" rel="noreferrer noopener">📦 IT Orders and Assets</a><span class="badge-group" aria-label="NITRO"><span class="badge badge-nitro" title="NITRO">N</span></span></h3>
+            <p>IT equipment order intake, asset record handling, fulfillment steps, and NITRO routing for orders and assets.</p>
+          </article>
+
+          <article class="link-item nitro-unpaired">
+            <h3><a href="./Travel_Requests_Process_Documentation.html" target="_blank" rel="noreferrer noopener">✈️ Travel Requests</a><span class="badge-group" aria-label="NITRO"><span class="badge badge-nitro" title="NITRO">N</span></span></h3>
+            <p>Travel request workflow, approvals, calendar/title handling, request updates, and troubleshooting notes.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="./Employee_Probation_Tracking_Process_Documentation.html" target="_blank" rel="noreferrer noopener">📈 Employee Probation Tracking (PET)</a><span class="badge-group" aria-label="Power Automate"><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>Employee probation tracking, including review reminders, overdue escalations, completed review records, and monthly HR reporting.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="./FAQ_Title_Update_Process_Documentation.html" target="_blank" rel="noreferrer noopener">📝 FAQ Title Update</a><span class="badge-group" aria-label="Power Automate"><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>HR FAQ title/name cleanup process so FAQ entries display correctly in the HR FAQs.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="./Invoice_Bucket_Processing_Process_Documentation.html" target="_blank" rel="noreferrer noopener">🧾 Invoice Bucket Processing</a><span class="badge-group" aria-label="Power Automate"><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>Finance invoice bucket processing, including bucket routing, approver notifications, and reminder notices for unprocessed invoices.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="./News_Page_Conversion_Process_Documentation.html" target="_blank" rel="noreferrer noopener">📰 News Page Conversion</a><span class="badge-group" aria-label="Power Automate"><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>News page conversion process for turning submitted content into SharePoint news pages through the supporting automation.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="./Phone_List_PDF_Process_Documentation.html" target="_blank" rel="noreferrer noopener">📄 Phone List PDF</a><span class="badge-group" aria-label="Power Automate"><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>Phone list PDF generation process, including source data, automation behavior, output handling, and troubleshooting notes.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="./Tips_and_Tricks_Process_Documentation.html" target="_blank" rel="noreferrer noopener">🧹 Tips How-To Text Value</a><span class="badge-group" aria-label="Power Automate"><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>Utility process that converts HTML-rich Tips/How-To content into plain text values for tooltip-friendly display fields.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="./Upcoming_Topics_Process_Documentation.html" target="_blank" rel="noreferrer noopener">📅 Upcoming Topics</a><span class="badge-group" aria-label="Power Automate"><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></h3>
+            <p>Workshop topic intake and scheduling, with Power Automate creating or updating linked Workshop events in the meeting calendar.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section aria-label="SharePoint reference column">
+      <section class="section-block">
+        <h2>SharePoint Reference</h2>
+        <p class="section-intro">SharePoint search configuration, admin access, managed properties, result sources, operations references, and handoff notes.</p>
+        <div class="link-list">
+          <article class="link-item best-bet">
+            <h3><a href="https://chatgpt.com/?q=Use%20Company%20Knowledge.%0A%0AGive%20me%20a%20practical%20overview%20of%20what%20is%20stored%20in%20these%20two%20IT%20locations%20and%20how%20I%20might%20use%20the%20information%3A%0A%0ASharePoint%20Procedures%3A%0Ahttps%3A%2F%2Fsiliconfallsorg.sharepoint.com%2Fsites%2FCityHallITDept%2FSharePoint%2FSharePoint%2520Procedures%0A%0AVS%20Code%20%2F%20Scripts%3A%0Ahttps%3A%2F%2Fsiliconfallsorg.sharepoint.com%2Fsites%2FCityHallITDept%2FVScode%0A%0AAssume%20I%20don%27t%20know%20what%20is%20there.%0A%0AExplain%3A%0A-%20What%20types%20of%20documentation%2C%20scripts%2C%20tools%2C%20and%20reference%20material%20are%20available%0A-%20The%20main%20subjects%20or%20systems%20covered%0A-%20How%20the%20information%20is%20generally%20organized%0A-%20The%20difference%20between%20the%20two%20locations%0A-%20Examples%20of%20when%20an%20IT%20technician%20would%20use%20the%20material%0A%0AMention%20useful%20folders%20or%20representative%20files%20when%20helpful%2C%20but%20don%27t%20just%20give%20me%20a%20file%20listing." target="_blank" rel="noreferrer noopener">🗂️ Explore SharePoint Documentation &amp; Scripts</a><span class="best-bet-badge">🙏 Hail Mary</span></h3>
+            <p>Not sure what’s in the Procedures and VS Code libraries? Start here.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="#" id="sharePointSearchReference" target="_blank" rel="noreferrer noopener">🔎 Search Reference</a><span class="ref-group-label ref-group-admin">Admin</span></h3>
+            <p>Tenant search configuration, managed and crawled properties, result sources, admin search access, and search page references.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="#" id="sharePointAccessNotes" target="_blank" rel="noreferrer noopener">Connect to SharePoint using Microsoft Access</a><span class="ref-group-label ref-group-admin">Admin</span></h3>
+            <p>Use Microsoft Access to connect directly to SharePoint lists for fast bulk querying, validation, reporting, and record maintenance against live SharePoint data.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="#" id="tipsTricksUsage" target="_blank" rel="noreferrer noopener">💡 Tips &amp; Tricks Usage</a><span class="ref-group-label ref-group-knowledge">Guides</span></h3>
+            <p>How to search, use, add, and maintain Tips &amp; Tricks entries, including Best Bets, external source links, internal examples, search terms, and format samples.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="#" id="sharePointMiscNotes" target="_blank" rel="noreferrer noopener">🧩 Misc Notes</a><span class="ref-group-label ref-group-misc">Handoff</span></h3>
+            <p>Small SharePoint handoff notes, reminders, mailbox references, and other useful leftovers that do not belong in a full procedure.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="#" id="prtgHypervMonitoring" target="_blank" rel="noreferrer noopener">📊 PRTG Hyper-V Monitoring</a><span class="ref-group-label ref-group-operations">Operations</span></h3>
+            <p>Current-state handoff for PRTG monitoring of <code>\univac-svr1</code> and <code>\univac-svr2</code>, including scripts, shares, PRTG sensors, data flow, and maintenance notes.</p>
+          </article>        </div>
+      </section>
+
+      <section class="section-block">
+        <h2>Programming &amp; Automation Guides</h2>
+        <p class="section-intro">Code standards, flow maintenance, and editor instructions.</p>
+        <div class="link-list">
+          <article class="link-item"><h3><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">💻 IT Programming Style Guide</a></h3><p>HTML, PowerShell, script structure, naming, and version history standards.</p></article>
+          <article class="link-item"><h3><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">⚙️ Power Automate Standards</a></h3><p>Solution flows, connection references, ownership, editing, and validation.</p></article>
+          <article class="link-item"><h3><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">📝 Using VS Code</a></h3><p>Editor setup and day-to-day instructions for working with City IT code.</p></article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2>Skills Procedures</h2>
+        <p class="section-intro">Operator procedures for using Dimpy skills on repeatable IT work.</p>
+        <div class="link-list">
+          <article class="link-item best-bet">
+            <h3><a href="NITRO_M365_Converter_Migration_Guide.html" target="_blank" rel="noreferrer noopener">🔄 NITRO M365 Converter Migration Guide</a><span class="best-bet-badge">Best Bet</span></h3>
+            <p>Step-by-step operator guide for migrating a NITRO/Crow Canyon process to parallel SharePoint/Microsoft Lists and Power Automate using the NITRO M365 Converter skill.</p>
+          </article>
+          <article class="link-item">
+            <h3><a href="M365_DocGen_Operator_Guide.html" target="_blank" rel="noreferrer noopener">📄 M365 DocGen Operator Guide</a></h3>
+            <p>Operator guide for documenting Power Automate based flows and their deployed SharePoint configuration using the M365 DocGen skill.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section aria-label="Dimpy quick help column">
+      <section class="section-block">
+        <h2>Dimpy Quick Help</h2>
+        <p class="section-intro">Prompting, Company Knowledge, technician guidance, and Dimpy behavior references for getting cleaner results with less babysitting.</p>
+        <div class="link-list">
+          <article class="link-item best-bet">
+            <h3><a href="https://chatgpt.com/?q=Use%20the%20SharePoint%20Knowledge%20Navigator%20skill." target="_blank" rel="noreferrer noopener">🧭 Ask SharePoint Knowledge Navigator</a><span class="best-bet-badge">🙏 Hail Mary</span></h3>
+            <p>Open a new ChatGPT chat to ask about IT SharePoint procedures, scripts, or related skills. You can also request a topic summary or index.</p>
+          </article>
+          <article class="link-item best-bet">
+            <h3><a href="./CheatSheet/Dimpy_Company_Knowledge.html" target="_blank" rel="noreferrer noopener">🏛️ Company Knowledge</a><span class="best-bet-badge">Best Bet</span></h3>
+            <p>Your best bet when you need Dimpy to find, explain, compare, or connect City documentation across SharePoint, Teams, OneDrive, Outlook, procedures, and related systems.</p>
+          </article>
+
+          <article class="link-item">
+            <h3>🧠 Dimpy Quick Access</h3>
+            <p>Jump to the most-used Dimpy reference pages and guides.</p>
+            <ul class="compact-link-list">
+              <li><a href="#" id="quickCheatSheet" target="_blank" rel="noreferrer noopener">Cheat Sheet</a></li>
+              <li><a href="#" id="quickSkills" target="_blank" rel="noreferrer noopener">Skills</a></li>
+              <li><a href="#" id="quickSeeds" target="_blank" rel="noreferrer noopener">Seeds</a></li>
+              <li><a href="#" id="quickBehavior" target="_blank" rel="noreferrer noopener">Behavior Guide</a></li>
+              <li><a href="#" id="quickMiscNotes" target="_blank" rel="noreferrer noopener">Misc Notes</a></li>
+            </ul>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="./CheatSheet/ChatGPT_Field_Guide_IT_Technicians.html" target="_blank" rel="noreferrer noopener">🛠️ ChatGPT Field Guide for IT Technicians</a></h3>
+            <p>Technician-focused guidance for using ChatGPT during IT support, including troubleshooting, research, analysis, documentation review, and field-ready prompting.</p>
+          </article>
+
+          <article class="link-item">
+            <h3><a href="#" id="chatGptProfileUsage" target="_blank" rel="noreferrer noopener">📋 Usage Profile</a></h3>
+            <p>Dimpy working-style reference covering common friction points, preferred prompting patterns, and ways to get cleaner results with fewer corrections.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="topbar">
+    <div class="topbar-left">
+      <div class="header-leftwrap">
+        
+        <div class="header-desc">09-29-2026 Art Malin / ChatGPT - mark two Hail Mary starting points.</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="header-desc">SharePoint_Reference_Desk_v1.65.html</div>
+    </div>
+  </footer>
+</div>
+<script>
+    /*
+      06-18-2026
+      Author: Art Malin / ChatGPT
+      Filter Reference Desk sections from the header search box and highlight visible search terms.
+    */
+    document.addEventListener("DOMContentLoaded", function () {
+      var pageSearch = document.getElementById("pageSearch");
+      var sectionBlocks = Array.prototype.slice.call(document.querySelectorAll(".section-block"));
+
+      function NormalizeText(value) {
+        return (value || "").toLowerCase();
+      }
+
+      function EscapeRegExp(value) {
+        return String(value).split("").map(function (character) {
+          return "\\^$*+?.()|[]{}-/".indexOf(character) !== -1 ? "\\" + character : character;
+        }).join("");
+      }
+
+      function ClearSearchHighlights() {
+        Array.prototype.slice.call(document.querySelectorAll(".search-hit")).forEach(function (hit) {
+          var parent = hit.parentNode;
+          hit.replaceWith(document.createTextNode(hit.textContent));
+          if (parent) parent.normalize();
+        });
+      }
+
+      function GetSearchTerms(query) {
+        return (query || "").split(/\s+/).filter(function (term) {
+          return term.length > 0;
+        });
+      }
+
+      function HighlightTerms(scope, terms) {
+        if (!terms.length || !scope || scope.classList.contains("search-hidden")) return;
+
+        var pattern = terms.map(EscapeRegExp).join("|");
+        var regex = new RegExp("(" + pattern + ")", "gi");
+        var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            var parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            if (parent.closest("script, style, input, button, .search-hit")) return NodeFilter.FILTER_REJECT;
+            if (!regex.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+            regex.lastIndex = 0;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        nodes.forEach(function (node) {
+          var text = node.nodeValue;
+          var fragment = document.createDocumentFragment();
+          var lastIndex = 0;
+          regex.lastIndex = 0;
+
+          text.replace(regex, function (match, ignored, offset) {
+            if (offset > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.slice(lastIndex, offset)));
+            }
+            var mark = document.createElement("span");
+            mark.className = "search-hit";
+            mark.textContent = match;
+            fragment.appendChild(mark);
+            lastIndex = offset + match.length;
+            return match;
+          });
+
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          }
+          node.parentNode.replaceChild(fragment, node);
+        });
+      }
+
+      function SetSearchVisibility(query) {
+        ClearSearchHighlights();
+
+        sectionBlocks.forEach(function (section) {
+          var sectionMatches = !query || NormalizeText(section.textContent).indexOf(query) !== -1;
+          var items = Array.prototype.slice.call(section.querySelectorAll(".link-item"));
+          var visibleItems = 0;
+
+          if (items.length) {
+            items.forEach(function (item) {
+              var itemMatches = !query || NormalizeText(item.textContent).indexOf(query) !== -1;
+              item.classList.toggle("search-hidden", !itemMatches);
+              if (itemMatches) visibleItems += 1;
+            });
+            section.classList.toggle("search-hidden", query && visibleItems === 0 && !sectionMatches);
+          } else {
+            section.classList.toggle("search-hidden", query && !sectionMatches);
+          }
+        });
+
+        if (query) {
+          var terms = GetSearchTerms(query);
+          sectionBlocks.forEach(function (section) {
+            HighlightTerms(section, terms);
+          });
+        }
+      }
+
+      if (pageSearch) {
+        pageSearch.addEventListener("input", function () {
+          SetSearchVisibility(NormalizeText(pageSearch.value).trim());
+        });
+      }
+    });
+  </script>
+<script>
+    /*
+      03-31-2026
+      Author: Art Malin / ChatGPT
+      Wire the Dimpy top navigation links from the configured page URLs.
+    */
+    document.addEventListener("DOMContentLoaded", function () {
+      var map = {
+        navReferenceDesk: window.SHAREPOINT_REFERENCE_DESK_URL,
+        navCheat: window.CHEATSHEET_URL,
+        navSkills: window.SKILLS_URL,
+        navSeeds: window.SEEDS_URL,
+        navBehavior: window.BEHAVIOR_GUIDE_URL,
+        navMiscNotes: window.SHAREPOINT_MISC_NOTES_URL,
+        quickCheatSheet: window.CHEATSHEET_URL,
+        quickSkills: window.SKILLS_URL,
+        quickSeeds: window.SEEDS_URL,
+        quickBehavior: window.BEHAVIOR_GUIDE_URL,
+        quickMiscNotes: window.SHAREPOINT_MISC_NOTES_URL,
+        sharePointSearchReference: window.SHAREPOINT_SEARCH_REFERENCE_URL,
+        sharePointAccessNotes: window.SHAREPOINT_MISC_NOTES_URL + "#access",
+        sharePointMiscNotes: window.SHAREPOINT_MISC_NOTES_URL,
+        tipsTricksUsage: window.TIPS_TRICKS_USAGE_URL,
+        prtgHypervMonitoring: window.PRTG_HYPERV_MONITORING_URL,
+        chatGptProfileUsage: window.CHATGPT_PROFILE_USAGE_URL
+      };
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.href = map[id];
+      });
+    });
+  </script>
+
+<script>
+    /*
+      06-16-2026
+      Author: Art Malin / ChatGPT
+      Opens and closes the NITRO contacts overlay from the SharePoint Procedures heading link.
+    */
+
+    // Open the NITRO contacts overlay and move focus to the close button.
+    function OpenNitroContactsModal() {
+      var modal = document.getElementById("nitroContactsModal");
+      var closeButton = document.getElementById("closeNitroContacts");
+      if (!modal) return;
+      modal.classList.add("is-open");
+      if (closeButton) closeButton.focus();
+    }
+
+    // Close the NITRO contacts overlay and return focus to the heading link.
+    function CloseNitroContactsModal() {
+      var modal = document.getElementById("nitroContactsModal");
+      var openButton = document.getElementById("openNitroContacts");
+      if (!modal) return;
+      modal.classList.remove("is-open");
+      if (openButton) openButton.focus();
+    }
+
+    // Main execution.
+    document.addEventListener("DOMContentLoaded", function () {
+      var modal = document.getElementById("nitroContactsModal");
+      var openButton = document.getElementById("openNitroContacts");
+      var closeButton = document.getElementById("closeNitroContacts");
+
+      if (openButton) {
+        openButton.addEventListener("click", OpenNitroContactsModal);
+      }
+
+      if (closeButton) {
+        closeButton.addEventListener("click", CloseNitroContactsModal);
+      }
+
+      if (modal) {
+        modal.addEventListener("click", function (event) {
+          if (event.target === modal) CloseNitroContactsModal();
+        });
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") CloseNitroContactsModal();
+      });
+    });
+  </script>
+
+</body>
+</html>

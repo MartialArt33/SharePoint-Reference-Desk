@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!--
+PROCESS DOCUMENT VERSION HISTORY
+v7.3.8 - 09-17-2026 - Corrected SRD header links and aligned the process-output version with DocGen v7.3.8.
+v7.3.5 - 09-08-2026 - Full Existing Process source-first refresh; preserved Index byte-for-byte; applied the v7.3.5 canonical header/support bundle and synchronized final artifacts.
+v7.3.0 - 09-01-2026 - Narrative Refresh from current source and process narrative; applied DocGen v7.3.0 header and support controls.
+v7.2.9 - 08-24-2026 - Refreshed narrative and downstream process sections from current source and supplied process narrative.
+v7.1.1 - 08-19-2026 - Renamed section title "Process Inventory Reference" to "Index".
+-->
+<!-- Generated from Travel_Requests_extracted_data_v7.3.5.zip using current source evidence, the selected process overlay, and the selected process narrative. -->
+<title>Travel Requests Process Documentation v7.3.8</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+:root {
+  --blue: #0d6efd;
+  --bg: #f4f7f9;
+  --text: #1a1a1a;
+  --muted: #666;
+  --link: var(--blue);
+  --border: #d0d7de;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+li { margin: 4px 0; }
+
+header,
+footer {
+  background: var(--blue);
+  color: #fff;
+}
+
+header {
+  padding: 8px 16px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+header .subtitle {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 12px auto 24px;
+  padding: 0 16px;
+}
+
+footer {
+  padding: 10px 20px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.section {
+  margin: 18px 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.section > h2 {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 4px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 12px;
+  font-size: 13px;
+  margin: 0;
+  color: var(--text);
+}
+
+.label {
+  font-weight: 600;
+  color: #000;
+}
+
+details { margin-top: 6px; }
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+  user-select: none;
+  list-style: none;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▶ "; font-size: 11px; }
+details[open] > summary::before { content: "▼ "; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  margin-left: 0;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+th {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.group-row td {
+  padding: 3px 8px;
+  line-height: 1.1;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.group-header td {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.group-header td a { color: #ffffff; }
+
+.indent-22 { margin-left: 22px; }
+.indent-22 ul,
+.indent-22 ol { margin-left: 0; }
+.indent-22 table { margin-left: 0; }
+.text-black { color: #000; }
+
+.small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #000;
+}
+
+.dp-sep {
+  margin: 0 6px;
+  color: var(--muted);
+}
+
+.entry-point-scheduled {
+  display: inline-block;
+  margin: 1px 4px 1px 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.entry-point-scheduled a {
+  color: #ffffff;
+}
+
+.entry-point-scheduled--nitro {
+  background: #F59E0B;
+}
+
+.entry-point-scheduled--pa {
+  background: #2563EB;
+}
+
+.dp-action {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-left: 5px solid rgba(13,110,253,0.35);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.dp-action--person { border-left-color: #0d6efd; }
+.dp-action--system { border-left-color: #198754; }
+
+.dp-col {
+  display: inline-block;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+a.internal-link {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(13, 110, 253, 0.45);
+}
+a.internal-link:hover { text-decoration: underline; }
+
+.faq-list { display: grid; gap: 8px; }
+.faq-item { border: 1px solid var(--border); border-radius: 8px; background: #ffffff; }
+.faq-item > summary { font-size: 14px; padding: 10px 12px; }
+.faq-item > div { padding: 0 12px 12px 12px; }
+
+ul.dp-steps {
+  margin: 0;
+  padding-left: 18px;
+}
+
+ul.dp-steps > li { margin: 6px 0; }
+
+ul.dp-steps ul.dp-choices {
+  margin-top: 4px;
+  padding-left: 18px;
+}
+
+ul.dp-steps ul.dp-choices > li { margin: 3px 0; }
+
+.dp-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dp-meta-sys,
+.dp-meta-it,
+.dp-meta-gotcha {
+  display: block;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  list-style: none;
+  font-style: normal;
+}
+
+.dp-meta-sys {
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+}
+.dp-meta-it {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+}
+.dp-meta-gotcha {
+  color: #aa4a4a;
+  background: #ffe8e6;
+  border: 1px solid #f2a7a0;
+}
+
+.dp-label {
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.mermaid { margin-top: 8px; }
+.mermaid svg { max-width: 100%; height: auto; background: #ffffff; }
+.mermaid .edgeLabel { font-size: 11px; font-weight: 400; }
+.mermaid .edgeLabel rect { fill: #ffffff; }
+
+#issues-needs-review > details > summary,
+#issues-needs-review > details > summary::before {
+  color: #800000;
+}
+
+.link-caveat {
+  margin-left: 0.35em;
+  color: #6b7280;
+  font-size: 0.78em;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9px;
+  height: 12px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge-nitro { background: #F59E0B; }
+.badge-powerautomate { background: #2563EB; }
+
+.diagram-legend { margin: 0 0 10px 0; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; background: #ffffff; display: inline-block; max-width: 100%; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+.diagram-legend-title { display: none; }
+.legend-grid { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; }
+.legend-item { display: flex; align-items: center; gap: 4px; min-height: 14px; font-size: 10px; line-height: 1.15; white-space: nowrap; }
+.swatch { display: inline-block; width: 17px; height: 9px; border-radius: 3px; border: 2px solid #64748b; background: #fff; }
+.swatch.form { border-color: #f59e0b; background: #fef3c7; }
+.swatch.wf { border-color: #198754; background: #fef3c7; }
+.swatch.ca { border-color: #dc2626; background: #fef3c7; }
+.swatch.pa { border-color: #2563eb; background: #eef6ff; }
+.swatch.app { border-color: #742774; background: #f6eaf6; }
+.swatch.list { border-width: 1px; border-color: #64748b; background: #f1f5f9; border-radius: 5px; }
+.swatch.sublist { border-width: 1px; border-style: dashed; border-color: #94a3b8; background: #f8fafc; border-radius: 5px; }
+#process-components tr.component-child-row > td:first-child { padding-left: 28px; font-size: 11px; }
+/* Form-associated button and link rows use the doubled first-level indent and no hierarchy arrow. */
+.config-child-row td:first-child { padding-left: 28px; font-size: 12px; }
+.config-child-row td:first-child::before { content: none; }
+.config-child-row .config-detail { margin-left: 0; }
+#process-components table,
+#process-components th,
+#process-components td,
+#process-components a {
+  font-size: 11px;
+}
+
+#process-components > details > summary {
+  font-size: 15px;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3),
+#process-components .list-detail-group,
+#process-components .list-detail-group summary,
+#process-components .view-line,
+#process-components .json-item-detail,
+#process-components .json-item-detail summary,
+#process-components .json-item,
+#process-components .json-item pre,
+#process-components .config-detail,
+#process-components .config-detail summary,
+#process-components .config-detail pre {
+  font-size: 10px;
+}
+
+.list-name-cell > .list-detail-group {
+  margin: 2px 0 0 28px;
+  padding: 0;
+  border: 0;
+  font-size: 10px;
+  line-height: 1.25;
+}
+.list-name-cell > .list-detail-group > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+  border: 0;
+}
+.list-name-cell > .list-detail-group > summary::before,
+.list-name-cell .json-item-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+  font-size: 8px;
+}
+.list-name-cell > .list-detail-group[open] > summary::before,
+.list-name-cell .json-item-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+.view-line, .json-item-detail { margin: 2px 0 2px 18px; }
+.json-item-detail > summary {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+}
+.json-item { margin: 0; }
+.json-item-label { font-weight: 600; color: var(--blue); }
+.json-item pre { margin: 3px 0 5px 0; }
+.trigger-line {
+  display: block;
+  margin: 1px 0;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  font-size: 10px;
+}
+
+.config-detail {
+  margin: 3px 0 3px 22px;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.config-detail > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 1px 0;
+}
+
+.config-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+}
+
+details.config-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+
+.config-detail pre,
+.json-item pre {
+  margin: 4px 0 0 0;
+  padding: 6px 8px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+
+
+
+/* v8.4.10 DocGen formatting locks */
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary::before { color: var(--blue); }
+.overview { border: 0; }
+.overview .label { font-weight: 600; color: #000; }
+.process-components-table th:nth-child(2),
+.process-components-table td:nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+}
+.process-components-table td:nth-child(4) { white-space: normal; }
+.group-row td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Template-only regression patch: v2.3.7-compatible display adjustments */
+.section > h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+  text-decoration: none;
+}
+.section > details > summary::before { color: var(--blue); }
+.section summary,
+.section summary:hover,
+.section summary:focus {
+  text-decoration: none;
+}
+
+/* Final cascade lock: keep the direct Issues title and arrow maroon. */
+#issues-needs-review > details > summary,
+#issues-needs-review > details > summary::before {
+  color: #800000;
+}
+.overview { border: 0; }
+.overview .label {
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+}
+#process-components table {
+  table-layout: auto;
+}
+#process-components th:nth-child(1),
+#process-components td:nth-child(1),
+#process-components th:nth-child(2),
+#process-components td:nth-child(2),
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  white-space: nowrap;
+}
+#process-components th:nth-child(2),
+#process-components td:nth-child(2) {
+  width: 1%;
+}
+#process-components td:nth-child(4) { white-space: normal; }
+#process-components .group-row td,
+#process-components .group-header td,
+.group-row td,
+.group-header td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+#internal-flow-routing-and-details > details > div > details {
+  margin: 6px 0;
+}
+#internal-flow-routing-and-details > details > div > details > summary {
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: none;
+  padding: 4px 0;
+}
+#internal-flow-routing-and-details .dp-action {
+  margin: 6px 0 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Batch 3 overview legend layout: keep overview details and compact emoji legend side by side. */
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: start;
+}
+.overview-layout .overview {
+  margin: 0;
+}
+.emoji-legend--overview {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 3px 10px;
+  align-content: start;
+  justify-content: start;
+}
+@media (max-width: 900px) {
+  .overview-layout {
+    grid-template-columns: 1fr;
+  }
+  .emoji-legend--overview {
+    grid-template-columns: repeat(2, max-content);
+    justify-self: start;
+  }
+}
+
+
+/* v7.3.8 canonical flat process header/support bundle */
+.process-header-main,
+.process-header-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto;
+  max-width: 1100px;
+}
+.process-header-main { justify-content: space-between; }
+.header-title-row { align-items: baseline; display: flex; flex-wrap: wrap; gap: 10px; }
+.header-title { font-size: 20px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.header-site { color: rgba(255,255,255,.9); font-size: 18px; line-height: 1; white-space: nowrap; }
+.header-actions { display: flex; }
+.process-header-nav { margin-top: 4px; }
+.header-links { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; width: 100%; }
+.header-links a,
+.header-link-action,
+.topbar-action-button { color: rgba(255,255,255,.96); text-decoration: none; }
+.header-links a:hover,
+.header-links a:focus,
+.header-link-action:hover,
+.header-link-action:focus { text-decoration: underline; }
+.header-link-action { background: transparent; border: 0; cursor: pointer; font: inherit; margin-left: auto; margin-right: 13px; padding: 0; }
+.topbar-action-button { align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; box-shadow: none; cursor: pointer; display: inline-flex; font: inherit; font-size: 12px; font-weight: 400; padding: 6px 12px; }
+.topbar-action-button:hover,
+.topbar-action-button:focus { background: rgba(255,255,255,.20); box-shadow: none; text-decoration: none; }
+.modal-backdrop { align-items: flex-start; background: rgba(8,27,47,.45); display: none; inset: 0; justify-content: center; padding: 80px 16px 24px; position: fixed; z-index: 1000; }
+.modal-backdrop.is-open { display: flex; }
+.modal-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,.28); max-height: calc(100vh - 120px); overflow: auto; padding: 18px 20px; width: min(960px, 100%); }
+.troubleshoot-modal .modal-card { box-sizing: border-box; max-height: none; width: min(440px, 100%); }
+.modal-header { align-items: flex-start; display: flex; gap: 14px; justify-content: space-between; margin-bottom: 10px; }
+.modal-header h2 { color: #0d6efd; font-size: 18px; line-height: 1.2; margin: 0; }
+.modal-close { background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 16px; line-height: 1.3; padding: 2px 8px; }
+.modal-card h3 { color: #084298; font-size: 14px; margin: 12px 0 5px; }
+.contact-note { color: var(--muted); margin: 0; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+.resource-links a, .modal-card a { color: var(--link); font-weight: 700; text-decoration: underline; }
+.contact-table { border-collapse: collapse; margin: 10px 0 12px; width: 100%; }
+.contact-table th, .contact-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.contact-table th { background: #eef4fb; color: #084298; }
+.troubleshoot-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.troubleshoot-actions a, .troubleshoot-actions button { border: 1px solid var(--blue); border-radius: 6px; cursor: pointer; font: inherit; padding: 7px 11px; text-decoration: none; }
+.troubleshoot-actions a { background: var(--blue); color: #fff; }
+.troubleshoot-actions button { background: #fff; color: var(--blue); }
+@media (max-width: 760px) {
+  .process-header-main { align-items: flex-start; flex-direction: column; }
+  .process-header-nav { align-items: flex-start; }
+  .header-link-action { margin-left: 0; margin-right: 0; }
+  .header-site { font-size: 16px; }
+}
+.walkthrough-artifact { font-weight: 700; }
+.walkthrough-artifact.nitro-form { color: #f59e0b; }
+.walkthrough-artifact.ms-form { color: #00796b; }
+.walkthrough-artifact.wf { color: #198754; }
+.walkthrough-artifact.ca { color: #dc2626; }
+.walkthrough-artifact.pa { color: #2563eb; }
+.walkthrough-artifact.app { color: #742774; }
+.walkthrough-button { font-weight: 700; }
+.walkthrough-phase { margin: 6px 0; }
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<script>
+/*
+Created: 05-22-2026
+Author: OpenAI
+Description: Template-only display cleanup for DocGen generated HTML. Adjusts Process Components presentation without changing generated data.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  var pc = document.querySelector("#process-components table tbody");
+  if (pc) {
+    var inSharePointLists = false;
+    Array.prototype.forEach.call(pc.rows, function (row) {
+      if (row.classList.contains("group-row") || row.classList.contains("group-header")) {
+        var groupText = (row.textContent || "").trim().toUpperCase();
+        inSharePointLists = groupText === "SHAREPOINT LISTS";
+        return;
+      }
+      if (inSharePointLists && row.cells.length > 1) {
+        row.cells[1].innerHTML = "";
+      }
+    });
+  }
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+
+<script>
+/*
+Created: 04-17-2026
+Author: OpenAI
+Description: Initialize Mermaid for relationship and high-level process diagrams.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+</head>
+<body>
+<header data-process-name="Travel Requests" data-documentation-location="https://siliconfallsorg.sharepoint.com/sites/CityHallITDept/SharePoint/SharePoint%20Procedures/Process-Root/Process%20Files/Travel%20Requests">
+  <div class="process-header-main">
+    <div class="header-title-row">
+      <div class="header-title">Travel Requests Process</div>
+      <div class="header-site">Site - Finance</div>
+    </div>
+    <div class="header-actions">
+      <button class="topbar-action-button" id="troubleshoot-button" type="button">Troubleshoot this process</button>
+    </div>
+  </div>
+  <div class="process-header-nav">
+    <nav class="header-links" aria-label="Process resources">
+      <a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span>
+      <a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span>
+      <a href="CheatSheet/Dimpy_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a>
+      <button class="header-link-action" id="openNitroContacts" type="button">NITRO Contacts</button>
+    </nav>
+  </div>
+</header>
+<div class="modal-backdrop troubleshoot-modal" id="troubleshootModal" role="dialog" aria-modal="true" aria-labelledby="troubleshootTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h2 id="troubleshootTitle">Troubleshoot Travel Requests</h2>
+        <p class="contact-note">A new ChatGPT window will open. Describe the problem and attach the affected process files. Include screenshots or other helpful information.</p>
+      </div>
+      <button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button>
+    </div>
+    <div class="troubleshoot-actions">
+      <button id="troubleshoot-cancel" type="button">Cancel</button>
+      <a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="nitroContactsModal" role="dialog" aria-modal="true" aria-labelledby="nitroContactsTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div><h2 id="nitroContactsTitle">NITRO / Crow Canyon Contacts</h2><p class="contact-note">Reference contacts and official resources for NITRO Studio and Crow Canyon support.</p></div>
+      <button type="button" class="modal-close" id="closeNitroContacts" aria-label="Close NITRO contacts">×</button>
+    </div>
+    <h3>Official resources</h3>
+    <div class="resource-links">
+      <a href="https://www.crowcanyon.com" target="_blank" rel="noreferrer noopener">Website</a><a href="https://www.crowcanyon.com/nitro-studio/" target="_blank" rel="noreferrer noopener">NITRO Studio</a><a href="https://www.crowcanyon.help/" target="_blank" rel="noreferrer noopener">Support</a><a href="https://www.crowcanyon.help/forum/" target="_blank" rel="noreferrer noopener">Forum</a><a href="https://www.crowcanyon.info/nitro/appmanual_v2/index.html?nitro-studio.html" target="_blank" rel="noreferrer noopener">User Manual</a><a href="https://www.crowcanyon.com/submit-support-ticket/" target="_blank" rel="noreferrer noopener">Submit Support Ticket</a>
+    </div>
+    <h3>Support path</h3><p class="contact-note">Start with the forum and user manual for known issues or configuration questions. If the answer is not clear, submit a support ticket through Crow Canyon. Do not start with individual contacts unless the issue is already part of an active project, account discussion, or escalation.</p>
+    <h3>Contacts</h3>
+    <table class="contact-table" aria-label="Crow Canyon contacts"><thead><tr><th>Name</th><th>Role / Notes</th><th>Email</th><th>Phone</th></tr></thead><tbody>
+      <tr><td>John von Neumann</td><td>Sales &amp; Account Management; account reviews, renewals, and commercial questions.</td><td><a href="mailto:john.vonneumann@example.com">john.vonneumann@example.com</a></td><td></td></tr><tr><td>Grace Hopper</td><td>Senior Project Manager; project planning, implementations, and larger enhancement efforts.</td><td><a href="mailto:grace.hopper@example.com">grace.hopper@example.com</a></td><td></td></tr><tr><td>Alan Turing</td><td>Senior Support; technical support and troubleshooting.</td><td><a href="mailto:alan.turing@example.com">alan.turing@example.com</a></td><td>(555) 010-1946</td></tr><tr><td>Ada Lovelace</td><td>Heads up support and development.</td><td><a href="mailto:ada.lovelace@example.com">ada.lovelace@example.com</a></td><td>(707) 746-5272</td></tr><tr><td>Charles Babbage</td><td>CEO; executive, contract, and relationship escalation.</td><td><a href="mailto:charles.babbage@example.com">charles.babbage@example.com</a></td><td>Office: (707) 746-5272<br/>Mobile: (555) 010-1837</td></tr>
+    </tbody></table>
+    <h3>Corporate information</h3><p class="contact-note">Crow Canyon Software, 565 Lori Drive #71, Benicia, CA 94510. Main phone: (707) 746-5272.</p>
+  </div>
+</div>
+<main>
+<section class="section">
+<h2>Overview</h2>
+<!--
+      SECTION SCHEMA: OVERVIEW
+      - Overview rendering rules live in references/html-generation-rules.md. Section inclusion and empty-section behavior live in references/section-classification-rules.md.
+      -->
+<!-- LOCKED WRAPPER: Preserve class overview-layout exactly; never substitute overview-with-legend or another wrapper. -->
+<div class="overview-layout">
+<div class="overview">
+<div class="label">Purpose</div>
+<div>Manages employee travel requests from submission and supervisory approval through reminders, Finance processing, payroll completion, and calendar updates.</div>
+<div class="label">Site</div>
+<div><a href="Notice.html?from=sharepoint" target="_blank">Finance</a> | <a href="Notice.html?from=sharepoint" target="_blank">NITRO Studio</a></div>
+<div class="label">Primary Platform</div>
+<div><span class="badge badge-nitro" title="NITRO">N</span> <span class="badge badge-powerautomate" title="Power Automate">PA</span> </div>
+<!-- If no form exists, render exact text: No associated form; then append qualifying scheduled entries. -->
+<div class="label">Entry Points</div>
+<!-- Render only forms and artifacts whose normalized Trigger is exactly ⏰ Scheduled. Do not infer eligibility from Schedule alone. -->
+<div>📝 <a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals Form</a> <span class="dp-sep">|</span> 📝 <a href="Notice.html?from=sharepoint" target="_blank">Travel Requests Form</a> <span class="dp-sep">|</span> ⏰ <span class="entry-point-scheduled entry-point-scheduled--nitro">Reminder for late TR approval tasks</span></div>
+</div>
+<div class="emoji-legend emoji-legend--overview"><span>⏰ Scheduled</span><span>🔘 Button</span><span>✏️ Item modified</span><span>➕ Create</span><span>🆕 Item created</span><span>🆕/✏️ Created or Modified</span><span>🎯 Filter/query</span><span>👁️ View</span><span>👤 User/manual</span><span>💾 Save/update</span><span>📄 Generate document</span><span>📝 Form</span><span>📫 Notification/email</span><span>↗️ Link</span><span>🖱️ List View</span><span>👥 Multiple</span><span>💻 Code</span><span>🚦 Condition</span></div>
+</div>
+</section>
+<section class="section" id="process-summary">
+<h2>Process Summary</h2>
+<div class="indent-22 text-black">Employees record travel, approval, and cost information in the Travel Requests Form and may clone a completed request for additional travelers. When the request is marked ready, submission starts the supervisor and department-head approval sequence. Approval decisions update the request log and determine the next route; approved requests continue to Finance and payroll, while returned or denied requests notify the traveler. Scheduled reminders follow up on overdue approvals, and Power Automate maintains the Finance calendar title.</div>
+</section>
+<!--
+FORM DISPLAY NAME LOCK
+- Prefix every rendered Form display name exactly once with 📝.
+- Apply to Form rows, Entry Points, view references, and other proven Form-name cross-references.
+- Do not prefix non-Form artifacts or ordinary prose.
+-->
+<!--
+FORM BUTTON RENDERING LOCK
+- Preserve all button records in JSON; consolidate only HTML rows.
+- Same Form + same visible button text + same effective target + Submit and Custom Action contexts => one row.
+- Trigger values: ▶️ Submit, Custom Action | ▶️ Submit | ▶️ Custom Action.
+- Proven Custom Action description: Invokes Custom Action: <CustomActionDisplayName>.
+-->
+<section class="section" id="process-components">
+<details>
+<summary>Index</summary>
+
+
+<div class="indent-22">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>List</th>
+<th>Trigger / Run Context</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr class="group-row group-header"><td colspan="4">SHAREPOINT LISTS</td></tr><tr><td><div class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a><details class="list-detail-group"><summary>👁️ Views</summary><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" target="_blank">Due</a> — WF Reminder for late TR approval tasks</div></details></div></td><td>-</td><td>-</td><td>Stores approval tasks and decisions associated with travel requests.</td></tr><tr><td><div class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></div></td><td>-</td><td>-</td><td>Stores employee travel requests, costs, processing status, and calendar information.</td></tr><tr class="group-row group-header"><td colspan="4">NITRO FORMS</td></tr><tr><td><a href="Notice.html?from=sharepoint" target="_blank">📝 Travel Request Approvals Form</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td>📝 NITRO Form</td><td>Lets supervisors review travel requests and record approval, return, or denial decisions.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">↗️ [Travel Request|TravelRequest] ↗️</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td>↗️ Link on 📝 Travel Request Approvals Form</td><td>Opens [Travel Request|TravelRequest] ↗️.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">↗️ 📅 Travel &amp; Training Calendar</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td>↗️ Link on 📝 Travel Request Approvals Form</td><td>Opens the Travel and Training calendar view.</td></tr><tr class="component-child-row"><td>🔘 Approve</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td>🔘 Custom Action</td><td>Invokes Custom Action: Approve Travel Request</td></tr><tr class="component-child-row"><td>🔘 Deny</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td>🔘 Custom Action</td><td>Invokes Custom Action: Process TR Approval Task</td></tr><tr class="component-child-row"><td>🔘 Return</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td>🔘 Custom Action</td><td>Invokes Custom Action: Return Travel Request</td></tr><tr><td><a href="Notice.html?from=sharepoint" target="_blank">📝 Travel Requests Form</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>📝 NITRO Form</td><td>Lets employees enter, review, and submit travel requests and related costs.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">↗️ Instructions</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>↗️ Link on 📝 Travel Requests Form</td><td>Opens employee and supervisor instructions for submitting and approving travel requests.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">↗️ Pending payroll tasks</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>↗️ Link on 📝 Travel Requests Form</td><td>Opens the view of travel requests awaiting payroll processing.</td></tr><tr class="component-child-row"><td><a href="https://www.gsa.gov/travel/plan-book/per-diem-rates" target="_blank">↗️ Per diem (GSA)</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>↗️ Link on 📝 Travel Requests Form</td><td>Opens current federal per diem rate information.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">↗️ Personnel Handbook</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>↗️ Link on 📝 Travel Requests Form</td><td>Opens the Personnel Handbook used as a travel-policy reference.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">↗️ See all your Travel Request approvals</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>↗️ Link on 📝 Travel Requests Form</td><td>Opens the current user's travel-request approval tasks.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">↗️ 📅 Travel &amp; Training Calendar</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>↗️ Link on 📝 Travel Requests Form</td><td>Opens the Travel and Training calendar view.</td></tr><tr class="component-child-row"><td>🔘 Clone Travel Request</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>🔘 Submit</td><td>Invokes Custom Action: Clone TR</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">🔘 Payroll Complete</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>🔘 Submit</td><td>Invokes Custom Action: Payroll Complete</td></tr><tr class="component-child-row"><td>🔘 Submit for Approval</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>🔘 Submit</td><td>Invokes Custom Action: Submit Travel Request</td></tr><tr class="group-row group-header"><td colspan="4">NITRO WORKFLOWS</td></tr><tr><td>Inherit permissions</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>👤 User/manual</td><td>Inherit permissions performs the configured Remove Unique permissions actions.</td></tr><tr><td>New TR approval notification</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td>🆕 Item created</td><td>New TR approval notification performs the configured Notify Approver, Approver position payroll, Notify Payroll actions.</td></tr><tr><td>Process TR Approval Task</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td>👤 User/manual</td><td>To adjust status Imported from NITROWorkflowSettings  With new fixes presumed correct  All updates in variables</td></tr><tr><td>Process Travel Request</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>👤 User/manual</td><td>Generates task based on approval position or status and is Started from form CA Start Process Travel Request</td></tr><tr><td>Reminder for late TR approval tasks</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td>⏰ Daily at 09:00</td><td>Reminder for late TR approval tasks performs the configured Send Reminder, Log reminder sent actions.</td></tr><tr class="group-row group-header"><td colspan="4">CUSTOM ACTIONS</td></tr><tr><td>Approve Travel Request</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td><span class="trigger-line">🖱️ List View | 👥 Multiple</span></td><td>Click to approve<span class="trigger-line">🔘 Custom Action on 📝 Travel Request Approvals Form</span></td></tr><tr><td>Call Inherit permissions</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td><span class="trigger-line">🖱️ List View | 👥 Multiple</span></td><td>Call Inherit permissions performs the configured action steps for Travel Requests.</td></tr><tr><td>Clone TR</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td><span class="trigger-line">🖱️ List View</span></td><td>Clone TR performs the configured action steps for Travel Requests.<span class="trigger-line">🔘 Submit on 📝 Travel Requests Form</span></td></tr><tr><td>Payroll Complete</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td><span class="trigger-line">🖱️ List View | 👥 Multiple</span></td><td>Payroll Complete performs the configured action steps for Travel Requests.<span class="trigger-line">🔘 Submit on 📝 Travel Requests Form</span></td></tr><tr><td>Return Travel Request</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Request Approvals</a></td><td></td><td>Click to return request<span class="trigger-line">🔘 Custom Action on 📝 Travel Request Approvals Form</span></td></tr><tr><td>Submit Travel Request</td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td><span class="trigger-line">🖱️ List View | 👥 Multiple</span></td><td>Will be main one<span class="trigger-line">🔘 Submit on 📝 Travel Requests Form</span></td></tr><tr class="group-row group-header"><td colspan="4">POWER AUTOMATE</td></tr><tr><td><a href="Notice.html?from=power-platform" target="_blank">Travel – Set Calendar Title</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>🆕/✏️ Created or Modified</td><td>Sets the calendar title when a Travel Requests item is created or modified.</td></tr><tr class="group-row group-header"><td colspan="4">TEMPLATES AND FILES</td></tr><tr><td><a href="Notice.html?from=sharepoint" target="_blank">NITRO-TravelRequestJScode.js</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Travel Requests</a></td><td>📝 Travel Requests Form</td><td>Adds meal-selection controls and recalculates travel costs on the Travel Requests Form.</td></tr></tbody>
+</table>
+</div>
+</details>
+</section>
+<section class="section" id="process-flow-image"><details open><summary>Process Flow</summary><div class="indent-22"><figure class="process-flow-figure" style="margin:12px 0 18px;max-width:100%"><a href="Images/Travel_Requests_Process_Flow.png" target="_blank" rel="noopener noreferrer"><img src="Images/Travel_Requests_Process_Flow.png" alt="Travel Requests process flow" style="display:block;width:100%;height:auto;max-width:100%"></a></figure></div></details></section>
+<section class="section" id="list-relationships">
+<details>
+<summary>List Relationships</summary>
+<div class="indent-22">
+<div class="mermaid">
+erDiagram
+  "Travel Requests" ||--o{ "Travel Request Approvals" : "Travel Request"
+  "Travel Request Approvals" ||--o{ "Travel Request Approvals" : "Parent ID"
+</div>
+</div>
+</details>
+</section>
+<section class="section" id="legacy-flow"><details><summary>Legacy Flow</summary><div class="indent-22 legacy-flow-card" style="margin-top:10px;padding:8px 14px;border:1px solid #d0d7de;border-radius:8px;background:#fff"><section class="section" id="process-narrative">
+<details>
+<summary>Walkthrough</summary>
+<div class="indent-22 text-black">
+<style>
+.walkthrough-artifact.nitro-form { color:#f59e0b; font-weight:700; }
+.walkthrough-artifact.wf { color:#198754; font-weight:700; }
+.walkthrough-artifact.ca { color:#dc2626; font-weight:700; }
+.walkthrough-artifact.pa { color:#2563eb; font-weight:700; }
+</style>
+<div class="diagram-legend walkthrough-legend"><div class="legend-grid">
+<div class="legend-item"><strong class="walkthrough-artifact nitro-form">NITRO Form</strong></div>
+<div class="legend-item"><strong class="walkthrough-artifact wf">Workflow</strong></div>
+<div class="legend-item"><strong class="walkthrough-artifact ca">Custom Action</strong></div>
+<div class="legend-item"><strong class="walkthrough-artifact pa">Power Automate</strong></div>
+</div></div>
+<div class="walkthrough-phases">
+<details class="walkthrough-phase"><summary>Enter the request</summary><div class="indent-22">
+<p>The traveler enters the trip in the <strong class="walkthrough-artifact nitro-form">Travel Requests Form</strong>. On the Basic tab, Event Start Date and Event End Date are required; Leave Date and Return Date initially follow those dates. Selecting Hide from calendar prevents the request from appearing on the Finance home-page calendar.</p>
+<p>Add the traveler’s supervisor or supervisors and department head. When the same person fills both roles, enter only the department head. Selecting the department-head-travel option exposes the executive-compensation choice and defaults the GL Code to the configured account.</p>
+<p>Complete the Travel Costs tab, including the required Training Rule and preferred transportation. Personal Vehicle exposes estimated mileage. First-day and last-day selections calculate 75 percent per diem, while Finance records the final official per-diem amount. <strong>NITRO-TravelRequestJScode.js</strong> supplies the daily meal controls and <strong class="walkthrough-artifact nitro-form walkthrough-button">Update Costs</strong> recalculation.</p>
+<p>The Events field is populated during processing to record cloning, notices, approvals, returns, and denials; IT may add a support note when needed. The Receipts tab is retained for contingency use, and the Approval tab displays related Travel Request Approvals items.</p>
+<p>Form buttons: <strong class="walkthrough-artifact nitro-form walkthrough-button">Save</strong> stores an incomplete request for later editing. <strong class="walkthrough-artifact nitro-form walkthrough-button">Submit for Approval</strong> appears after Ready for Approval is selected. <strong class="walkthrough-artifact nitro-form walkthrough-button">Payroll Complete</strong> is available only to Payroll.</p>
+</div></details>
+<details class="walkthrough-phase"><summary>Clone additional travelers</summary><div class="indent-22">
+<p>After completing all tabs, add one or more Additional Travelers and select <strong class="walkthrough-artifact nitro-form walkthrough-button">Clone Travel Request</strong>. The <strong class="walkthrough-artifact ca">Clone TR</strong> action creates a separate request for each additional traveler. Submit clones immediately sends the new requests into processing; otherwise, each clone must be submitted separately. Every clone then follows the same approval path as the original request.</p>
+</div></details>
+<details class="walkthrough-phase"><summary>Submit and route approvals</summary><div class="indent-22">
+<p>When Ready for Approval is Yes and Manual Processing is not yes, <strong class="walkthrough-artifact nitro-form walkthrough-button">Submit for Approval</strong> runs <strong class="walkthrough-artifact ca">Submit Travel Request</strong>. The action determines whether the item is a resubmission, evaluates the configured supervisor and department-head information, and invokes <strong class="walkthrough-artifact wf">Process Travel Request</strong>.</p>
+<p><strong class="walkthrough-artifact wf">Process Travel Request</strong> creates supervisor approval tasks first, then the department-head task after all supervisors approve. Its source includes branches intended to skip a duplicate supervisor step when the supervisor and department head are the same. Each new task triggers <strong class="walkthrough-artifact wf">New TR approval notification</strong>, which notifies the assigned approver. Executive-compensation routing also includes the configured HR and City Administrator notifications.</p>
+</div></details>
+<details class="walkthrough-phase"><summary>Record approval decisions</summary><div class="indent-22">
+<p>Approvers open the <strong class="walkthrough-artifact nitro-form">Travel Request Approvals Form</strong>. Form buttons: <strong class="walkthrough-artifact nitro-form walkthrough-button">Approve</strong> runs <strong class="walkthrough-artifact ca">Approve Travel Request</strong>; <strong class="walkthrough-artifact nitro-form walkthrough-button">Return</strong> runs <strong class="walkthrough-artifact ca">Return Travel Request</strong>; and <strong class="walkthrough-artifact nitro-form walkthrough-button">Deny</strong> records the negative decision through the configured approval processing.</p>
+<p>When the approval task is approved or returned, <strong class="walkthrough-artifact wf">Process TR Approval Task</strong> sets the request status and approval counters, updates Events, completes the task, and immediately calls <strong class="walkthrough-artifact wf">Process Travel Request</strong> to create the next task or send the appropriate outcome notice. A return or denial notifies the traveler.</p>
+</div></details>
+<details class="walkthrough-phase"><summary>Complete Finance and payroll processing</summary><div class="indent-22">
+<p>After the required approvals, <strong class="walkthrough-artifact wf">Process Travel Request</strong> continues the Finance and payroll route, records the status and log entries, and sends the configured notifications. Finance confirms the official per-diem amount. Payroll uses <strong class="walkthrough-artifact nitro-form walkthrough-button">Payroll Complete</strong>, backed by the <strong class="walkthrough-artifact ca">Payroll Complete</strong> action, to finish payroll processing.</p>
+</div></details>
+<details class="walkthrough-phase"><summary>Run supporting automation</summary><div class="indent-22">
+<p><strong class="walkthrough-artifact wf">Reminder for late TR approval tasks</strong> runs daily at 09:00, sends reminders to overdue assigned approvers, and records that each reminder was sent.</p>
+<p>When a Travel Requests item is created or modified, <strong class="walkthrough-artifact pa">Travel-SetCalendarTitle</strong> builds CalendarTitle from the employee display name and request title. It updates the item only when the stored calendar title differs.</p>
+</div></details>
+</div>
+</div>
+</details>
+</section>
+<section class="section" id="overall-process-flow">
+<details>
+<summary>Overall Process Flow</summary>
+<div class="indent-22">
+<div class="mermaid">
+flowchart TD
+  A["👤 Employee completes travel request"] --> B{"🚦 Additional travelers?"}
+  B -->|Yes| C["➕ Clone separate requests"]
+  B -->|No| D["🔘 Submit ready request"]
+  C --> D
+  D --> E["📫 Route supervisor and department-head approvals"]
+  E --> F{"🚦 Approval outcome"}
+  F -->|Approved| G["💾 Complete Finance and payroll processing"]
+  F -->|Returned or denied| H["📫 Notify traveler for follow-up"]
+  classDef step stroke:#64748b,fill:#ffffff,color:#111827
+  classDef decision stroke:#b45309,fill:#fff7ed,color:#111827
+  class A,C,D,E,G,H step
+  class B,F decision
+</div>
+<ol>
+<li>The employee completes travel and cost information and optionally clones the request for additional travelers.</li>
+<li>Submitting a ready request routes supervisor approvals followed by department-head approval.</li>
+<li>Approved requests continue through Finance and payroll; returned or denied requests go back to the traveler with the recorded outcome.</li>
+</ol>
+</div>
+</details>
+</section>
+<section class="section" id="action-details">
+<details>
+<summary>Action Details</summary>
+<div class="indent-22">
+<div class="diagram-legend"><div class="legend-grid">
+<div class="legend-item"><span class="swatch form"></span>Form</div>
+<div class="legend-item"><span class="swatch wf" style="border-color:#198754"></span>Workflow</div>
+<div class="legend-item"><span class="swatch ca"></span>Custom Action</div>
+<div class="legend-item"><span class="swatch pa"></span>Power Automate</div>
+<div class="legend-item"><span class="swatch list"></span>Primary list</div>
+<div class="legend-item"><span class="swatch sublist"></span>Supporting list</div>
+</div></div>
+<div class="mermaid">
+flowchart TB
+  F1["📝 Travel Requests Form"] --> L1[("Travel Requests")]
+  CA0["Clone TR"] --> L1
+  CA1["Submit Travel Request"] --> WF1["Process Travel Request"]
+  WF1 -->|"create approval tasks"| L2[("Travel Request Approvals")]
+  L2 --> WF2["New TR approval notification"]
+  WF2 --> N1["📫 Notify assigned approver"]
+  F2["📝 Travel Request Approvals Form"] --> L2
+  CA2["Approve Travel Request"] --> WF3["Process TR Approval Task"]
+  CA3["Return Travel Request"] --> WF3
+  WF3 -->|"continue routing"| WF1
+  WF1 -->|"update status and Events"| L1
+  SCH["⏰ Reminder for late TR approval tasks"] --> L2
+  L1 --> PA1["Travel-SetCalendarTitle"]
+  PA1 -->|"update CalendarTitle when needed"| L1
+  CA4["Payroll Complete"] --> L1
+  classDef form stroke:#f59e0b,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef wf stroke:#198754,stroke-width:3px,fill:#f0fdf4,color:#111827
+  classDef ca stroke:#dc2626,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef pa stroke:#2563eb,stroke-width:3px,fill:#eef6ff,color:#111827
+  classDef list stroke:#64748b,stroke-width:2px,fill:#f1f5f9,color:#111827
+  classDef sublist stroke:#94a3b8,stroke-width:2px,stroke-dasharray:4 4,fill:#f8fafc,color:#111827
+  classDef trigger stroke:#334155,stroke-width:2px,fill:#ffffff,color:#111827
+  class F1,F2 form
+  class WF1,WF2,WF3 wf
+  class CA0,CA1,CA2,CA3,CA4 ca
+  class PA1 pa
+  class L1 list
+  class L2 sublist
+  class SCH,N1 trigger
+</div>
+</div>
+</details>
+</section>
+<section class="section" id="internal-flow-routing-and-details">
+<details>
+<summary>Internal Flow</summary>
+<div class="indent-22 text-black">
+<details><summary>👤📝 Capture travel and approval data</summary><div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+<li>The traveler enters required dates, route details, supervisor and department-head assignments, cost information, and the required Training Rule.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Form rules default Leave Date and Return Date from the event dates, expose conditional transportation and executive-compensation fields, and calculate first/last-day per diem at 75 percent.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> NITRO-TravelRequestJScode.js supplies meal-selection controls and recalculates travel costs.</li>
+</ul></div></div></details>
+<details><summary>➕ Create traveler-specific clones</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+<li>Clone TR creates one separate Travel Requests item for each Additional Travelers entry after the original request has been completed.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Submit clones immediately determines whether the new requests enter approval processing immediately or remain for individual submission.</li>
+</ul></div></div></details>
+<details><summary>🔘🎯 Start approval processing</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+<li>Submit Travel Request is eligible when ReadyForApproval is Yes and ManualProcessing is not yes.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> The action evaluates resubmission and approver configuration, then invokes Process Travel Request.</li>
+<li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> Process Travel Request also accepts Debug = yes as an alternate to ReadyForApproval; ManualProcessing = yes still bypasses normal processing.</li>
+</ul></div></div></details>
+<details><summary>🆕📫 Create and notify approval tasks</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+<li>Process Travel Request loops through configured supervisors, creates supervisor approval tasks, and advances to the department-head route after supervisor completion.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Skip branches compare the current supervisor with the department head to avoid duplicate approval.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> New TR approval notification runs when each task is added and notifies Assigned To; its payroll-position branch sends the configured Payroll notice.</li>
+</ul></div></div></details>
+<details><summary>👤🔘 Process each decision</summary><div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+<li>The approver records Approve, Return, or Deny on the Travel Request Approvals item.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Process TR Approval Task updates counters, status, and Events; completes the task; and invokes Process Travel Request to create the next task or send the outcome notification.</li>
+</ul></div></div></details>
+<details><summary>⏰📫 Remind overdue approvers</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+<li>Reminder for late TR approval tasks runs daily at 09:00 against the configured Due view.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> It emails Assigned To and appends the reminder date, approver position, assignee, and due date to Approval Comments.</li>
+</ul></div></div></details>
+<details><summary>💾 Finish approved processing</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+<li>Approved routing records the Finance, HR or Payroll stage, updates Events, and sends the configured payroll and requester notices.</li>
+<li class="dp-meta dp-meta-it"><span class="dp-label">IT Action:</span> Add a support note to Events only when an operational intervention needs to be recorded.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Payroll Complete records the final payroll-processing completion on the Travel Requests item.</li>
+</ul></div></div></details>
+<details><summary>🆕/✏️📅 Maintain calendar presentation</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+<li>Travel-SetCalendarTitle polls the Travel Requests calendar view every five minutes for created or modified items.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> It concatenates Employee display name and Title, then updates CalendarTitle only when the calculated value differs.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Hide from calendar is used to keep selected long-duration requests off the Finance home-page calendar.</li>
+</ul></div></div></details>
+</div>
+</details>
+</section></div></details></section>
+<section class="section" id="unique-notes-prerequisites">
+<details>
+<summary>Notes</summary>
+<div class="indent-22"><ul>
+<li><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Travel Requests: For Employees and Supervisory Approval Steps</a> is the employee and supervisor operating guide.</li>
+<li>The Travel Requests Form uses <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">NITRO-TravelRequestJScode.js</a> for meal selection and cost recalculation.</li>
+<li>Finance records the final official per-diem amount before payment. First- and last-day selections calculate 75 percent per diem under the configured policy rule.</li>
+<li>Events is the processing history for clone activity, notifications, approvals, returns, and denials. IT may add a support note when needed.</li>
+<li>The Receipts tab is no longer part of normal processing but remains available for contingency use.</li>
+<li>The form links to the Personnel Handbook, GSA per-diem rates, the Travel &amp; Training Calendar, the current user’s approval tasks, and the Pending payroll tasks view.</li>
+</ul></div>
+</details>
+</section>
+<section class="section" id="faq-common-issues">
+<details>
+<summary>FAQ</summary>
+<div class="indent-22 text-black"><div class="faq-list">
+<details class="faq-item"><summary>Why is Submit for Approval not visible?</summary>
+<div>Ready for Approval must be selected. The Submit Travel Request action also requires Manual Processing not equal to yes. Save the request, complete all required tabs, select Ready for Approval, and reopen or refresh the form if necessary.</div></details>
+<details class="faq-item"><summary>How should a traveler be entered when the supervisor and department head are the same person?</summary>
+<div>Enter the person as Department Head only. Process Travel Request contains skip branches intended to prevent a duplicate supervisor approval. If both notices are still sent, review the request’s supervisor/department-head values and the workflow run.</div></details>
+<details class="faq-item"><summary>How are requests created for several travelers on the same trip?</summary>
+<div>Complete all tabs first, add Additional Travelers, and use Clone Travel Request. Select Submit clones immediately to start every clone at once; otherwise submit each cloned request separately.</div></details>
+<details class="faq-item"><summary>Where can support staff see what happened to a request?</summary>
+<div>Use Events on the Travel Requests item. The process appends clone information, notifications, approvals, returns, denials, and other routing activity. IT may add a support note when an intervention needs to be documented.</div></details>
+<details class="faq-item"><summary>What controls meal and per-diem calculations?</summary>
+<div>NITRO-TravelRequestJScode.js supplies the meal-selection controls and Update Costs behavior. The form calculates first- and last-day selections at 75 percent; Finance enters the final official per-diem amount before payment.</div></details>
+<details class="faq-item"><summary>Why is a request missing from the Finance calendar?</summary>
+<div>Check Hide from calendar first. Travel-SetCalendarTitle maintains CalendarTitle, but the hide option intentionally prevents selected requests from appearing on the Finance home-page calendar.</div></details>
+<details class="faq-item"><summary>When are overdue approval reminders sent?</summary>
+<div>Reminder for late TR approval tasks runs daily at 09:00 against the Due view, emails Assigned To, and logs the reminder on the approval item.</div></details>
+</div></div>
+</details>
+</section>
+<section class="section" id="issues-needs-review">
+<details>
+<summary>Issues</summary>
+<div class="indent-22">
+<h3>Documentation Issues</h3>
+<ul>
+<li><strong>Extraction gap — Custom Actions:</strong> the current extracted CustomActions records have empty ProcessActions arrays even though the raw source contains configured action steps. Raw source and protected Index evidence were used where needed; the extractor should emit those steps for deterministic future regeneration.</li>
+<li><strong>Input discrepancy — Power Automate:</strong> the source and extracted packages include Invoice-AddDepartmentifnull, which targets the Invoice Bucket library and has no supported Travel Requests association. It remains excluded from Travel Requests narrative and diagrams pending source-package cleanup.</li>
+<li><strong>Protected Index label discrepancy:</strong> current source identifies Travel-SetCalendarTitle, while the protected Index displays Travel – Set Calendar Title. The Index was preserved as directed; confirm the preferred display label before a future Index update.</li>
+<li><strong>Ambiguous run context — Process Travel Request:</strong> raw source identifies the workflow as Manual, while extracted metadata also carries an EveryHour schedule value. Confirm the active run context and correct the source or extraction metadata.</li>
+</ul>
+<h3>Process Issues</h3>
+<ul>
+<li><strong>Known routing issue — duplicate approval:</strong> Process Travel Request contains logic to skip a supervisor step when the supervisor and department head are the same person, but the supplied narrative reports that duplicate notification can still occur. Enter only the Department Head in that case and review failed skip evaluations.</li>
+<li><strong>Production debug path:</strong> Debug = yes can satisfy the Process Travel Request condition and the workflow includes Set debug email addresses. Review whether that path and its recipient handling are still required in production.</li>
+</ul>
+</div>
+</details>
+</section>
+</main>
+<footer>
+  <div>09-17-2026 | Generated with Skill DocGen v7.3.8</div>
+  <div>Travel_Requests_Process_Documentation_v7.3.8</div>
+</footer>
+<script>
+/* v7.3.8 canonical support controls */
+(function () {
+  var header = document.querySelector('header[data-documentation-location]');
+  var troubleshoot = document.getElementById('troubleshoot-button');
+  var troubleshootModal = document.getElementById('troubleshootModal');
+  var nitroLink = document.getElementById('openNitroContacts');
+  var nitroModal = document.getElementById('nitroContactsModal');
+  var launch = document.getElementById('troubleshoot-chat-link');
+  function show(modal, closeButton) {
+    if (!modal) return;
+    modal.classList.add('is-open');
+    if (closeButton) closeButton.focus();
+  }
+  function hide(modal, openButton) {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    if (openButton) openButton.focus();
+  }
+  if (troubleshoot) troubleshoot.addEventListener('click', function () {
+    var location = header ? header.getAttribute('data-documentation-location') : '';
+    var processName = header ? header.getAttribute('data-process-name') : '[Process Display Name]';
+    var prompt = 'Use the workflow-process-troubleshooter skill to troubleshoot the ' + processName + ' process. Published Process Documentation location: ' + location + ' Problem: Attach the relevant process files, screenshots, and runtime evidence. [describe expected behavior, actual behavior, affected item or URL, and when it occurred.]';
+    if (launch) launch.href = 'https://chatgpt.com/?q=' + encodeURIComponent(prompt);
+    show(troubleshootModal, document.getElementById('closeTroubleshoot'));
+  });
+  if (nitroLink) nitroLink.addEventListener('click', function () { show(nitroModal, document.getElementById('closeNitroContacts')); });
+  var closeTroubleshoot = document.getElementById('closeTroubleshoot');
+  var cancelTroubleshoot = document.getElementById('troubleshoot-cancel');
+  var closeNitro = document.getElementById('closeNitroContacts');
+  if (closeTroubleshoot) closeTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (cancelTroubleshoot) cancelTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (closeNitro) closeNitro.addEventListener('click', function () { hide(nitroModal, nitroLink); });
+  [troubleshootModal, nitroModal].forEach(function (modal) {
+    if (modal) modal.addEventListener('click', function (event) {
+      if (event.target === modal) hide(modal, modal === troubleshootModal ? troubleshoot : nitroLink);
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    hide(troubleshootModal, troubleshoot);
+    hide(nitroModal, nitroLink);
+  });
+})();
+</script>
+</body>
+</html>

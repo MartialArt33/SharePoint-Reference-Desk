@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>NITRO M365 Converter - Migration Guide</title><link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- UPDATE HISTORY
+09-23-2026 - Clarified Dimpy handoff and browser choice; added step-by-step help card.
+09-23-2026 - Condensed the converter workflow and matched the M365 DocGen guide format.
+09-21-2026 - Initial migration guide.
+-->
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-soft: #f9fbfe;
+    --text: #1f1f1f;
+    --muted: #5f6b76;
+    --border: #dde5ee;
+    --accent: #0c5fb0;
+    --accent-dark: #083a6e;
+    --link: #0c5fb0;
+    --font: "Segoe UI", Tahoma, Arial, sans-serif;
+    --narrow: "Arial Narrow", "Bahnschrift SemiCondensed", "Segoe UI Semibold", "Segoe UI", Tahoma, Arial, sans-serif;
+    --shadow: 0 10px 24px rgba(0,0,0,.08);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+  }
+  body { font-size: 12px; line-height: 1.45; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover, a:focus { text-decoration: underline; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 11.5px; }
+
+  .wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 12px 24px;
+  }
+
+  .topbar {
+    justify-content: space-between;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+    background: radial-gradient(900px 220px at 20% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%), linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+  }
+
+  .guide-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .topbar-main {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+  }
+
+  .topbar-left,
+  .header-leftwrap,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-right {
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+
+  .header-titlewrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: .2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+
+  .header-desc {
+    margin-top: 2px;
+    font-size: 12px;
+    color: rgba(255,255,255,.9);
+  }
+
+  .searchbox {
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 8px;
+    width: 200px;
+    font-family: var(--narrow);
+    font-size: 11.5px;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  .topbar-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    width: 100%;
+    font-size: 12px;
+    color: rgba(255,255,255,.92);
+    line-height: 1.2;
+  }
+
+  .topbar-links a {
+    color: rgba(255,255,255,.96);
+    text-decoration: none;
+  }
+  .topbar-links a:hover,
+  .topbar-links a:focus { text-decoration: underline; }
+  .topbar-links .sep { color: rgba(255,255,255,.70); padding: 0 6px; }
+
+  main { max-width: 1100px; margin: 0 auto; }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  .overview-grid > .intro-card { min-width: 0; }
+  .help-card { background: #edf5ff; border-color: #a9c9ed; }
+  .help-card .intro-body { background: #edf5ff; }
+  .help-card .prompt-line { white-space: normal; }
+
+  .intro-card,
+  .steps-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .intro-card h2,
+  .steps-card > h2 {
+    margin: 0;
+    padding: 10px 18px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: .2px;
+  }
+
+  .intro-body {
+    padding: 12px 18px 14px;
+    color: var(--text);
+    font-size: 12.5px;
+  }
+  .intro-body p { margin: 0 0 8px; }
+  .intro-body p:last-child { margin-bottom: 0; }
+
+  .steps-list { padding: 8px 18px 16px; }
+
+  details.step-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    margin: 8px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(8,27,47,.06);
+  }
+
+  details.step-item > summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    padding: 9px 12px;
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    background: #fff;
+  }
+
+  details.step-item > summary::-webkit-details-marker { display: none; }
+  details.step-item > summary::before {
+    content: "▶";
+    display: inline-block;
+    width: 16px;
+    color: var(--accent);
+    font-size: 10px;
+  }
+  details.step-item[open] > summary::before { content: "▼"; }
+
+  .step-number {
+    display: inline-block;
+    min-width: 28px;
+    color: var(--accent);
+  }
+
+  .step-body {
+    padding: 10px 14px 12px 42px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .step-body p { margin: 0 0 8px; }
+  .step-body p:last-child { margin-bottom: 0; }
+  .step-body ul { margin: 4px 0 8px 18px; padding: 0; }
+  .step-body li { margin: 3px 0; }
+
+  .prompt-line,
+  .file-line,
+  .account-line {
+    display: block;
+    margin: 6px 0;
+    padding: 7px 9px;
+    border: 1px solid #cfdced;
+    border-radius: 6px;
+    background: #fff;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11.5px;
+    word-break: break-word;
+  }
+
+  .note {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-left: 4px solid var(--accent);
+    background: #eef5fc;
+    border-radius: 6px;
+  }
+
+  .gotcha {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-left: 4px solid #b45309;
+    background: #fff7ed;
+    border-radius: 6px;
+  }
+
+  .package-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 4px;
+    background: #fff;
+  }
+  .package-table th,
+  .package-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  .package-table th {
+    background: #eaf3ff;
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+
+  .search-hidden { display: none !important; }
+  .search-hit {
+    background: #fff59d;
+    color: #000;
+    padding: 0 1px;
+    border-radius: 2px;
+  }
+
+  .header-logo {
+    height: 34px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  }
+
+  footer.topbar {
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 860px) {
+    .overview-grid { grid-template-columns: 1fr; gap: 0; }
+    .topbar,
+    footer.topbar { align-items: flex-start; }
+    footer.topbar { flex-direction: column; }
+    .topbar-right { margin-left: 0; justify-content: flex-start; }
+    .step-body { padding-left: 14px; }
+    .searchbox { width: 100%; min-width: 220px; }
+  }
+  pre.file-line { white-space: pre-wrap; }
+  mark.script-name {
+    background: #eef1f4;
+    color: #1f1f1f;
+    border: 1px solid #d5dce3;
+    border-radius: 3px;
+    padding: 0 2px;
+    font-weight: 700;
+  }
+  .script-search-button {
+    border: 0;
+    background: transparent;
+    color: var(--link);
+    padding: 0;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .script-search-button:hover, .script-search-button:focus { color: var(--accent-dark); }
+</style></head><body><div class="wrap">
+<header class="topbar guide-topbar"><div class="topbar-main"><div class="topbar-left"><div class="header-leftwrap"><div class="header-titlewrap"><div class="header-title">NITRO M365 Converter — Migration Guide</div><div class="header-desc">Create and validate a parallel SharePoint and Power Automate replacement.</div></div></div></div><div class="topbar-right"><input id="pageSearch" class="searchbox" type="search" placeholder="Search page..." aria-label="Search this guide" /></div></div><nav class="topbar-links" aria-label="Guide navigation"><a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Up to IT Reference</a><span class="sep">|</span><a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">SharePoint Reference Desk</a><span class="sep">|</span><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Process Root</a></nav></header>
+<main><div class="overview-grid"><section class="intro-card searchable-section"><h2>Overview</h2><div class="intro-body"><p>Use the <strong>NITRO M365 Converter skill</strong> to create and test a parallel replacement in SharePoint/Microsoft Lists and Power Automate. Source list names receive an M365 suffix where a separate parallel object is needed; existing and in-progress NITRO items continue in NITRO until they finish.</p><p>After the replacement is deployed, the converter hands off its exact process name, Process Files folder, and a prefilled M365 DocGen manifest for later documentation. Complete and verify that manifest against the live process before using M365 DocGen.</p></div></section><aside class="intro-card help-card searchable-section" aria-label="Help with this guide"><h2>Need help with these steps?</h2><div class="intro-body"><p>If these steps aren't clear, ask Dimpy for clarification. Attach a copy of this HTML file to a new Dimpy chat and paste this prompt:</p><span class="prompt-line">Use the NITRO M365 Converter skill as the primary source for converting &lt;Process Name&gt;. This attached HTML guide is for the operator steps. Start the skill by telling me which files from the &lt;Process Name&gt; folder to attach, then use those files in the skill’s source order and begin the conversion. Guide me through the operator actions in this page as they come up. Ask whether I want a quick list or detailed instructions before we start. Pause after each grouped step for my result or question. If I say “quick list” or “detailed instructions” at any time, switch to that level of detail.</span><p>Remember - Dimpy's your friend! 📎</p></div></aside></div><section class="steps-card"><h2>Conversion Steps</h2><div class="steps-list"><details id="step-1" class="step-item searchable-section"><summary><span class="step-number">1.</span>Add the Process-Root shortcut and gather the NITRO evidence</summary><div class="step-body"><p>Check File Explorer for the existing Process-Root shortcut.</p><ul><li>If absent, open <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Process-Root in SharePoint</a>, select the folder from its parent, and choose <strong>Add shortcut to OneDrive</strong>.</li><li>Wait for OneDrive to finish syncing before working in <code>Process-Root\Process Files</code>.</li><li>Get the process-matching DocGen Stage 1 <code>extracted_data</code> ZIP and original NITRO source ZIP from <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Process Files</a> when available. Start with the extracted data; provide the source ZIP to resolve gaps.</li></ul></div></details>
+<details id="step-2" class="step-item searchable-section"><summary><span class="step-number">2.</span>Ask Dimpy to convert the process</summary><div class="step-body"><p>Attach the files in the &lt;Process Name&gt; folder and use the prompt below in a Dimpy chat.</p><span class="prompt-line">Use the NITRO M365 Converter skill to create a parallel M365 replacement for &lt;Process Name&gt;.<br>Preserve the source behavior and configuration. Identify the deployed M365 process name and exact Process Files folder.<br>Return the implementation package and a prefilled M365 DocGen process-manifest.json handoff.</span><p>Dimpy will step you through the rest of the process from here.</p><ul><li>Answer only material questions about source behavior, mappings, naming, and whether to copy existing data during initial provisioning, after validation, or not at all.</li><li>Unless approved otherwise, existing and in-progress NITRO requests remain in NITRO; the replacement starts empty.</li></ul></div></details>
+<details id="step-3" class="step-item searchable-section"><summary><span class="step-number">3.</span>Review and save the conversion package</summary><div class="step-body"><p>Review the proposed differences, unresolved decisions, and deployment order with Dimpy before installing. Create the converter’s exact process folder under <code>Process-Root\Process Files</code> if needed, then save the accepted package there.</p><table class="package-table"><thead><tr><th>Typical output</th><th>Purpose</th></tr></thead><tbody><tr><td>Setup instructions</td><td>Deployment order, manual actions, and testing guidance.</td></tr><tr><td>Provisioning script</td><td>Creates or reconciles the parallel lists and their supported configuration.</td></tr><tr><td>Power Automate solution ZIP</td><td>Imports the replacement flows.</td></tr><tr><td>Optional data-copy script</td><td>Copies approved existing records when requested.</td></tr><tr><td>Candidate-column report and supporting JSON</td><td>Flags possible legacy fields and supplies form, view, or formatting configuration.</td></tr><tr><td><code>process-manifest.json</code></td><td>Prefilled M365 DocGen handoff; verify deployed IDs and fill the fresh solution export path later.</td></tr></tbody></table><p>Use the actual filenames and package instructions. The converter skill does not promise one fixed file inventory.</p></div></details>
+<details id="step-4" class="step-item searchable-section"><summary><span class="step-number">4.</span>Run the package’s <mark class="script-name">provisioning script</mark> and verify the M365 lists</summary><div class="step-body"><p>Store and launch the operator-run PowerShell script from the OneDrive shortcut’s <code>Process-Root\Supporting Files\Scripts</code> folder. Keep supporting JSON and other package files in the process folder. If a script expects nearby companion files, copy them with it in the arrangement specified by the package; use its required paths and parameters.</p><ul><li>Copy the accepted <mark class="script-name">provisioning script</mark> to <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT - Scripts - All Documents</a>.</li><li>Open PowerShell 7 with the normal profile and run the package’s preflight or preview, if supplied, before provisioning.</li><li>Run the script using the exact invocation from the setup instructions; do not guess parameters.</li><li>Compare persisted lists, columns, forms, views, JSON, lookups, permissions, validation, and deletion behavior with the accepted design. Send any differences to Dimpy for correction.</li><li>Review candidate columns before approving removal; do not delete them merely because they appear in the report.</li><li>If data copy was approved during initial provisioning, run the package’s approved copy step at its specified point and verify the copied data.</li></ul><pre class="file-line">$ProcessRoot = Join-Path $env:OneDriveCommercial 'IT - SharePoint Stuff\SharePoint Procedures\Process-Root'
+Set-Location (Join-Path $ProcessRoot 'Supporting Files\Scripts')
+# Run the approved provisioning script with the arguments in the package setup instructions.</pre></div></details>
+<details id="step-5" class="step-item searchable-section"><summary><span class="step-number">5.</span>Import and configure the Power Automate solution</summary><div class="step-body"><p>Use a different browser and sign in to <a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">Power Automate Solutions</a> as the SharePoint PA account: <code>hal9000@siliconfallsorg.onmicrosoft.com</code>.</p><ul><li>Import the solution ZIP from the accepted converter package.</li><li>Set the intended connection references and environment variables, then inspect flow checker results.</li><li>Enable and test flows only after their list bindings, connection ownership, and dependencies have been verified.</li></ul></div></details>
+<details id="step-6" class="step-item searchable-section"><summary><span class="step-number">6.</span>Test the complete M365 process and correct failures</summary><div class="step-body"><p>Start from the finished M365 user form and run a request through its expected final state.</p><ul><li>Check records, forms, routing, approvals, statuses, notifications and links, views, and completion behavior.</li><li>Give Dimpy the first stopping transition, run-history details, affected item ID or link, screenshots, and expected result.</li><li>Use Divide and Conquer to isolate a stopping failure. Batch related non-stopping defects, apply the corrected package, and repeat one full end-to-end test.</li></ul></div></details>
+<details id="step-7" class="step-item searchable-section"><summary><span class="step-number">7.</span>Run the deferred <mark class="script-name">data-copy script</mark> when approved</summary><div class="step-body"><p>Skip this step if the M365 replacement starts empty or approved data was already copied during provisioning.</p><ul><li>If data copy was approved, copy the package’s <mark class="script-name">data-copy script</mark> to <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT - Scripts - All Documents</a> and run it from the local scripts folder.</li><li>Use the exact scope, preview, parameters, and reconciliation checks in the package setup instructions.</li><li>Retest representative records and relationships. Do not migrate an in-progress NITRO item unless its active-state handling was explicitly approved.</li></ul><pre class="file-line">$ProcessRoot = Join-Path $env:OneDriveCommercial 'IT - SharePoint Stuff\SharePoint Procedures\Process-Root'
+Set-Location (Join-Path $ProcessRoot 'Supporting Files\Scripts')
+# Run the approved data-copy script with the arguments in the package setup instructions.</pre></div></details>
+<details id="step-8" class="step-item searchable-section"><summary><span class="step-number">8.</span>Cut over new requests and update user instructions</summary><div class="step-body"><p>After acceptance testing, point the normal user entry to the M365 form and update relevant instructions, links, screenshots, and training.</p><ul><li>Send new requests to the M365 replacement after the agreed cutover.</li><li>Keep NITRO forms, workflows, Custom Actions, and lists running for pre-cutover requests until those items finish.</li><li>Confirm the converter handoff records the exact deployed process name, Process Files folder, and prefilled M365 DocGen manifest.</li></ul></div></details>
+<details id="step-9" class="step-item searchable-section"><summary><span class="step-number">9.</span>Retire the old NITRO components when safe</summary><div class="step-body"><p>Once no active request depends on NITRO and the M365 process is stable, follow the normal archive and retirement procedure. Keep required history and backups.</p></div></details></div></section><section class="intro-card searchable-section"><h2>File and location reference</h2><div class="intro-body">
+<table class="package-table"><thead><tr><th>Location</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Process-Root in SharePoint</a></td><td>Master folder and OneDrive shortcut source.</td></tr>
+<tr><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Process Files</a></td><td>Process evidence and accepted conversion packages.</td></tr>
+<tr><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT - Scripts - All Documents</a></td><td>Store and run local operator scripts.</td></tr>
+<tr><td><a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">Power Automate Solutions</a></td><td>Import the deployed solution in the US Gov environment.</td></tr>
+<tr><td><a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">SharePoint Reference Desk</a></td><td>Existing process documentation and support links.</td></tr>
+</tbody></table>
+<table class="package-table"><thead><tr><th>Operator script</th><th>Purpose</th><th>Usage</th></tr></thead><tbody>
+<tr><td><button type="button" class="script-search-button" data-script-search="Run the package’s provisioning script"><code>Package provisioning script</code></button></td><td>Create and verify M365 SharePoint objects.</td><td>Step 4</td></tr>
+<tr><td><button type="button" class="script-search-button" data-script-search="Run the deferred data-copy script"><code>Optional package data-copy script</code></button></td><td>Copy approved existing records.</td><td>Step 7</td></tr>
+</tbody></table>
+<p>Converter output filenames vary by process. Use the filenames and arguments in its accepted setup instructions.</p>
+</div></section></main><footer class="topbar"><div class="topbar-left"><div class="header-leftwrap"><div class="header-desc">09-23-2026 | Art Malin / ChatGPT - condensed the converter migration guide.</div></div></div><div class="topbar-right"><div class="header-desc">NITRO_M365_Converter_Migration_Guide.html</div></div></footer></div><script>
+/*
+  09-23-2026
+  Author: Art Malin / ChatGPT
+  Filter guide sections from the header search box and highlight visible search terms.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  var pageSearch = document.getElementById("pageSearch");
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".searchable-section"));
+
+  function NormalizeText(value) {
+    return (value || "").toLowerCase();
+  }
+
+  function EscapeRegExp(value) {
+    return String(value).split("").map(function (character) {
+      return "\\^$*+?.()|[]{}-/".indexOf(character) !== -1 ? "\\" + character : character;
+    }).join("");
+  }
+
+  function ClearSearchHighlights() {
+    Array.prototype.slice.call(document.querySelectorAll(".search-hit")).forEach(function (hit) {
+      var parent = hit.parentNode;
+      hit.replaceWith(document.createTextNode(hit.textContent));
+      if (parent) parent.normalize();
+    });
+  }
+
+  function GetSearchTerms(query) {
+    return (query || "").split(/\s+/).filter(function (term) {
+      return term.length > 0;
+    });
+  }
+
+  function HighlightTerms(scope, terms) {
+    if (!terms.length || !scope || scope.classList.contains("search-hidden")) return;
+
+    var pattern = terms.map(EscapeRegExp).join("|");
+    var regex = new RegExp("(" + pattern + ")", "gi");
+    var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (parent.closest("script, style, input, button, .search-hit")) return NodeFilter.FILTER_REJECT;
+        if (!regex.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        regex.lastIndex = 0;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var fragment = document.createDocumentFragment();
+      var lastIndex = 0;
+      regex.lastIndex = 0;
+
+      text.replace(regex, function (match, ignored, offset) {
+        if (offset > lastIndex) {
+          fragment.appendChild(document.createTextNode(text.slice(lastIndex, offset)));
+        }
+        var mark = document.createElement("span");
+        mark.className = "search-hit";
+        mark.textContent = match;
+        fragment.appendChild(mark);
+        lastIndex = offset + match.length;
+        return match;
+      });
+
+      if (lastIndex < text.length) {
+        fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+      node.parentNode.replaceChild(fragment, node);
+    });
+  }
+
+  function SetSearchVisibility(query) {
+    ClearSearchHighlights();
+
+    sections.forEach(function (section) {
+      var matches = !query || NormalizeText(section.textContent).indexOf(query) !== -1;
+      section.classList.toggle("search-hidden", !matches);
+    });
+
+    if (query) {
+      var terms = GetSearchTerms(query);
+      sections.forEach(function (section) {
+        HighlightTerms(section, terms);
+      });
+    }
+  }
+
+  if (pageSearch) {
+    pageSearch.addEventListener("input", function () {
+      SetSearchVisibility(NormalizeText(pageSearch.value).trim());
+    });
+  }
+
+  /* Find and open the step named by a script reference button. */
+  document.querySelectorAll("[data-script-search]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var query = button.getAttribute("data-script-search") || "";
+      if (!pageSearch) return;
+      pageSearch.value = query;
+      SetSearchVisibility(NormalizeText(query).trim());
+      sections.forEach(function (section) {
+        if (section.matches("details.step-item") && !section.classList.contains("search-hidden")) {
+          section.open = true;
+        }
+      });
+      pageSearch.focus();
+      pageSearch.scrollIntoView({ block: "start" });
+    });
+  });
+});
+</script></body></html>

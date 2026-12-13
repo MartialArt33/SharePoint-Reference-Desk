@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatGPT Field Guide for IT Technicians v1.1</title>
+  <!--
+    Version History
+    v1.1 | 05-28-2026 | Art Malin / ChatGPT | Functionality fixes for search, highlighting, reset, and clipboard fallback.
+    v1.0 | 05-28-2026 | Art Malin / ChatGPT | Initial standalone internal reference page.
+  -->
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --line: #d8dee8;
+      --accent: #1d4f91;
+      --accent-soft: #e8f0fb;
+      --warn: #fff3cd;
+      --code-bg: #111827;
+      --code-ink: #f9fafb;
+      --mark: #ffeb70;
+      --success: #146c43;
+      --shadow: 0 2px 10px rgba(31, 41, 55, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #173b67, #1d4f91);
+      color: #ffffff;
+      padding: 2rem 1rem;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    header p {
+      max-width: 900px;
+      margin: 0.35rem 0 0;
+      font-size: 1.05rem;
+    }
+
+    main { padding: 1.25rem 0 2rem; }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(245, 247, 250, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 0.8rem 0;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    label { font-weight: 700; }
+
+    input[type="search"] {
+      flex: 1 1 280px;
+      min-width: 220px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 0.5rem;
+      padding: 0.58rem 0.75rem;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #ffffff;
+      color: var(--accent);
+    }
+
+    button.copy-btn {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.8rem;
+    }
+
+    button:focus, input:focus, summary:focus {
+      outline: 3px solid #96c2ff;
+      outline-offset: 2px;
+    }
+
+    .match-count {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .card, details {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card { padding: 1rem; }
+
+    details { margin: 0.9rem 0; overflow: hidden; }
+
+    summary {
+      cursor: pointer;
+      padding: 0.9rem 1rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+      background: #ffffff;
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+    }
+
+    details[open] summary { border-bottom-color: var(--line); }
+
+    .section-body { padding: 1rem; }
+
+    h2, h3 { line-height: 1.2; }
+
+    h2 { margin-top: 0; }
+
+    h3 { margin: 1.2rem 0 0.4rem; }
+
+    ul, ol { padding-left: 1.35rem; }
+
+    .note {
+      border-left: 5px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 0.75rem 1rem;
+      border-radius: 0.45rem;
+      margin: 1rem 0;
+    }
+
+    .warning {
+      border-left-color: #b26a00;
+      background: var(--warn);
+    }
+
+    .prompt-card {
+      position: relative;
+      margin: 0.75rem 0 1rem;
+      border: 1px solid #263244;
+      border-radius: 0.65rem;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+
+    .prompt-card figcaption {
+      color: #cbd5e1;
+      padding: 0.6rem 5.5rem 0.45rem 0.75rem;
+      font-weight: 700;
+      border-bottom: 1px solid #374151;
+    }
+
+    pre {
+      margin: 0;
+      padding: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.94rem;
+    }
+
+    code { font-family: Consolas, Monaco, "Courier New", monospace; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1rem;
+      background: #ffffff;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 0.65rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th { background: var(--accent-soft); }
+
+    mark.search-hit {
+      background: var(--mark);
+      color: #000000;
+      padding: 0 0.08rem;
+      border-radius: 0.15rem;
+    }
+
+    .toc a {
+      display: block;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      margin: 0.3rem 0;
+    }
+
+    .toc a:hover { text-decoration: underline; }
+
+    .status-ok { color: var(--success); font-weight: 700; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1rem 0 1.5rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      .toolbar, button.copy-btn { display: none; }
+      body { background: #ffffff; }
+      details { break-inside: avoid; box-shadow: none; }
+      details:not([open]) .section-body { display: block; }
+      details:not([open]) { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>ChatGPT Field Guide for IT Technicians</h1>
+      <p>A practical internal reference for getting useful, controlled, copy/paste-ready work from ChatGPT without letting it wander off into consultant theater.</p>
+      <p><strong>Use this page when:</strong> you need a better prompt, a tighter output, a safer script, cleaner documentation, or a way to recover from a response that went sideways.</p>
+    </div>
+  </header>
+
+  <div class="toolbar" aria-label="Search tools">
+    <div class="wrap search-row">
+      <label for="searchBox">Search this guide</label>
+      <input id="searchBox" type="search" placeholder="Example: PowerShell, drift, checklist, production safe">
+      <button id="searchButton" type="button">Search</button>
+      <button id="clearButton" type="button" class="secondary">Clear</button>
+      <span id="matchCount" class="match-count" aria-live="polite">No search active</span>
+    </div>
+  </div>
+
+  <main class="wrap" id="contentRoot">
+    <section class="grid" aria-label="Quick start">
+      <article class="card">
+        <h2>How to use this page</h2>
+        <p>Start with the recommended structure, then grab a prompt card that matches the work. Use search when you know the symptom but not the fix.</p>
+        <p class="status-ok">Best default: define the current task, state the output, list constraints, and park side ideas.</p>
+      </article>
+      <nav class="card toc" aria-label="Page sections">
+        <h2>Fast links</h2>
+        <a href="#core">Core principle</a>
+        <a href="#structure">Recommended prompt structure</a>
+        <a href="#modes">Mode keywords</a>
+        <a href="#examples">Technician examples</a>
+        <a href="#bad-responses">Fix bad responses</a>
+        <a href="#patterns">Weak vs strong requests</a>
+        <a href="#output-control">Output control</a>
+        <a href="#accuracy">Accuracy and verification</a>
+        <a href="#anti-drift">Anti-drift</a>
+        <a href="#library">Prompt library</a>
+      </nav>
+    </section>
+
+    <details id="core" open>
+      <summary>Core principle: define the work before asking for the work</summary>
+      <div class="section-body">
+        <p>ChatGPT gives better results when the request clearly defines the operating box. Vague requests invite assumptions, drift, verbosity, and unnecessary architecture astronauts.</p>
+        <p>A strong request usually includes:</p>
+        <ul>
+          <li><strong>Goal:</strong> what outcome you want.</li>
+          <li><strong>Context:</strong> environment, audience, system, constraints, and known facts.</li>
+          <li><strong>Current task:</strong> one thing to solve right now.</li>
+          <li><strong>Output format:</strong> table, checklist, HTML, PowerShell, plain text, SOP, summary, etc.</li>
+          <li><strong>Constraints:</strong> production safe, minimal changes, no external libraries, no beginner explanations.</li>
+          <li><strong>Do not:</strong> what to avoid.</li>
+          <li><strong>Execution mode:</strong> generate directions only or actually perform the work.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="structure" open>
+      <summary>Recommended prompt structure</summary>
+      <div class="section-body">
+        <p>Use this when you want controlled, repeatable results.</p>
+        <figure class="prompt-card">
+          <figcaption>General structured prompt template</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>[MODE]
+
+Current task:
+[One specific task only]
+
+Goal:
+[Desired outcome]
+
+Context:
+[Relevant systems, users, environment, constraints]
+
+Requirements:
+- [Requirement 1]
+- [Requirement 2]
+- [Requirement 3]
+
+Output:
+[Exact format wanted]
+
+Do not:
+- [Things to avoid]
+
+Parking lot:
+- [Ideas not part of this task]</code></pre>
+        </figure>
+        <div class="note">
+          <strong>Tip:</strong> The output definition often matters more than the background story. Tell ChatGPT exactly what you want back.
+        </div>
+      </div>
+    </details>
+
+    <details id="modes">
+      <summary>Mode keywords that control behavior</summary>
+      <div class="section-body">
+        <table>
+          <thead>
+            <tr><th>Keyword</th><th>Use it when</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Prompts Only</strong></td><td>You want reusable directions, not execution.</td><td><code>Prompts Only: create directives for generating a technician SOP.</code></td></tr>
+            <tr><td><strong>Directives Only</strong></td><td>You want paste-ready instructions and no explanation.</td><td><code>Directives Only: produce a prompt for a SharePoint page update.</code></td></tr>
+            <tr><td><strong>Instructions Only</strong></td><td>You want procedural steps without ChatGPT doing the work.</td><td><code>Instructions Only: show the steps to validate this script.</code></td></tr>
+            <tr><td><strong>Execute / Proceed / Do it</strong></td><td>You want ChatGPT to perform the previously defined work.</td><td><code>Proceed with the last directives.</code></td></tr>
+            <tr><td><strong>Current Task</strong></td><td>You need to stop scope creep.</td><td><code>Current task: fix search highlighting only.</code></td></tr>
+            <tr><td><strong>Parking Lot</strong></td><td>You want to capture side ideas without acting on them.</td><td><code>Parking lot: dark mode, print layout, screenshots.</code></td></tr>
+            <tr><td><strong>Simplify</strong></td><td>The answer is correct but too complicated.</td><td><code>Simplify aggressively. Keep only what matters.</code></td></tr>
+            <tr><td><strong>Tighten this</strong></td><td>You want shorter, sharper wording.</td><td><code>Tighten this for experienced technicians.</code></td></tr>
+            <tr><td><strong>Minimal changes only</strong></td><td>You are editing existing code or documentation.</td><td><code>Minimal changes only. Do not refactor unrelated code.</code></td></tr>
+            <tr><td><strong>Production safe</strong></td><td>Commands or scripts could affect real systems.</td><td><code>Assume this runs in production tomorrow. Include validation and rollback.</code></td></tr>
+            <tr><td><strong>Skip beginner explanations</strong></td><td>The audience already knows the basics.</td><td><code>Skip beginner explanations. Treat me as an experienced SharePoint admin.</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details id="examples">
+      <summary>Technician-focused prompt examples</summary>
+      <div class="section-body">
+        <figure class="prompt-card">
+          <figcaption>Troubleshooting</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Current task:
+Diagnose this issue and recommend the next action.
+
+Context:
+- System: [system/app]
+- Symptoms: [symptoms]
+- Error text: [exact error]
+- Recent changes: [changes]
+- Already tried: [steps]
+
+Output:
+- Most likely causes
+- Fast validation steps
+- Recommended next action
+- What not to waste time on
+
+Do not:
+- Give generic beginner troubleshooting
+- Assume facts not provided</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>PowerShell script generation</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Current task:
+Generate a production-safe PowerShell script for [task].
+
+Context:
+- Environment: [SharePoint Online / Microsoft 365 / Windows Server]
+- Module: [PnP.PowerShell / Microsoft.Graph / other]
+- Authentication: [interactive / app-only / managed identity]
+- Output needed: [CSV / log / console]
+
+Requirements:
+- Validate inputs
+- Use clear configuration variables at the top
+- Include logging
+- Include error handling
+- Do not make destructive changes unless explicitly enabled
+
+Output:
+Full script followed by a brief validation checklist.</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>SharePoint HTML page creation</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Current task:
+Create a SharePoint-friendly standalone HTML reference page.
+
+Context:
+- Audience: experienced IT technicians
+- Hosting: SharePoint document library or page viewer
+- Content source: [paste/source]
+
+Requirements:
+- Complete HTML5 document
+- Inline CSS and JavaScript
+- No external libraries
+- Responsive layout
+- Searchable content
+- Collapsible sections
+- Copy buttons for prompt blocks
+
+Output:
+Return the complete HTML file only.</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>SOP/documentation</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Current task:
+Create a technician-facing SOP for [process].
+
+Context:
+- Audience: internal IT staff
+- Frequency: [daily/weekly/as needed]
+- Systems involved: [systems]
+- Known risks: [risks]
+
+Output:
+- Purpose
+- Scope
+- Prerequisites
+- Procedure
+- Validation
+- Rollback or escalation
+- Related references
+
+Style:
+Direct, practical, no fluff.</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Email rewrite</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Rewrite this email from scratch using my notes as intent only.
+
+Audience:
+[recipient/audience]
+
+Tone:
+Professional, direct, helpful.
+
+Goal:
+[what the email should accomplish]
+
+Notes:
+[paste notes]
+
+Do not:
+- Add unsupported claims
+- Sound overly apologetic
+- Over-explain technical details</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Vendor response summary</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Summarize this vendor response for internal IT review.
+
+Output:
+- Plain-English summary
+- Decisions needed
+- Risks or gaps
+- Follow-up questions for vendor
+- Recommended next step
+
+Audience:
+Experienced IT staff.
+
+Vendor response:
+[paste text]</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Compare options</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Compare these options for [decision].
+
+Options:
+1. [option]
+2. [option]
+3. [option]
+
+Priorities:
+1. Reliability
+2. Maintainability
+3. Security
+4. Cost
+5. Speed
+
+Output:
+- Comparison table
+- Recommendation
+- Risks
+- Assumptions
+- When the recommendation would change</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Checklist generation</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Create a checklist for [task].
+
+Audience:
+Experienced technicians.
+
+Requirements:
+- Group steps by phase
+- Include validation checks
+- Include stop conditions
+- Include rollback/escalation points
+- Keep wording concise
+
+Output:
+Checklist only.</code></pre>
+        </figure>
+      </div>
+    </details>
+
+    <details id="bad-responses">
+      <summary>Troubleshooting bad ChatGPT responses</summary>
+      <div class="section-body">
+        <table>
+          <thead>
+            <tr><th>Symptom</th><th>Likely cause</th><th>Fix prompt</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Response drifted</td><td>Scope was too broad or not locked.</td><td><code>Stay on the current task. Put side ideas in the parking lot.</code></td></tr>
+            <tr><td>Too verbose</td><td>No length or audience constraint.</td><td><code>Condense this by 50%. Keep only technician-relevant details.</code></td></tr>
+            <tr><td>Made assumptions</td><td>Missing instruction to surface uncertainty.</td><td><code>List assumptions separately. Do not treat assumptions as facts.</code></td></tr>
+            <tr><td>Ignored constraints</td><td>Constraints were buried or conflicting.</td><td><code>Re-answer using only these constraints: [list].</code></td></tr>
+            <tr><td>Overengineered solution</td><td>Asked for best instead of sufficient.</td><td><code>Simplify aggressively. Get it working first, then note optional improvements.</code></td></tr>
+            <tr><td>Beginner explanation</td><td>Audience level not stated.</td><td><code>Skip beginner explanations. Assume experienced IT staff.</code></td></tr>
+            <tr><td>Mixed current and future tasks</td><td>No parking lot.</td><td><code>Separate current task from parking lot. Do not execute parking lot items.</code></td></tr>
+            <tr><td>Unsafe production steps</td><td>No safety requirement.</td><td><code>Make this production safe. Include validation, non-destructive default behavior, and rollback.</code></td></tr>
+            <tr><td>Wrong output format</td><td>Format not specified or too late in prompt.</td><td><code>Reformat as [table/checklist/HTML/plain text]. Do not change the substance.</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details id="patterns">
+      <summary>Better request patterns: weak vs strong</summary>
+      <div class="section-body">
+        <table>
+          <thead>
+            <tr><th>Weak request</th><th>Why it fails</th><th>Strong request</th><th>Why it works</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Help me document this workflow.</td>
+              <td>Unknown audience, format, scope, and depth.</td>
+              <td>Create a technician-facing SOP for this workflow. Include purpose, prerequisites, procedure, validation, rollback, and escalation.</td>
+              <td>Defines audience and deliverable.</td>
+            </tr>
+            <tr>
+              <td>Make a PowerShell script for SharePoint.</td>
+              <td>No task, module, auth method, or safety boundary.</td>
+              <td>Generate a production-safe PnP.PowerShell script to export all SharePoint Online sites to CSV using app-only auth. No changes to tenant data.</td>
+              <td>Defines system, task, output, and safety.</td>
+            </tr>
+            <tr>
+              <td>Can you clean this up?</td>
+              <td>Could mean wording, structure, logic, formatting, or tone.</td>
+              <td>Tighten this for internal IT staff. Keep technical meaning, remove fluff, and return plain text only.</td>
+              <td>Defines edit type and output.</td>
+            </tr>
+            <tr>
+              <td>What should we do?</td>
+              <td>No decision criteria.</td>
+              <td>Compare these options using reliability, maintainability, security, cost, and speed. Recommend one and explain when that recommendation would change.</td>
+              <td>Defines evaluation criteria.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details id="output-control">
+      <summary>Output control: ask for the shape you need</summary>
+      <div class="section-body">
+        <p>Tell ChatGPT the exact output format up front. Useful patterns:</p>
+        <ul>
+          <li><strong>Table:</strong> <code>Return this as a table with columns for issue, cause, validation, and fix.</code></li>
+          <li><strong>Checklist:</strong> <code>Return a technician checklist only.</code></li>
+          <li><strong>HTML:</strong> <code>Return a complete standalone HTML5 file with inline CSS and JS.</code></li>
+          <li><strong>PowerShell:</strong> <code>Return the full script first, then a short validation checklist.</code></li>
+          <li><strong>Plain text:</strong> <code>Plain text only. No markdown table.</code></li>
+          <li><strong>Markdown:</strong> <code>Use markdown headings and bullets.</code></li>
+          <li><strong>Copy/paste block:</strong> <code>Return one copy/paste-ready code block.</code></li>
+          <li><strong>Executive summary:</strong> <code>Return a five-bullet executive summary for leadership.</code></li>
+          <li><strong>Technician SOP:</strong> <code>Use purpose, scope, prerequisites, procedure, validation, rollback, escalation.</code></li>
+          <li><strong>End-user instructions:</strong> <code>Use simple language, no admin jargon, and no internal system details.</code></li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="accuracy">
+      <summary>Accuracy and verification</summary>
+      <div class="section-body">
+        <p>ChatGPT can be useful and still be confidently wrong. That is a feature only in the same sense that a smoke alarm at 2 AM is a feature.</p>
+        <ul>
+          <li>Ask it to state assumptions separately.</li>
+          <li>Ask it to identify uncertainty or missing facts.</li>
+          <li>Ask for validation steps before implementation.</li>
+          <li>Ask for rollback steps for production changes.</li>
+          <li>Ask for citations or source links when current facts, policies, prices, laws, or product behavior matter.</li>
+          <li>Do not trust generated commands blindly.</li>
+          <li>Test scripts in a non-production or read-only mode first.</li>
+          <li>Use least privilege and non-destructive defaults.</li>
+        </ul>
+        <figure class="prompt-card">
+          <figcaption>Verification add-on</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Before finalizing, list:
+- Assumptions
+- Unverified facts
+- Validation steps
+- Rollback steps
+- Any command that could modify production data</code></pre>
+        </figure>
+      </div>
+    </details>
+
+    <details id="anti-drift">
+      <summary>Anti-drift pattern</summary>
+      <div class="section-body">
+        <p>Use this when the response starts growing tentacles.</p>
+        <figure class="prompt-card">
+          <figcaption>Anti-drift control block</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Stay on the current task.
+Do not expand scope.
+Put related ideas in the parking lot.
+Ask one clarifying question only if required.</code></pre>
+        </figure>
+        <p>Best companion phrase: <code>Get it working first. Then improve it.</code></p>
+      </div>
+    </details>
+
+    <details id="library" open>
+      <summary>Copy/paste prompt library</summary>
+      <div class="section-body">
+        <figure class="prompt-card">
+          <figcaption>General task prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Current task:
+[one task]
+
+Goal:
+[outcome]
+
+Context:
+[relevant details]
+
+Constraints:
+- [constraint]
+- [constraint]
+
+Output:
+[format]
+
+Do not:
+- Expand scope
+- Add unrelated alternatives
+
+Parking lot:
+- [future idea]</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Troubleshooting prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Diagnose this technical issue.
+
+Symptoms:
+[paste]
+
+Environment:
+[paste]
+
+Error messages:
+[paste exact text]
+
+Already tried:
+[paste]
+
+Output:
+- Most likely cause
+- Next validation step
+- Fix options
+- Escalation point
+
+Skip generic beginner advice.</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>PowerShell prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Create a production-safe PowerShell script for [task].
+
+Requirements:
+- Configuration variables at top
+- Supports WhatIf or read-only mode where practical
+- Clear logging
+- Error handling
+- CSV output if reporting
+- No destructive default behavior
+
+Output:
+Full script, then usage notes and validation checklist.</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>SharePoint HTML prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Create a SharePoint-friendly standalone HTML page for [topic].
+
+Requirements:
+- Complete HTML5 document
+- Inline CSS and JavaScript
+- No external libraries
+- Collapsible sections
+- Search box with highlighting
+- Copy buttons for reusable blocks
+- Responsive layout
+
+Audience:
+Experienced internal IT staff.
+
+Output:
+Full HTML file only.</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>SOP/documentation prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Create a technician-facing SOP.
+
+Topic:
+[topic]
+
+Audience:
+Experienced internal IT staff.
+
+Include:
+- Purpose
+- Scope
+- Prerequisites
+- Procedure
+- Validation
+- Rollback or escalation
+- Related references
+
+Style:
+Direct, concise, operational.</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Rewrite prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Rewrite this from scratch using my input as intent and context.
+
+Audience:
+[audience]
+
+Tone:
+[tone]
+
+Goal:
+[goal]
+
+Input:
+[paste]
+
+Requirements:
+- Preserve facts
+- Improve clarity
+- Remove unnecessary detail
+- Do not add unsupported claims</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Summarization prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Summarize this for experienced IT staff.
+
+Output:
+- Key point
+- Impact
+- Risks or gaps
+- Decisions needed
+- Recommended next step
+
+Text:
+[paste]</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Validation prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Review this for accuracy and operational risk.
+
+Check for:
+- Incorrect assumptions
+- Missing prerequisites
+- Unsafe production steps
+- Missing validation
+- Missing rollback
+- Ambiguous wording
+
+Output:
+- Issues found
+- Recommended fixes
+- Final safer version</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Simplification prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Simplify aggressively.
+
+Keep:
+- The correct technical meaning
+- Required steps
+- Safety warnings
+
+Remove:
+- Fluff
+- Repetition
+- Beginner explanation
+- Optional side paths
+
+Output:
+Concise technician-facing version.</code></pre>
+        </figure>
+
+        <figure class="prompt-card">
+          <figcaption>Prompt refinement prompt</figcaption>
+          <button type="button" class="copy-btn">Copy</button>
+          <pre><code>Improve this prompt before execution.
+
+Goals:
+- Reduce ambiguity
+- Lock scope
+- Define output format
+- Add production-safety checks where relevant
+- Separate current task from parking lot
+
+Original prompt:
+[paste]</code></pre>
+        </figure>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>05-28-2026 | Art Malin - Initial internal reference page</span>
+      <span>ChatGPT_Field_Guide_IT_Technicians_v1_1.html | Version 1.1</span>
+    </div>
+  </footer>
+
+  <script>
+    /*
+      Script Header
+      Created: 05-28-2026
+      Author: Art Malin / ChatGPT
+      Description: Provides copy buttons and simple search highlighting for the ChatGPT Field Guide.
+    */
+
+    const contentRoot = document.getElementById('contentRoot');
+    const searchBox = document.getElementById('searchBox');
+    const searchButton = document.getElementById('searchButton');
+    const clearButton = document.getElementById('clearButton');
+    const matchCount = document.getElementById('matchCount');
+    const initialOpenSections = new Map(
+      Array.from(contentRoot.querySelectorAll('details')).map((section) => [section, section.open])
+    );
+
+    // Escape user search text before creating a regular expression.
+    function escapeRegExp(value) {
+      return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Remove existing search highlights without damaging original content.
+    function clearHighlights() {
+      const marks = contentRoot.querySelectorAll('mark.search-hit');
+      marks.forEach((mark) => {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+    }
+
+    // Highlight matches inside searchable text nodes, including prompt/code blocks.
+    function highlightMatches(query) {
+      const safeQuery = escapeRegExp(query.trim());
+      if (!safeQuery) {
+        matchCount.textContent = 'No search active';
+        return 0;
+      }
+
+      const regex = new RegExp(safeQuery, 'gi');
+      const testRegex = new RegExp(safeQuery, 'i');
+      const walker = document.createTreeWalker(contentRoot, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (parent.closest('script, style, button, mark')) return NodeFilter.FILTER_REJECT;
+          return testRegex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+
+      let count = 0;
+      nodes.forEach((node) => {
+        regex.lastIndex = 0;
+        const fragment = document.createDocumentFragment();
+        let lastIndex = 0;
+        let match;
+
+        while ((match = regex.exec(node.nodeValue)) !== null) {
+          fragment.appendChild(document.createTextNode(node.nodeValue.slice(lastIndex, match.index)));
+          const mark = document.createElement('mark');
+          mark.className = 'search-hit';
+          mark.textContent = match[0];
+          fragment.appendChild(mark);
+          lastIndex = match.index + match[0].length;
+          count += 1;
+        }
+
+        fragment.appendChild(document.createTextNode(node.nodeValue.slice(lastIndex)));
+        node.parentNode.replaceChild(fragment, node);
+      });
+
+      return count;
+    }
+
+    // Open parent details elements that contain highlighted matches without using :has().
+    function expandMatchedSections() {
+      contentRoot.querySelectorAll('mark.search-hit').forEach((hit) => {
+        hit.closest('details')?.setAttribute('open', '');
+      });
+    }
+
+    // Restore details elements to their original open/closed state.
+    function restoreInitialSections() {
+      initialOpenSections.forEach((wasOpen, section) => {
+        section.open = wasOpen;
+      });
+    }
+
+    // Run the full search cycle.
+    function runSearch() {
+      clearHighlights();
+      const query = searchBox.value.trim();
+      if (!query) {
+        matchCount.textContent = 'No search active';
+        return;
+      }
+
+      const count = highlightMatches(query);
+      expandMatchedSections();
+      matchCount.textContent = count === 1 ? '1 match' : `${count} matches`;
+
+      const firstHit = contentRoot.querySelector('mark.search-hit');
+      if (firstHit) firstHit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Clear the current search, restore content, and return sections to their starting state.
+    function resetSearch() {
+      searchBox.value = '';
+      clearHighlights();
+      restoreInitialSections();
+      matchCount.textContent = 'No search active';
+      searchBox.focus();
+    }
+
+    // Show short copy status feedback on a button.
+    function showCopyStatus(button, message) {
+      const original = button.dataset.originalText || button.textContent;
+      button.dataset.originalText = original;
+      button.textContent = message;
+      setTimeout(() => { button.textContent = original; }, 1400);
+    }
+
+    // Copy text with a fallback for local files and restricted browser contexts.
+    function writeClipboardText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.setAttribute('readonly', '');
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      try {
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textArea);
+        return copied ? Promise.resolve() : Promise.reject(new Error('Copy command failed'));
+      } catch (error) {
+        document.body.removeChild(textArea);
+        return Promise.reject(error);
+      }
+    }
+
+    // Copy the nearest prompt block to the clipboard.
+    function copyPrompt(button) {
+      const card = button.closest('.prompt-card');
+      const code = card ? card.querySelector('code') : null;
+      if (!code) return;
+
+      writeClipboardText(code.innerText).then(() => {
+        showCopyStatus(button, 'Copied');
+      }).catch(() => {
+        showCopyStatus(button, 'Copy failed');
+      });
+    }
+
+    // Main Execution
+    searchButton.addEventListener('click', runSearch);
+    clearButton.addEventListener('click', resetSearch);
+    searchBox.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') runSearch();
+      if (event.key === 'Escape') resetSearch();
+    });
+
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', () => copyPrompt(button));
+    });
+  </script>
+</body>
+</html>

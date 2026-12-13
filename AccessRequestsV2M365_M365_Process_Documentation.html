@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!--
+  M365 Process Documentation Template
+  Version History:
+  09-24-2026 - v1.3.3 - Expand Process Flow first and group Legacy Flow in a card.
+  09-24-2026 - v1.3.2 - Fit embedded flow image within section width.
+  09-24-2026 - v1.3.0 - Add clickable image section and collapsible Legacy Flow.
+  09-24-2026 - v1.2.0 - Add packaged process-flow PNG presentation.
+  09-22-2026 - v1.1.1 - Locked header-link and presentation-evidence regression requirements.
+  09-22-2026 - v1.1.0 - Added the standalone DocGen-parity layout and deterministic renderer contract.
+-->
+<html lang="en" data-m365-docgen-template="1.3.3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access Requests V2 M365 Process Documentation v1.0.0</title>
+  <link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <style>
+    :root { --blue:#0d6efd; --bg:#f4f7f9; --text:#1a1a1a; --muted:#666; --link:var(--blue); --border:#d0d7de; }
+    * { box-sizing:border-box; }
+    body { font-family:"Segoe UI",Arial,sans-serif; font-size:13px; line-height:1.55; color:var(--text); background:var(--bg); margin:0; }
+    a { color:var(--link); text-decoration:none; }
+    a:hover, a:focus { text-decoration:underline; }
+    code, pre { font-family:Consolas,monospace; font-size:12px; }
+    li { margin:4px 0; }
+    header, footer { background:var(--blue); color:#fff; }
+    header { padding:8px 16px; }
+    .process-header-main, .process-header-nav { align-items:center; display:flex; flex-wrap:wrap; gap:10px; margin:0 auto; max-width:1100px; }
+    .process-header-main { justify-content:space-between; }
+    .header-title-row { align-items:baseline; display:flex; flex-wrap:wrap; gap:10px; }
+    .header-title { color:#fff; font-size:20px; font-weight:600; line-height:1; white-space:nowrap; }
+    .header-site { color:rgba(255,255,255,.9); font-size:18px; line-height:1; white-space:nowrap; }
+    .header-actions { display:flex; }
+    .process-header-nav { margin-top:4px; }
+    .header-links { align-items:center; display:flex; flex-wrap:wrap; gap:8px; min-width:0; width:100%; }
+    .header-links a, .topbar-action-button { color:rgba(255,255,255,.96); text-decoration:none; }
+    .header-links .sep { color:rgba(255,255,255,.70); }
+    .topbar-action-button { align-items:center; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.42); border-radius:999px; cursor:pointer; display:inline-flex; font:inherit; font-size:12px; padding:6px 12px; }
+    .topbar-action-button:hover, .topbar-action-button:focus { background:rgba(255,255,255,.20); text-decoration:none; }
+    main { max-width:1100px; margin:12px auto 24px; padding:0 16px; }
+    footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:10px 20px; font-size:12px; }
+    .section { margin:18px 0; padding:0; background:transparent; }
+    .section > h2, .section > details > summary { margin:0 0 6px; font-size:15px; color:var(--blue); font-weight:600; }
+    .overview-layout { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 16px; align-items:start; }
+    .overview { display:grid; grid-template-columns:140px 1fr; gap:6px 12px; margin:0; }
+    .label { font-weight:600; color:#000; white-space:nowrap; }
+    details { margin-top:6px; }
+    summary { cursor:pointer; font-weight:600; color:var(--blue); user-select:none; list-style:none; text-decoration:none; }
+    summary::-webkit-details-marker { display:none; }
+    summary::before { content:"▶ "; font-size:11px; }
+    details[open] > summary::before { content:"▼ "; }
+    .indent-22 { margin-left:22px; }
+    .text-black { color:#000; }
+    .small { font-size:12px; line-height:1.55; color:#000; }
+    .dp-sep { margin:0 6px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin-top:6px; }
+    th, td { border:1px solid #ddd; padding:6px 8px; vertical-align:top; }
+    th { background:var(--blue); color:#fff; font-weight:600; }
+    .group-row td, .group-header td { background:var(--blue); color:#fff; font-weight:700; height:19px; padding:3px 8px; line-height:1.1; font-size:11px; text-align:left; vertical-align:middle; }
+    #process-components table, #process-components th, #process-components td, #process-components a { font-size:11px; }
+    #process-components table { table-layout:auto; }
+    #process-components th:nth-child(1), #process-components td:nth-child(1), #process-components th:nth-child(2), #process-components td:nth-child(2), #process-components th:nth-child(3), #process-components td:nth-child(3) { white-space:nowrap; }
+    #process-components th:nth-child(2), #process-components td:nth-child(2) { width:1%; }
+    #process-components td:nth-child(4) { white-space:normal; }
+    #process-components th:nth-child(3), #process-components td:nth-child(3), #process-components .list-detail-group, #process-components .view-line, #process-components .json-item-detail, #process-components .json-item, #process-components .json-item pre { font-size:10px; }
+    #process-components tr.component-child-row > td:first-child { padding-left:28px; font-size:11px; }
+    .list-name-cell > .list-detail-group { margin:2px 0 0 28px; padding:0; border:0; font-size:10px; line-height:1.25; }
+    .list-name-cell > .list-detail-group > summary, .json-item-detail > summary { font-size:10px; font-weight:600; padding:0; }
+    .list-name-cell > .list-detail-group > summary::before, .json-item-detail > summary::before { color:#64748b; font-size:8px; }
+    .view-line, .json-item-detail { margin:2px 0 2px 18px; }
+    .json-item pre { margin:3px 0 5px; padding:6px 8px; max-height:260px; overflow:auto; white-space:pre-wrap; word-break:break-word; border:1px solid var(--border); border-radius:4px; background:#fff; font-size:10px; line-height:1.3; }
+    .trigger-line { display:block; margin:1px 0; }
+    .emoji-legend { margin:0; padding:5px 7px; border:1px solid #d1d5db; border-radius:8px; background:#fff; display:grid; grid-template-columns:repeat(2,max-content); gap:3px 10px; align-content:start; font-size:10px; line-height:1.15; }
+    .emoji-legend span { white-space:nowrap; }
+    .badge { display:inline-flex; align-items:center; justify-content:center; min-width:9px; height:12px; margin-right:3px; padding:0 5px; border-radius:999px; font-size:9px; font-weight:600; line-height:12px; color:#fff; white-space:nowrap; }
+    .badge-m365 { background:#F59E0B; }
+    .badge-sharepoint { background:#107C10; }
+    .badge-powerautomate { background:#2563EB; }
+    .entry-point-scheduled { display:inline-block; margin:1px 4px 1px 0; padding:1px 7px; border-radius:999px; background:#2563EB; color:#fff; font-size:10px; font-weight:600; white-space:nowrap; }
+    .entry-point-scheduled a { color:#fff; }
+    .dp-action { display:grid; grid-template-columns:auto 1fr; gap:10px; padding:10px 12px; margin:10px 0; border-left:5px solid rgba(13,110,253,.35); border-radius:8px; background:#fff; }
+    .dp-action--person { border-left-color:#0d6efd; }
+    .dp-action--system { border-left-color:#198754; }
+    .dp-meta-sys, .dp-meta-it, .dp-meta-gotcha { display:block; padding:10px 12px; margin-top:8px; border-radius:8px; list-style:none; font-style:normal; }
+    .dp-meta-sys { color:#1e3a8a; background:#eff6ff; border:1px solid #93c5fd; }
+    .dp-meta-it { color:#166534; background:#f0fdf4; border:1px solid #86efac; }
+    .dp-meta-gotcha { color:#aa4a4a; background:#ffe8e6; border:1px solid #f2a7a0; }
+    .dp-label { font-weight:800; margin-right:6px; }
+    .faq-list { display:grid; gap:8px; }
+    .faq-item { border:1px solid var(--border); border-radius:8px; background:#fff; }
+    .faq-item > summary { font-size:14px; padding:10px 12px; }
+    .faq-item > div { padding:0 12px 12px; }
+    #issues-needs-review > details > summary, #issues-needs-review > details > summary::before { color:#800000; }
+    .mermaid { margin-top:8px; }
+    .process-flow-figure { margin:12px 0 18px; }
+    .legacy-flow-card { margin-top:10px; padding:8px 14px; border:1px solid var(--border); border-radius:8px; background:#fff; }
+    .process-flow-figure img { display:block; width:100%; max-width:100%; height:auto; box-sizing:border-box; border:1px solid var(--border); background:#fff; }
+    .process-flow-figure figcaption { margin-top:6px; color:var(--muted); font-size:12px; }
+    .mermaid svg { max-width:100%; height:auto; background:#fff; }
+    .diagram-legend { margin:0 0 10px; padding:6px 8px; border:1px solid #d1d5db; border-radius:8px; background:#fff; display:inline-block; max-width:100%; }
+    .modal-backdrop { align-items:flex-start; background:rgba(8,27,47,.45); display:none; inset:0; justify-content:center; padding:80px 16px 24px; position:fixed; z-index:1000; }
+    .modal-backdrop.is-open { display:flex; }
+    .modal-card { background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:0 24px 64px rgba(0,0,0,.28); padding:18px 20px; width:min(440px,100%); }
+    .modal-header { align-items:flex-start; display:flex; gap:14px; justify-content:space-between; margin-bottom:10px; }
+    .modal-header h2 { color:var(--blue); font-size:18px; line-height:1.2; margin:0; }
+    .modal-close { background:transparent; border:1px solid var(--border); border-radius:6px; cursor:pointer; font-size:16px; padding:2px 8px; }
+    .contact-note { color:var(--muted); margin:0; }
+    .troubleshoot-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:18px; }
+    .troubleshoot-actions a, .troubleshoot-actions button { border:1px solid var(--blue); border-radius:6px; cursor:pointer; font:inherit; padding:7px 11px; text-decoration:none; }
+    .troubleshoot-actions a { background:var(--blue); color:#fff; }
+    .troubleshoot-actions button { background:#fff; color:var(--blue); }
+    @media (max-width:900px) { .overview-layout { grid-template-columns:1fr; } .emoji-legend { justify-self:start; } }
+    @media (max-width:760px) { .process-header-main { align-items:flex-start; flex-direction:column; } .header-site { font-size:16px; } }
+    @media print { .topbar-action-button, .modal-backdrop { display:none !important; } body { background:#fff; } }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <header data-process-name="Access Requests V2 M365" data-documentation-location="https://siliconfallsorg.sharepoint.com/sites/CityHallITDept/SharePoint/SharePoint%20Procedures/Process-Root/Process%20Files/AccessRequestsV2M365">
+    <div class="process-header-main">
+      <div class="header-title-row"><div class="header-title">Access Requests V2 M365 Process</div><div class="header-site">Site - Access</div></div>
+      <div class="header-actions"><button class="topbar-action-button" id="troubleshoot-button" type="button">Troubleshoot this process</button></div>
+    </div>
+    <div class="process-header-nav"><nav class="header-links" aria-label="Process resources"><a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span><a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span><a href="CheatSheet/Dimpy_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a></nav></div>
+  </header>
+  <div class="modal-backdrop troubleshoot-modal" id="troubleshootModal" role="dialog" aria-modal="true" aria-labelledby="troubleshootTitle">
+    <div class="modal-card"><div class="modal-header"><div><h2 id="troubleshootTitle">Troubleshoot Access Requests V2 M365</h2><p class="contact-note">A new ChatGPT window will open. Describe the problem and attach screenshots or other useful runtime evidence.</p></div><button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button></div><div class="troubleshoot-actions"><button id="troubleshoot-cancel" type="button">Cancel</button><a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open ChatGPT</a></div></div>
+  </div>
+  <main>
+    <section class="section" id="overview"><h2>Overview</h2><div class="overview-layout"><div class="overview"><div class="label">Purpose</div><div>Coordinate physical access requests through point-specific approval, IT fulfillment, and requestor notification.</div><div class="label">Site</div><div><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access</a></div><div class="label">Primary Platform</div><div><span class="badge badge-m365">M365</span><span class="badge badge-sharepoint">SharePoint</span><span class="badge badge-powerautomate">Power Automate</span></div><div class="label">Entry Points</div><div>📝 <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">New request form</a><span class="dp-sep">|</span>👁️ <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Approval view</a><span class="dp-sep">|</span>👁️ <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT view</a></div></div><div class="emoji-legend"><span>⏰ Scheduled</span><span>🔘 Button</span><span>✏️ Item modified</span><span>➕ Create</span><span>🆕 Item created</span><span>🆕/✏️ Created or Modified</span><span>🎯 Filter/query</span><span>👁️ View</span><span>👤 User/manual</span><span>💾 Save/update</span><span>📝 Form</span><span>📫 Notification/email</span><span>🔗 Link</span><span>🚦 Condition</span><span>⚙️ Automation</span></div></div></section>
+    <section class="section" id="process-summary"><h2>Process Summary</h2><div class="indent-22 text-black"><p>A request creates one approval detail for each selected access point. The deployed flows validate approvers, track denials and approvals, notify IT when reviewed, and notify the requestor after approved access is completed.</p></div></section>
+    <section class="section" id="process-components"><details><summary>Index</summary><div class="indent-22"><table class="process-components-table"><thead><tr><th>Name</th><th>List</th><th>Trigger / Run Context</th><th>Description</th></tr></thead><tbody><tr class="group-row group-header"><td colspan="4">SHAREPOINT LISTS</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Requests V2 M365</a></td><td></td><td></td><td>Holds each access request, selected points, aggregate status, and notification flags.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Points V2 M365</a></td><td></td><td></td><td>Maps selected access points to door details, floors, approvers, and access groups.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Request Details V2 M365</a><details class="list-detail-group"><summary>👁️ Views</summary><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Approval</a> — AR V2 - Approval Reminder; AR V2 - Initialize Request; AR V2 - Process Detail State</div><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT</a> — AR V2 - Process Detail State</div><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Mine</a> — AR V2 - Process Detail State</div></details><details class="list-detail-group"><summary>💻 JSON</summary><details class="json-item-detail"><summary>Status (Column JSON)</summary><div class="json-item"><pre>{&quot;elmType&quot;:&quot;div&quot;,&quot;style&quot;:{&quot;flex-wrap&quot;:&quot;wrap&quot;,&quot;display&quot;:&quot;flex&quot;},&quot;children&quot;:[{&quot;elmType&quot;:&quot;div&quot;,&quot;style&quot;:{&quot;box-sizing&quot;:&quot;border-box&quot;,&quot;padding&quot;:&quot;4px 8px 5px 8px&quot;,&quot;overflow&quot;:&quot;hidden&quot;,&quot;text-overflow&quot;:&quot;ellipsis&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;border-radius&quot;:&quot;16px&quot;,&quot;height&quot;:&quot;24px&quot;,&quot;align-items&quot;:&quot;center&quot;,&quot;white-space&quot;:&quot;nowrap&quot;,&quot;margin&quot;:&quot;4px 4px 4px 4px&quot;},&quot;attributes&quot;:{&quot;class&quot;:{&quot;operator&quot;:&quot;:&quot;,&quot;operands&quot;:[{&quot;operator&quot;:&quot;==&quot;,&quot;operands&quot;:[&quot;[$ItemStatus]&quot;,&quot;Pending&quot;]},&quot;sp-css-color-BlackText sp-field-bold&quot;,{&quot;operator&quot;:&quot;:&quot;,&quot;operands&quot;:[{&quot;operator&quot;:&quot;==&quot;,&quot;operands&quot;:[&quot;[$ItemStatus]&quot;,&quot;Approved&quot;]},&quot;sp-css-backgroundColor-BgMintGreen sp-css-color-MintGreenFont&quot;,{&quot;operator&quot;:&quot;:&quot;,&quot;operands&quot;:[{&quot;operator&quot;:&quot;==&quot;,&quot;operands&quot;:[&quot;[$ItemStatus]&quot;,&quot;Denied&quot;]},&quot;sp-css-backgroundColor-BgPeach sp-css-borderColor-PeachFont sp-css-color-PeachFont&quot;,{&quot;operator&quot;:&quot;:&quot;,&quot;operands&quot;:[{&quot;operator&quot;:&quot;==&quot;,&quot;operands&quot;:[&quot;[$ItemStatus]&quot;,&quot;Done&quot;]},&quot;sp-css-color-GrayText sp-field-strikeThrough&quot;,&quot;sp-css-color-BlackText&quot;]}]}]}]}},&quot;children&quot;:[{&quot;elmType&quot;:&quot;span&quot;,&quot;style&quot;:{&quot;overflow&quot;:&quot;hidden&quot;,&quot;text-overflow&quot;:&quot;ellipsis&quot;,&quot;padding&quot;:&quot;0 3px&quot;},&quot;txtContent&quot;:&quot;[$ItemStatus]&quot;,&quot;attributes&quot;:{&quot;class&quot;:{&quot;operator&quot;:&quot;:&quot;,&quot;operands&quot;:[{&quot;operator&quot;:&quot;==&quot;,&quot;operands&quot;:[&quot;[$ItemStatus]&quot;,&quot;Pending&quot;]},&quot;sp-css-color-BlackText sp-field-bold&quot;,{&quot;operator&quot;:&quot;:&quot;,&quot;operands&quot;:[{&quot;operator&quot;:&quot;==&quot;,&quot;operands&quot;:[&quot;[$ItemStatus]&quot;,&quot;Approved&quot;]},&quot;sp-css-color-MintGreenFont&quot;,{&quot;operator&quot;:&quot;:&quot;,&quot;operands&quot;:[{&quot;operator&quot;:&quot;==&quot;,&quot;operands&quot;:[&quot;[$ItemStatus]&quot;,&quot;Denied&quot;]},&quot;sp-css-color-PeachFont&quot;,{&quot;operator&quot;:&quot;:&quot;,&quot;operands&quot;:[{&quot;operator&quot;:&quot;==&quot;,&quot;operands&quot;:[&quot;[$ItemStatus]&quot;,&quot;Done&quot;]},&quot;sp-css-color-GrayText sp-field-strikeThrough&quot;,&quot;sp-css-color-BlackText&quot;]}]}]}]}}}]}],&quot;templateId&quot;:&quot;BgColorChoicePill&quot;}</pre></div></details><details class="json-item-detail"><summary>Action (Column JSON)</summary><div class="json-item"><pre>{&quot;$schema&quot;:&quot;https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json&quot;,&quot;elmType&quot;:&quot;div&quot;,&quot;style&quot;:{&quot;flex-directon&quot;:&quot;row&quot;,&quot;justify-content&quot;:&quot;left&quot;,&quot;align-items&quot;:&quot;center&quot;,&quot;flex-wrap&quot;:&quot;nowrap&quot;},&quot;children&quot;:[{&quot;elmType&quot;:&quot;div&quot;,&quot;style&quot;:{&quot;display&quot;:&quot;=if([$ItemStatus] == &#x27;Pending&#x27; || [$ItemStatus] == &#x27;&#x27;, &#x27;inherit&#x27;,&#x27;none&#x27;)&quot;,&quot;flex-directon&quot;:&quot;row&quot;,&quot;justify-content&quot;:&quot;left&quot;,&quot;align-items&quot;:&quot;center&quot;,&quot;flex-wrap&quot;:&quot;wrap&quot;},&quot;children&quot;:[{&quot;elmType&quot;:&quot;button&quot;,&quot;customRowAction&quot;:{&quot;action&quot;:&quot;setValue&quot;,&quot;actionInput&quot;:{&quot;ItemStatus&quot;:&quot;Approved&quot;,&quot;Approved&quot;:&quot;@now&quot;}},&quot;attributes&quot;:{&quot;class&quot;:&quot;ms-fontColor-green ms-fontColor-sharedGreenCyan10--hover&quot;},&quot;style&quot;:{&quot;border&quot;:&quot;none&quot;,&quot;background-color&quot;:&quot;transparent&quot;,&quot;cursor&quot;:&quot;pointer&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flex-directon&quot;:&quot;row&quot;,&quot;justify-content&quot;:&quot;left&quot;,&quot;align-items&quot;:&quot;center&quot;,&quot;flex-wrap&quot;:&quot;wrap&quot;},&quot;children&quot;:[{&quot;elmType&quot;:&quot;span&quot;,&quot;attributes&quot;:{&quot;iconName&quot;:&quot;SkypeCircleCheck&quot;},&quot;style&quot;:{&quot;padding&quot;:&quot;4px&quot;}},{&quot;elmType&quot;:&quot;span&quot;,&quot;txtContent&quot;:&quot;Approve&quot;,&quot;style&quot;:{&quot;word-break&quot;:&quot;keep-all&quot;}}]},{&quot;elmType&quot;:&quot;button&quot;,&quot;customRowAction&quot;:{&quot;action&quot;:&quot;setValue&quot;,&quot;actionInput&quot;:{&quot;ItemStatus&quot;:&quot;Denied&quot;,&quot;Approved&quot;:&quot;@now&quot;}},&quot;attributes&quot;:{&quot;class&quot;:&quot;ms-fontColor-redDark ms-fontColor-red--hover&quot;},&quot;style&quot;:{&quot;border&quot;:&quot;none&quot;,&quot;background-color&quot;:&quot;transparent&quot;,&quot;cursor&quot;:&quot;pointer&quot;,&quot;display&quot;:&quot;flex&quot;,&quot;flex-directon&quot;:&quot;row&quot;,&quot;justify-content&quot;:&quot;left&quot;,&quot;align-items&quot;:&quot;center&quot;,&quot;flex-wrap&quot;:&quot;wrap&quot;},&quot;children&quot;:[{&quot;elmType&quot;:&quot;span&quot;,&quot;attributes&quot;:{&quot;iconName&quot;:&quot;Blocked&quot;},&quot;style&quot;:{&quot;padding&quot;:&quot;4px&quot;}},{&quot;elmType&quot;:&quot;span&quot;,&quot;txtContent&quot;:&quot;Deny&quot;,&quot;style&quot;:{&quot;word-break&quot;:&quot;keep-all&quot;}}]}]},{&quot;elmType&quot;:&quot;div&quot;,&quot;children&quot;:[{&quot;elmType&quot;:&quot;span&quot;,&quot;txtContent&quot;:&quot;=&#x27;This item is &#x27; + toLowerCase([$ItemStatus])&quot;,&quot;style&quot;:{&quot;display&quot;:&quot;=if([$ItemStatus] == &#x27;Pending&#x27; ||[$ItemStatus] == &#x27;&#x27; , &#x27;none&#x27;,&#x27;inherit&#x27;)&quot;,&quot;padding-left&quot;:&quot;5px&quot;,&quot;word-break&quot;:&quot;keep-all&quot;}}]}]}</pre></div></details><details class="json-item-detail"><summary>Return Reason (Column JSON)</summary><div class="json-item"><pre>{&quot;$schema&quot;:&quot;https://developer.microsoft.com/json-schemas/sp/column-formatting.schema.json&quot;,&quot;elmType&quot;:&quot;div&quot;,&quot;inlineEditField&quot;:&quot;@currentField&quot;,&quot;txtContent&quot;:&quot;@currentField&quot;,&quot;style&quot;:{&quot;display&quot;:&quot;flex&quot;,&quot;width&quot;:&quot;98%&quot;,&quot;border&quot;:&quot;1px solid transparent&quot;,&quot;--inline-editor-border-color&quot;:&quot;Red&quot;,&quot;cursor&quot;:&quot;pointer&quot;,&quot;margin-left&quot;:&quot;0px&quot;,&quot;background-color&quot;:&quot;=if([$ItemStatus.displayValue] == &#x27;Denied&#x27;, &#x27;Pink&#x27;, &#x27;transparent&#x27;)&quot;}}</pre></div></details><details class="json-item-detail"><summary>IT Completed (Column JSON)</summary><div class="json-item"><pre>{&quot;$schema&quot;:&quot;https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json&quot;,&quot;elmType&quot;:&quot;div&quot;,&quot;style&quot;:{&quot;display&quot;:&quot;flex&quot;,&quot;align-items&quot;:&quot;center&quot;,&quot;justify-content&quot;:&quot;=if(Number([$ITCompleted]) == 0, &#x27;center&#x27;, &#x27;left&#x27;)&quot;},&quot;children&quot;:[{&quot;elmType&quot;:&quot;span&quot;,&quot;txtContent&quot;:&quot;[$ITCompleted.displayValue]&quot;,&quot;style&quot;:{&quot;display&quot;:&quot;=if(Number([$ITCompleted]) == 0, &#x27;none&#x27;, &#x27;block&#x27;)&quot;,&quot;color&quot;:&quot;green&quot;}},{&quot;elmType&quot;:&quot;button&quot;,&quot;customRowAction&quot;:{&quot;action&quot;:&quot;setValue&quot;,&quot;actionInput&quot;:{&quot;ITCompleted&quot;:&quot;@now&quot;,&quot;ItemStatus&quot;:&quot;Done&quot;}},&quot;attributes&quot;:{&quot;class&quot;:&quot;ms-fontColor-themePrimary ms-fontColor-themeDarker--hover&quot;},&quot;style&quot;:{&quot;border&quot;:&quot;none&quot;,&quot;background-color&quot;:&quot;transparent&quot;,&quot;cursor&quot;:&quot;pointer&quot;,&quot;display&quot;:&quot;=if(Number([$ITCompleted]) == 0, &#x27;flex&#x27;, &#x27;none&#x27;)&quot;,&quot;align-items&quot;:&quot;center&quot;,&quot;justify-content&quot;:&quot;center&quot;},&quot;children&quot;:[{&quot;elmType&quot;:&quot;span&quot;,&quot;attributes&quot;:{&quot;iconName&quot;:&quot;CheckBox&quot;}}]}]}</pre></div></details></details></td><td></td><td></td><td>Tracks each point through approval, denial, IT work, and completion.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">ARHistory V2 M365</a></td><td></td><td></td><td>Records process transitions and delivery receipts for repeat-safe notifications.</td></tr><tr class="group-row group-header"><td colspan="4">SHAREPOINT FORMS</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Requests native form</a></td><td>Access Requests V2 M365</td><td><span class="trigger-line">📝 New request</span></td><td>Collects access points and dates while showing current status and linked records.</td></tr><tr class="group-row group-header"><td colspan="4">POWER AUTOMATE</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">AR V2 - Approval Reminder</a></td><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Request Details V2 M365</a></td><td><span class="trigger-line">⏰ Daily at 15:00</span></td><td>Reminds approvers when a detail remains pending and eligible.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">AR V2 - Initialize Request</a></td><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Requests V2 M365</a></td><td><span class="trigger-line">🆕 Item created</span></td><td>Validates selected points, creates detail records, and emails assigned approvers.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">AR V2 - Notify IT</a></td><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Requests V2 M365</a></td><td><span class="trigger-line">⏰ Daily at 09:00</span></td><td>Requests a detail recheck for eligible parent requests each day.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">AR V2 - Notify Requestor</a></td><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Requests V2 M365</a></td><td><span class="trigger-line">⏰ Hourly</span></td><td>Requests a detail recheck for eligible parent requests each hour.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">AR V2 - Process Detail State</a></td><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Request Details V2 M365</a></td><td><span class="trigger-line">✏️ Item modified</span></td><td>Updates aggregate status, history, IT work, and outcome notifications.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=power-platform" target="_blank" rel="noopener noreferrer">AR V2 - Resubmit</a></td><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access Requests V2 M365</a></td><td><span class="trigger-line">📋 List View</span></td><td>Queues a denied request for controlled reopening by the detail processor.</td></tr><tr class="group-row group-header"><td colspan="4">TEMPLATES, FILES, AND OTHER RESOURCES</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Secured doors.pdf</a></td><td>Access Requests V2 M365</td><td></td><td>Opens the secured-door reference map linked from the request form.</td></tr></tbody></table></div></details></section>
+
+<section class="section" id="process-flow-image"><details open><summary>Process Flow</summary><div class="indent-22"><figure class="process-flow-figure"><a href="Images/AccessRequestsV2M365_Process_Flow.png" target="_blank" rel="noopener noreferrer"><img src="Images/AccessRequestsV2M365_Process_Flow.png" alt="Access request form, approver email and review, denied outcome with return email, approved IT path and completed outcome, plus reminder and resubmission flows." loading="lazy"></a></figure></div></details></section>
+    <section class="section" id="list-relationships"><details><summary>List Relationships</summary><div class="indent-22"><p>Each Detail and History item looks up its parent Request by <code>RequestID</code>. The Request’s <code>AccessPoints</code> field is a multi-choice field; Initialize Request matches each choice to the Access Points reference list by Title. That is a flow lookup, not a SharePoint lookup column.</p><h3>Deployed list relationships</h3><div class="mermaid">flowchart LR
+ R[&quot;Access Requests&quot;] --&gt;|&quot;RequestID lookup&quot;| D[&quot;Request Details&quot;]
+ R --&gt;|&quot;RequestID lookup&quot;| H[&quot;ARHistory&quot;]
+ R -.-&gt;|&quot;Choice matched by flow to Title&quot;| P[&quot;Access Points&quot;]</div></div></details></section>
+    <section class="section" id="legacy-flow"><details><summary>Legacy Flow</summary><div class="indent-22 legacy-flow-card">
+<section class="section" id="how-the-process-works"><details><summary>Walkthrough</summary><div class="indent-22 text-black"><ol><li>A requestor submits the Access Requests native form with one or more access points.</li><li>Initialize Request checks each selected point against the reference list, requires one match and an approver, creates one Detail per point, and emails that approver.</li><li>Approvers review Details. Process Detail State records changes, history, and the parent aggregate.</li><li>A denial with a return reason sends a requestor email. If every point is denied, the parent is Denied; a resubmission command can reopen denied Details.</li><li>When all points are reviewed and at least one is approved, the flow emails IT. IT records completion on approved Details.</li><li>When every approved point is done, the parent is Completed and the flow emails the requestor.</li></ol></div></details></section>
+<section class="section" id="overall-process-flow"><details><summary>Overall Process Flow</summary><div class="indent-22"><p>The parent advances from Pending to Denied when all points are denied, to IT when at least one point is approved, and to Completed when IT finishes every approved point.</p><h3>State overview</h3><div class="mermaid">flowchart TD
+ A[&quot;New request&quot;] --&gt; B[&quot;Validate points and create details&quot;]
+ B --&gt; C[&quot;Approver review&quot;]
+ C --&gt; D{&quot;Outcome&quot;}
+ D --&gt;|&quot;All denied&quot;| E[&quot;Denied&quot;]
+ D --&gt;|&quot;Approved point&quot;| F[&quot;IT work&quot;]
+ F --&gt; G[&quot;Completed&quot;]
+ E --&gt;|&quot;Resubmit&quot;| C</div></div></details></section>
+<section class="section" id="action-details"><details><summary>Action Details</summary><div class="indent-22"><ul><li><strong>Initialize Request:</strong> resolve Access Points, avoid duplicate Details, log submission, send approver invitations, and set <code>WorkflowRan</code>.</li><li><strong>Process Detail State:</strong> normalize IT completion, log transitions, aggregate counts and status, send denial, IT, resubmission, and completion notices.</li><li><strong>Resubmit:</strong> log a command and request a detail recheck; Process Detail State reopens denied Details.</li><li><strong>Approval Reminder:</strong> inspect pending Details and send a guarded reminder to an eligible approver.</li><li><strong>Notify IT / Notify Requestor:</strong> scheduled reconciliation triggers that request a detail recheck, without their own email-send action.</li></ul></div></details></section>
+<section class="section" id="internal-flow-routing-and-details"><details><summary>Internal Flow</summary><div class="indent-22 text-black"><p>Initialize Request is gated by <code>WorkflowRan</code> and <code>ManualOnly</code>. Process Detail State also checks changed columns and recheck keys before acting. It reconciles the selected-point set with Details before deciding IT or completion, and uses History receipts plus an automation key around email delivery. The hourly and daily Notify flows only write a recheck key on a Detail; their names do not mean they send mail.</p></div></details></section>
+</div></details></section>
+
+
+
+
+    <section class="section" id="unique-notes-prerequisites"><details><summary>Notes</summary><div class="indent-22"><ul><li>The Access Points values were collected as inferred reference data from a read-only flow dependency; the 27 rows and five fields passed scope checks.</li><li>Debug mode routes notification email to the configured test address; ManualOnly prevents automation on the affected record.</li><li>Send actions use sp_notice@siliconfalls.example. History receipts and ARV2AutomationKey values guard repeated sends.</li><li>The solution export describes flow definitions, not current enabled state, owner, sharing, or successful runs.</li></ul></div></details></section>
+    <section class="section" id="faq-common-issues"><details><summary>FAQ</summary><div class="indent-22 text-black"><div class="faq-list"><details class="faq-item"><summary>Why did no Detail appear?</summary><div>Check WorkflowRan and ManualOnly, the selected Access Points, and whether each point resolves to exactly one reference row with an approver. Inspect the Initialize Request run and its validation branch.</div></details><details class="faq-item"><summary>Why is a request still Pending?</summary><div>Compare the selected points with Detail rows and their ItemStatus values. Process Detail State requires a complete, unique set before it advances the parent.</div></details><details class="faq-item"><summary>Does Notify IT or Notify Requestor send an email?</summary><div>No. Those scheduled flows update a Detail recheck key. Process Detail State owns the actual IT and completion send actions.</div></details><details class="faq-item"><summary>What happens after denial?</summary><div>A denial with a return reason can email the requestor. The Resubmit command asks Process Detail State to reopen denied Details and send approver notices.</div></details></div></div></details></section>
+    <section class="section" id="issues-needs-review"><details><summary>Issues</summary><div class="indent-22"><h3>Documentation Issues</h3><ul><li>Current enabled state, ownership, sharing, and runtime success were not supplied as live metadata. The solution export alone cannot establish them.</li></ul></div></details></section>
+  </main>
+  <footer><div>2026-09-29 | Generated with Skill M365 DocGen v1.3.3</div><div>AccessRequestsV2M365_M365_Process_Documentation.html</div></footer>
+  <script>
+    /*
+      Script: M365 DocGen Page Controls
+      Created: 09-22-2026
+      Author: OpenAI for City of Silicon Falls
+      Purpose: Initialize Mermaid diagrams and the current-process troubleshooting prompt.
+    */
+
+    /* Initialize evidence-backed Mermaid diagrams. */
+    function initializeDiagrams() {
+      if (window.mermaid) { mermaid.initialize({ startOnLoad:true, theme:"default", securityLevel:"loose" }); }
+    }
+    /* Configure the troubleshooting modal and generated ChatGPT prompt. */
+    function initializeTroubleshootControl() {
+      var header=document.querySelector('header[data-documentation-location]');
+      var openButton=document.getElementById('troubleshoot-button');
+      var modal=document.getElementById('troubleshootModal');
+      var launch=document.getElementById('troubleshoot-chat-link');
+      function showModal(){ if(modal){ modal.classList.add('is-open'); document.getElementById('closeTroubleshoot').focus(); } }
+      function hideModal(){ if(modal){ modal.classList.remove('is-open'); if(openButton){ openButton.focus(); } } }
+      if(openButton){ openButton.addEventListener('click',function(){
+        var processName=header?header.getAttribute('data-process-name'):'';
+        var location=header?header.getAttribute('data-documentation-location'):'';
+        var prompt='Use the workflow-process-troubleshooter skill to troubleshoot the '+processName+' process. Published Process Documentation location: '+location+' Problem: Attach relevant screenshots and runtime evidence. [describe expected behavior, actual behavior, affected item or URL, and when it occurred.]';
+        if(launch){ launch.href='https://chatgpt.com/?q='+encodeURIComponent(prompt); }
+        showModal();
+      }); }
+      var closeButton=document.getElementById('closeTroubleshoot');
+      var cancelButton=document.getElementById('troubleshoot-cancel');
+      if(closeButton){ closeButton.addEventListener('click',hideModal); }
+      if(cancelButton){ cancelButton.addEventListener('click',hideModal); }
+      if(modal){ modal.addEventListener('click',function(event){ if(event.target===modal){ hideModal(); } }); }
+      document.addEventListener('keydown',function(event){ if(event.key==='Escape'){ hideModal(); } });
+    }
+    /* Main execution. */
+    document.addEventListener('DOMContentLoaded',function(){ initializeDiagrams(); initializeTroubleshootControl(); });
+  </script>
+</body>
+</html>

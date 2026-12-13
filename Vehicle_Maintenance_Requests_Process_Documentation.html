@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!--
+PROCESS DOCUMENT VERSION HISTORY
+v7.3.8 - 09-17-2026 - Corrected SRD header links and aligned the process-output version with DocGen v7.3.8.
+v7.3.5 - 09-08-2026 - Full source-first refresh; canonical v7.3.5 header/support bundle; complete Index preserved byte-for-byte.
+v7.3.2 - 09-04-2026 - Applied the canonical v7.3.2 header/support bundle and revalidated the full source-first refresh with the complete Index preserved byte-for-byte.
+v7.3.1 - 09-04-2026 - Full source-first refresh completed with the complete Index preserved byte-for-byte.
+v7.3.0 - 08-24-2026 - Full source refresh integrated two added workflows and refreshed process documentation.
+v7.1.4 - 08-19-2026 - Renamed section title "Process Inventory Reference" to "Index".
+v7.1.3 - 08-14-2026 - Broke Power Automate Boolean trigger at AND operators.
+v7.1.2 - 08-14-2026 - Corrected footer-left generated-with-skill text.
+v7.1.1 - 08-14-2026 - Documentation version update only.
+-->
+
+<title>Vehicle Maintenance Requests Process Documentation v7.3.8</title>
+<!-- Generated from Vehicle_Maintenance_Requests_extracted_data_v7.3.5.zip; technical process data limited to the six extracted JSON files; presentation wording also uses the synchronized process overlay. -->
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+
+
+
+<style>
+:root {
+  --blue: #0d6efd;
+  --bg: #f4f7f9;
+  --text: #1a1a1a;
+  --muted: #666;
+  --link: var(--blue);
+  --border: #d0d7de;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+li { margin: 4px 0; }
+
+header,
+footer {
+  background: var(--blue);
+  color: #fff;
+}
+
+header { padding: 14px 20px; }
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+header .subtitle {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 12px auto 24px;
+  padding: 0 16px;
+}
+
+footer {
+  padding: 10px 20px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.section {
+  margin: 18px 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.section > h2 {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 4px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 12px;
+  font-size: 13px;
+  margin: 0;
+  color: var(--text);
+}
+
+.label {
+  font-weight: 600;
+  color: #000;
+}
+
+details { margin-top: 6px; }
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+  user-select: none;
+  list-style: none;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▶ "; font-size: 11px; }
+details[open] > summary::before { content: "▼ "; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  margin-left: 0;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+th {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.group-row td {
+  padding: 3px 8px;
+  line-height: 1.1;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.group-header td {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.group-header td a { color: #ffffff; }
+
+.indent-22 { margin-left: 22px; }
+.indent-22 ul,
+.indent-22 ol { margin-left: 0; }
+.indent-22 table { margin-left: 0; }
+.text-black { color: #000; }
+
+.small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #000;
+}
+
+.dp-sep {
+  margin: 0 6px;
+  color: var(--muted);
+}
+
+.entry-point-scheduled {
+  display: inline-block;
+  margin: 1px 4px 1px 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.entry-point-scheduled a {
+  color: #ffffff;
+}
+
+.entry-point-scheduled--nitro {
+  background: #F59E0B;
+}
+
+.entry-point-scheduled--pa {
+  background: #2563EB;
+}
+
+.dp-action {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-left: 5px solid rgba(13,110,253,0.35);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.dp-action--person { border-left-color: #0d6efd; }
+.dp-action--system { border-left-color: #198754; }
+
+.dp-col {
+  display: inline-block;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+a.internal-link {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(13, 110, 253, 0.45);
+}
+a.internal-link:hover { text-decoration: underline; }
+
+.faq-list { display: grid; gap: 8px; }
+.faq-item { border: 1px solid var(--border); border-radius: 8px; background: #ffffff; }
+.faq-item > summary { font-size: 14px; padding: 10px 12px; }
+.faq-item > div { padding: 0 12px 12px 12px; }
+
+ul.dp-steps {
+  margin: 0;
+  padding-left: 18px;
+}
+
+ul.dp-steps > li { margin: 6px 0; }
+
+ul.dp-steps ul.dp-choices {
+  margin-top: 4px;
+  padding-left: 18px;
+}
+
+ul.dp-steps ul.dp-choices > li { margin: 3px 0; }
+
+.dp-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dp-meta-sys,
+.dp-meta-it {
+  display: block;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  border: 1px solid #d0d7de;
+  list-style: none;
+}
+
+.dp-meta-sys { color: #1d2a39; }
+.dp-meta-it {
+  color: #495057;
+  font-style: italic;
+}
+
+.dp-label {
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.mermaid { margin-top: 8px; }
+.mermaid svg { max-width: 100%; height: auto; background: #ffffff; }
+.mermaid .edgeLabel { font-size: 11px; font-weight: 400; }
+.mermaid .edgeLabel rect { fill: #ffffff; }
+
+.badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9px;
+  height: 12px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge-nitro { background: #F59E0B; }
+.badge-powerautomate { background: #2563EB; }
+
+.diagram-legend { margin: 0 0 10px 0; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; background: #ffffff; display: inline-block; max-width: 100%; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+.diagram-legend-title { display: none; }
+.legend-grid { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; }
+.legend-item { display: flex; align-items: center; gap: 4px; min-height: 14px; font-size: 10px; line-height: 1.15; white-space: nowrap; }
+.swatch { display: inline-block; width: 17px; height: 9px; border-radius: 3px; border: 2px solid #64748b; background: #fff; }
+.swatch.form { border-color: #f59e0b; background: #fef3c7; }
+.swatch.wf { border-color: #198754; background: #fef3c7; }
+.swatch.ca { border-color: #dc2626; background: #fef3c7; }
+.swatch.pa { border-color: #2563eb; background: #eef6ff; }
+.swatch.list { border-width: 1px; border-color: #64748b; background: #f1f5f9; border-radius: 5px; }
+.swatch.sublist { border-width: 1px; border-style: dashed; border-color: #94a3b8; background: #f8fafc; border-radius: 5px; }
+.walkthrough-artifact { font-weight: 700; }
+.walkthrough-artifact.nitro-form { color: #f59e0b; }
+.walkthrough-artifact.ms-form { color: #00796b; }
+.walkthrough-artifact.wf { color: #198754; }
+.walkthrough-artifact.ca { color: #dc2626; }
+.walkthrough-artifact.pa { color: #2563eb; }
+.walkthrough-artifact.app { color: #742774; }
+.walkthrough-phases > details { margin: 8px 0; }
+.walkthrough-phases > details > summary { color: #000; font-size: 13px; font-weight: 600; padding: 4px 0; }
+.walkthrough-phase-body { margin-left: 18px; }
+#process-components tr.component-child-row > td:first-child { padding-left: 28px; font-size: 11px; }
+/* Form-associated button and link rows use the doubled first-level indent and no hierarchy arrow. */
+.config-child-row td:first-child { padding-left: 28px; font-size: 12px; }
+.config-child-row td:first-child::before { content: none; }
+.config-child-row .config-detail { margin-left: 0; }
+#process-components table,
+#process-components th,
+#process-components td,
+#process-components a {
+  font-size: 11px;
+}
+
+#process-components > details > summary {
+  font-size: 15px;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3),
+#process-components .list-detail-group,
+#process-components .list-detail-group summary,
+#process-components .view-line,
+#process-components .json-item-detail,
+#process-components .json-item-detail summary,
+#process-components .json-item,
+#process-components .json-item pre,
+#process-components .config-detail,
+#process-components .config-detail summary,
+#process-components .config-detail pre {
+  font-size: 10px;
+}
+
+.list-name-cell > .list-detail-group {
+  margin: 2px 0 0 28px;
+  padding: 0;
+  border: 0;
+  font-size: 10px;
+  line-height: 1.25;
+}
+.list-name-cell > .list-detail-group > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+  border: 0;
+}
+.list-name-cell > .list-detail-group > summary::before,
+.list-name-cell .json-item-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+  font-size: 8px;
+}
+.list-name-cell > .list-detail-group[open] > summary::before,
+.list-name-cell .json-item-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+.view-line, .json-item-detail { margin: 2px 0 2px 18px; }
+.json-item-detail > summary {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+}
+.json-item { margin: 0; }
+.json-item-label { font-weight: 600; color: var(--blue); }
+.json-item pre { margin: 3px 0 5px 0; }
+.trigger-line {
+  display: block;
+  margin: 1px 0;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  font-size: 10px;
+}
+
+.config-detail {
+  margin: 3px 0 3px 22px;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.config-detail > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 1px 0;
+}
+
+.config-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+}
+
+details.config-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+
+.config-detail pre,
+.json-item pre {
+  margin: 4px 0 0 0;
+  padding: 6px 8px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+
+
+
+/* v8.4.10 DocGen formatting locks */
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary::before { color: var(--blue); }
+.overview { border: 0; }
+.overview .label { font-weight: 600; color: #000; }
+.process-components-table th:nth-child(2),
+.process-components-table td:nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+}
+.process-components-table td:nth-child(4) { white-space: normal; }
+.group-row td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Template-only regression patch: v2.3.7-compatible display adjustments */
+.section > h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+  text-decoration: none;
+}
+.section > details > summary::before { color: var(--blue); }
+.section summary,
+.section summary:hover,
+.section summary:focus {
+  text-decoration: none;
+}
+.overview { border: 0; }
+.overview .label {
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+}
+#process-components table {
+  table-layout: auto;
+}
+#process-components th:nth-child(1),
+#process-components td:nth-child(1),
+#process-components th:nth-child(2),
+#process-components td:nth-child(2),
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  white-space: nowrap;
+}
+#process-components th:nth-child(2),
+#process-components td:nth-child(2) {
+  width: 1%;
+}
+#process-components td:nth-child(4) { white-space: normal; }
+#process-components .group-row td,
+#process-components .group-header td,
+.group-row td,
+.group-header td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+#internal-flow-routing-and-details > details > div > details {
+  margin: 6px 0;
+}
+#internal-flow-routing-and-details > details > div > details > summary {
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: none;
+  padding: 4px 0;
+}
+#internal-flow-routing-and-details .dp-action {
+  margin: 6px 0 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Batch 3 overview legend layout: keep overview details and compact emoji legend side by side. */
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: start;
+}
+.overview-layout .overview {
+  margin: 0;
+}
+.emoji-legend--overview {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 3px 10px;
+  align-content: start;
+  justify-content: start;
+}
+@media (max-width: 900px) {
+  .overview-layout {
+    grid-template-columns: 1fr;
+  }
+  .emoji-legend--overview {
+    grid-template-columns: repeat(2, max-content);
+    justify-self: start;
+  }
+}
+
+/* Controlled v6.5.0 lower-section card colors */
+.dp-meta-sys {
+  display: block; padding: 10px 12px; margin-top: 8px; border-radius: 8px; list-style: none; font-style: normal;
+  color: #1e3a8a; background: #eff6ff; border: 1px solid #93c5fd;
+}
+.dp-meta-it {
+  display: block; padding: 10px 12px; margin-top: 8px; border-radius: 8px; list-style: none; font-style: normal;
+  color: #166534; background: #f0fdf4; border: 1px solid #86efac;
+}
+.dp-meta-gotcha {
+  display: block; padding: 10px 12px; margin-top: 8px; border-radius: 8px; list-style: none; font-style: normal;
+  color: #aa4a4a; background: #ffe8e6; border: 1px solid #f2a7a0;
+}
+#issues-needs-review > details > summary,
+#issues-needs-review > details > summary::before { color: #800000; }
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<script>
+/*
+Created: 05-22-2026
+Author: OpenAI
+Description: Template-only display cleanup for DocGen generated HTML. Adjusts Process Components presentation without changing generated data.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  var pc = document.querySelector("#process-components table tbody");
+  if (pc) {
+    var inSharePointLists = false;
+    Array.prototype.forEach.call(pc.rows, function (row) {
+      if (row.classList.contains("group-row") || row.classList.contains("group-header")) {
+        var groupText = (row.textContent || "").trim().toUpperCase();
+        inSharePointLists = groupText === "SHAREPOINT LISTS";
+        return;
+      }
+      if (inSharePointLists && row.cells.length > 1) {
+        row.cells[1].innerHTML = "";
+      }
+    });
+  }
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+
+<script>
+/*
+Created: 04-17-2026
+Author: OpenAI
+Description: Initialize Mermaid for relationship and high-level process diagrams.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+<style>
+/* v7.3.8 canonical flat process header/support bundle */
+.process-header-main,
+.process-header-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto;
+  max-width: 1100px;
+}
+.process-header-main { justify-content: space-between; }
+.header-title-row { align-items: baseline; display: flex; flex-wrap: wrap; gap: 10px; }
+.header-title { font-size: 20px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.header-site { color: rgba(255,255,255,.9); font-size: 18px; line-height: 1; white-space: nowrap; }
+.header-actions { display: flex; }
+.process-header-nav { margin-top: 4px; }
+.header-links { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; width: 100%; }
+.header-links a,
+.header-link-action,
+.topbar-action-button { color: rgba(255,255,255,.96); text-decoration: none; }
+.header-links a:hover,
+.header-links a:focus,
+.header-link-action:hover,
+.header-link-action:focus { text-decoration: underline; }
+.header-link-action { background: transparent; border: 0; cursor: pointer; font: inherit; margin-left: auto; margin-right: 13px; padding: 0; }
+.topbar-action-button { align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; box-shadow: none; cursor: pointer; display: inline-flex; font: inherit; font-size: 12px; font-weight: 400; padding: 6px 12px; }
+.topbar-action-button:hover,
+.topbar-action-button:focus { background: rgba(255,255,255,.20); box-shadow: none; text-decoration: none; }
+.modal-backdrop { align-items: flex-start; background: rgba(8,27,47,.45); display: none; inset: 0; justify-content: center; padding: 80px 16px 24px; position: fixed; z-index: 1000; }
+.modal-backdrop.is-open { display: flex; }
+.modal-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,.28); max-height: calc(100vh - 120px); overflow: auto; padding: 18px 20px; width: min(960px, 100%); }
+.troubleshoot-modal .modal-card { box-sizing: border-box; max-height: none; width: min(440px, 100%); }
+.modal-header { align-items: flex-start; display: flex; gap: 14px; justify-content: space-between; margin-bottom: 10px; }
+.modal-header h2 { color: #0d6efd; font-size: 18px; line-height: 1.2; margin: 0; }
+.modal-close { background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 16px; line-height: 1.3; padding: 2px 8px; }
+.modal-card h3 { color: #084298; font-size: 14px; margin: 12px 0 5px; }
+.contact-note { color: var(--muted); margin: 0; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+.resource-links a, .modal-card a { color: var(--link); font-weight: 700; text-decoration: underline; }
+.contact-table { border-collapse: collapse; margin: 10px 0 12px; width: 100%; }
+.contact-table th, .contact-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.contact-table th { background: #eef4fb; color: #084298; }
+.troubleshoot-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.troubleshoot-actions a, .troubleshoot-actions button { border: 1px solid var(--blue); border-radius: 6px; cursor: pointer; font: inherit; padding: 7px 11px; text-decoration: none; }
+.troubleshoot-actions a { background: var(--blue); color: #fff; }
+.troubleshoot-actions button { background: #fff; color: var(--blue); }
+@media (max-width: 760px) {
+  .process-header-main { align-items: flex-start; flex-direction: column; }
+  .process-header-nav { align-items: flex-start; }
+  .header-link-action { margin-left: 0; margin-right: 0; }
+  .header-site { font-size: 16px; }
+}
+.walkthrough-artifact { font-weight: 700; }
+.walkthrough-artifact.nitro-form { color: #f59e0b; }
+.walkthrough-artifact.ms-form { color: #00796b; }
+.walkthrough-artifact.wf { color: #198754; }
+.walkthrough-artifact.ca { color: #dc2626; }
+.walkthrough-artifact.pa { color: #2563eb; }
+.walkthrough-artifact.app { color: #742774; }
+.walkthrough-button { font-weight: 700; }
+.walkthrough-phase { margin: 6px 0; }
+
+
+</style>
+</head>
+<body>
+<header data-process-name="Vehicle Maintenance Requests" data-documentation-location="https://siliconfallsorg.sharepoint.com/sites/CityHallITDept/SharePoint/SharePoint%20Procedures/Process-Root/Process%20Files/Vehicle%20Maintenance%20Requests">
+  <div class="process-header-main">
+    <div class="header-title-row">
+      <div class="header-title">Vehicle Maintenance Requests Process</div>
+      <div class="header-site">Site - Public Works</div>
+    </div>
+    <div class="header-actions">
+      <button class="topbar-action-button" id="troubleshoot-button" type="button">Troubleshoot this process</button>
+    </div>
+  </div>
+  <div class="process-header-nav">
+    <nav class="header-links" aria-label="Process resources">
+      <a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span>
+      <a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span>
+      <a href="CheatSheet/Dimpy_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a>
+      <button class="header-link-action" id="openNitroContacts" type="button">NITRO Contacts</button>
+    </nav>
+  </div>
+</header>
+<div class="modal-backdrop troubleshoot-modal" id="troubleshootModal" role="dialog" aria-modal="true" aria-labelledby="troubleshootTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h2 id="troubleshootTitle">Troubleshoot Vehicle Maintenance Requests</h2>
+        <p class="contact-note">A new ChatGPT window will open. Describe the problem and attach the affected process files. Include screenshots or other helpful information.</p>
+      </div>
+      <button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button>
+    </div>
+    <div class="troubleshoot-actions">
+      <button id="troubleshoot-cancel" type="button">Cancel</button>
+      <a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="nitroContactsModal" role="dialog" aria-modal="true" aria-labelledby="nitroContactsTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div><h2 id="nitroContactsTitle">NITRO / Crow Canyon Contacts</h2><p class="contact-note">Reference contacts and official resources for NITRO Studio and Crow Canyon support.</p></div>
+      <button type="button" class="modal-close" id="closeNitroContacts" aria-label="Close NITRO contacts">×</button>
+    </div>
+    <h3>Official resources</h3>
+    <div class="resource-links">
+      <a href="https://www.crowcanyon.com" target="_blank" rel="noreferrer noopener">Website</a><a href="https://www.crowcanyon.com/nitro-studio/" target="_blank" rel="noreferrer noopener">NITRO Studio</a><a href="https://www.crowcanyon.help/" target="_blank" rel="noreferrer noopener">Support</a><a href="https://www.crowcanyon.help/forum/" target="_blank" rel="noreferrer noopener">Forum</a><a href="https://www.crowcanyon.info/nitro/appmanual_v2/index.html?nitro-studio.html" target="_blank" rel="noreferrer noopener">User Manual</a><a href="https://www.crowcanyon.com/submit-support-ticket/" target="_blank" rel="noreferrer noopener">Submit Support Ticket</a>
+    </div>
+    <h3>Support path</h3><p class="contact-note">Start with the forum and user manual for known issues or configuration questions. If the answer is not clear, submit a support ticket through Crow Canyon. Do not start with individual contacts unless the issue is already part of an active project, account discussion, or escalation.</p>
+    <h3>Contacts</h3>
+    <table class="contact-table" aria-label="Crow Canyon contacts"><thead><tr><th>Name</th><th>Role / Notes</th><th>Email</th><th>Phone</th></tr></thead><tbody>
+      <tr><td>John von Neumann</td><td>Sales &amp; Account Management; account reviews, renewals, and commercial questions.</td><td><a href="mailto:john.vonneumann@example.com">john.vonneumann@example.com</a></td><td></td></tr><tr><td>Grace Hopper</td><td>Senior Project Manager; project planning, implementations, and larger enhancement efforts.</td><td><a href="mailto:grace.hopper@example.com">grace.hopper@example.com</a></td><td></td></tr><tr><td>Alan Turing</td><td>Senior Support; technical support and troubleshooting.</td><td><a href="mailto:alan.turing@example.com">alan.turing@example.com</a></td><td>(555) 010-1946</td></tr><tr><td>Ada Lovelace</td><td>Heads up support and development.</td><td><a href="mailto:ada.lovelace@example.com">ada.lovelace@example.com</a></td><td>(707) 746-5272</td></tr><tr><td>Charles Babbage</td><td>CEO; executive, contract, and relationship escalation.</td><td><a href="mailto:charles.babbage@example.com">charles.babbage@example.com</a></td><td>Office: (707) 746-5272<br/>Mobile: (555) 010-1837</td></tr>
+    </tbody></table>
+    <h3>Corporate information</h3><p class="contact-note">Crow Canyon Software, 565 Lori Drive #71, Benicia, CA 94510. Main phone: (707) 746-5272.</p>
+  </div>
+</div>
+<main>
+
+  <section class="section">
+    <h2>Overview</h2>
+    <!--
+      SECTION SCHEMA: OVERVIEW
+      - Overview rendering rules live in references/html-generation-rules.md. Section inclusion and empty-section behavior live in references/section-classification-rules.md.
+      -->
+    <!-- LOCKED WRAPPER: Preserve class overview-layout exactly; never substitute overview-with-legend or another wrapper. -->
+    <div class="overview-layout"><div class="overview"><div class="label">Purpose</div><div>Captures vehicle maintenance requests, notifies mechanics and request stakeholders, tracks status and completion, and sends next-day appointment reminders.</div><div class="label">Site</div><div><a href="Notice.html?from=sharepoint" target="_blank">Public Works</a><span class="dp-sep">|</span><a href="Notice.html?from=sharepoint" target="_blank">NITRO Studio</a></div><div class="label">Primary Platform</div><div><span class="badge-group" aria-label="Platform badges"><span class="badge badge-nitro" title="NITRO">N</span><span class="badge badge-powerautomate" title="Power Automate">PA</span></span></div><div class="label">Entry Points</div><div>📝 <a href="Notice.html?from=sharepoint" target="_blank">Vehicle Maintenance Requests Form</a><span class="dp-sep">|</span>⏰ <span class="entry-point-scheduled entry-point-scheduled--pa"><a href="Notice.html?from=power-platform" target="_blank">PW – Maintenance Appt Notice</a></span></div></div><div class="emoji-legend emoji-legend--overview"><span>🔘 Button</span><span>💻 Code</span><span>🚦 Condition</span><span>➕ Create</span><span>🆕/✏️ Created or Modified</span><span>📄 Generate document</span><span>🆕 Item created</span><span>✏️ Item modified</span><span>↗️ Link</span><span>🖱️ List View</span><span>📋 Microsoft Forms</span><span>👥 Multiple</span><span>📝 NITRO Forms</span><span>📫 Notification/email</span><span>🟪 Power Apps</span><span>💾 Save/update</span><span>⏰ Scheduled</span><span>👤 User/manual</span><span>👁️ View</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="process-summary">
+    <details>
+      <summary>Process Summary</summary>
+      <div class="indent-22 text-black">
+        <p>Employees submit vehicle maintenance requests through the NITRO form. The process notifies mechanics and request stakeholders when requests are created or their status changes, records the completion date when a request reaches Completed status, supports request-title maintenance, and sends weekday reminders for next-day appointments.</p>
+      </div>
+    </details>
+  </section>
+
+  <!--
+FORM DISPLAY NAME LOCK
+- Prefix every rendered Form display name exactly once with 📝.
+- Apply to Form rows, Entry Points, view references, and other proven Form-name cross-references.
+- Do not prefix non-Form artifacts or ordinary prose.
+-->
+<!--
+FORM BUTTON RENDERING LOCK
+- Preserve all button records in JSON; consolidate only HTML rows.
+- Same Form + same visible button text + same effective target + Submit and Custom Action contexts => one row.
+- Trigger values: ▶️ Submit, Custom Action | ▶️ Submit | ▶️ Custom Action.
+- Proven Custom Action description: Invokes Custom Action: <CustomActionDisplayName>.
+-->
+<section class="section" id="process-components">
+    <details>
+      <summary>Index</summary>
+      <!-- Scheduled times in Trigger / Run Context use HH:mm, for example 07:00. -->
+    
+      <div class="indent-22">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>List</th>
+              <th>Trigger / Run Context</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody><tr class="group-row group-header"><td colspan="4">SHAREPOINT LISTS</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Vehicle Maintenance Requests</a><details class="list-detail-group"><summary>👁️ Views</summary><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" target="_blank">Calendar</a> — Form 📝 Vehicle Maintenance Requests Form</div></details></td><td>-</td><td>-</td><td>Stores vehicle maintenance requests with vehicle, appointment, status, and completion details.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Vehicle Maintenance Status</a></td><td>-</td><td>-</td><td>Provides status values used to filter vehicle maintenance requests.</td></tr><tr class="group-row group-header"><td colspan="4">NITRO FORMS</td></tr><tr><td><a href="Notice.html?from=sharepoint" target="_blank">📝 Vehicle Maintenance Requests Form</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Vehicle Maintenance Requests</a></td><td><span class="trigger-line">📝 NITRO Form</span></td><td>Collects vehicle, employee, scheduling, and concern details for a maintenance request.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">🔗 Open Calendar</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Vehicle Maintenance Requests</a></td><td><span class="trigger-line">🔗 Link on 📝 Vehicle Maintenance Requests Form</span></td><td>Opens the vehicle maintenance request calendar.</td></tr><tr class="config-child-row"><td><details class="config-detail"><summary>🎨 Inline CSS</summary><pre>
+.Image {
+    border-top:2px solid #888;
+    border-bottom:2px solid #888;
+margin-top:10px;
+margin-bottom:10px;
+    position: relative;
+}
+.Text {
+    position: absolute;
+    top: 25px;
+    right: 15px;
+}
+
+
+
+
+
+</pre></details></td><td><a href="Notice.html?from=sharepoint" target="_blank">Vehicle Maintenance Requests</a></td><td></td><td></td></tr><tr class="group-row group-header"><td colspan="4">NITRO WORKFLOWS</td></tr><tr><td>New Item Notification</td><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Vehicle Maintenance Requests</a></td><td><span class="trigger-line">🆕 Item created</span></td><td>Notifies mechanics and request stakeholders when a maintenance request is created.</td></tr><tr><td>Set date completed</td><td><a href="Notice.html?from=sharepoint" target="_blank">Vehicle Maintenance Requests</a></td><td><span class="trigger-line">✏️ Item modified</span><span class="trigger-line">🎯 Status = &quot;Completed&quot;</span></td><td>Sets Date Completed to today when a modified request has Status set to Completed.</td></tr><tr><td>Status Change Notification</td><td><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Vehicle Maintenance Requests</a></td><td><span class="trigger-line">✏️ Item modified</span><span class="trigger-line">🎯 Request Status changed</span></td><td>Notifies mechanics and request stakeholders when Request Status changes.</td></tr><tr class="group-row group-header"><td colspan="4">CUSTOM ACTIONS</td></tr><tr><td>Add Title</td><td><a href="Notice.html?from=sharepoint" target="_blank">Vehicle Maintenance Requests</a></td><td>🖱️ List View | 👥 Multiple</td><td>Sets the request Title from Vehicle Number and Concerns.</td></tr><tr class="group-row group-header"><td colspan="4">POWER AUTOMATE</td></tr><tr><td><a href="Notice.html?from=power-platform" target="_blank">PW – Maintenance Appt Notice</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Vehicle Maintenance Requests</a></td><td><span class="trigger-line">⏰ Business Days at 05:12</span><span class="trigger-line">🎯 Appointment Date != null</span><span class="trigger-line">AND Appointment Date = calculated lead date</span><span class="trigger-line">AND Appointment Date &gt;= calculated lead date</span></td><td>Sends next-day vehicle maintenance appointment reminders to the employee, supervisor, and configured additional recipients.</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <div><section class="section" id="process-flow-image"><details open><summary>Process Flow</summary><div class="indent-22"><figure class="process-flow-figure" style="margin:12px 0 18px;max-width:100%"><a href="Images/Vehicle_Maintenance_Requests_Process_Flow.png" target="_blank" rel="noopener noreferrer"><img src="Images/Vehicle_Maintenance_Requests_Process_Flow.png" alt="Vehicle Maintenance Requests process flow" style="display:block;width:100%;height:auto;max-width:100%"></a></figure></div></details></section>
+<section class="section" id="list-relationships">
+    <details>
+      <summary>List Relationships</summary>
+      <!--
+      SECTION SCHEMA: LIST RELATIONSHIPS
+      - List Relationships rendering rules live in references/html-generation-rules.md. Relationship/cardinality interpretation lives in references/interpretation-rules.md.
+      -->
+      <div class="indent-22">
+        <p>No linked columns were identified.</p>
+      </div>
+    </details>
+  </section>
+<section class="section" id="legacy-flow"><details><summary>Legacy Flow</summary><div class="indent-22 legacy-flow-card" style="margin-top:10px;padding:8px 14px;border:1px solid #d0d7de;border-radius:8px;background:#fff"><section class="section" id="process-narrative">
+    <details>
+      <summary>Walkthrough</summary>
+      <div class="indent-22 text-black">
+        <div class="diagram-legend walkthrough-legend" aria-label="Walkthrough artifact legend">
+          <div class="legend-grid">
+            <div class="legend-item"><span class="walkthrough-artifact nitro-form">NITRO Form</span></div>
+            <div class="legend-item"><span class="walkthrough-artifact wf">Workflow</span></div>
+            <div class="legend-item"><span class="walkthrough-artifact ca">Custom Action</span></div>
+            <div class="legend-item"><span class="walkthrough-artifact pa">Power Automate</span></div>
+          </div>
+        </div>
+        <div class="walkthrough-phases">
+        <details class="walkthrough-phase">
+          <summary>Submit and maintain the request</summary>
+          <div class="walkthrough-phase-body"><p>An employee enters vehicle, contact, service, and concern information in <strong class="walkthrough-artifact nitro-form">Vehicle Maintenance Requests Form</strong>. The form saves the request in Vehicle Maintenance Requests and provides the Open Calendar link for appointment scheduling. From the list view or Edit Control Block, <strong class="walkthrough-artifact ca">Add Title</strong> can set Title from Vehicle Number and Concerns for one or multiple selected requests.</p></div>
+        </details>
+        <details class="walkthrough-phase">
+          <summary>Notify stakeholders when the request is created</summary>
+          <div class="walkthrough-phase-body"><p>When a new request is added, <strong class="walkthrough-artifact wf">New Item Notification</strong> emails the Mechanics role and copies the Employee, Supervisor, and Seymour Cray. The message identifies the vehicle and includes a link for editing the request.</p></div>
+        </details>
+        <details class="walkthrough-phase">
+          <summary>Process request-status changes</summary>
+          <div class="walkthrough-phase-body"><p>When Request Status changes, <strong class="walkthrough-artifact wf">Status Change Notification</strong> emails the Mechanics role and copies the Employee, Supervisor, and Seymour Cray. Independently, when Request Status becomes Completed, <strong class="walkthrough-artifact wf">Set date completed</strong> sets Date Completed to the current date.</p></div>
+        </details>
+        <details class="walkthrough-phase">
+          <summary>Send appointment reminders</summary>
+          <div class="walkthrough-phase-body"><p><strong class="walkthrough-artifact pa">PW-MaintenanceApptNotice</strong> runs Monday through Friday at 05:12 Pacific. It calculates the next calendar day's lead date, retrieves requests whose Appointment Date matches that date, and sends reminders to the Employee, Supervisor, and any addresses configured in Extra_Recipients.</p></div>
+        </details>
+        </div>
+      </div>
+    </details>
+  </section>
+<section class="section" id="overall-process-flow">
+    <details>
+      <summary>Overall Process Flow</summary>
+      <!--
+      SECTION SCHEMA: OVERALL PROCESS FLOW
+      - Overall Process Flow rendering rules live in references/html-generation-rules.md. Do not duplicate Internal Flow detail here.
+      -->
+      <div class="indent-22">
+        <div class="mermaid">
+flowchart TD
+  A["📝 Submit request"] --> B["🆕 Store maintenance request"]
+  B --> C["📫 Notify request creation"]
+  B --> D["✏️ Update request status"]
+  D --> E["📫 Notify status change"]
+  D --> F["💾 Record completion date when completed"]
+  B --> G["⏰ Send next-day appointment reminder"]
+        </div>
+        <ol>
+          <li>An employee submits vehicle and maintenance information, creating the request.</li>
+          <li>Creation triggers an immediate notification to mechanics and request stakeholders.</li>
+          <li>Status changes trigger another notification; Completed status also records the completion date.</li>
+          <li>A weekday schedule sends reminders for requests with appointments on the calculated next day.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+<section class="section" id="action-details">
+    <details>
+      <summary>Action Details</summary>
+      <!--
+      SECTION SCHEMA: ACTION DETAILS
+      - Action Details rendering and Mermaid legend rules live in references/html-generation-rules.md and validation-rules.md.
+      -->
+      <div class="indent-22">
+        <div class="diagram-legend">
+          <div class="legend-grid">
+            <div class="legend-item"><span class="swatch form"></span>Form</div>
+            <div class="legend-item"><span class="swatch wf"></span>Workflow</div>
+            <div class="legend-item"><span class="swatch ca"></span>Custom Action</div>
+            <div class="legend-item"><span class="swatch pa"></span>Power Automate</div>
+            <div class="legend-item"><span class="swatch list"></span>List Primary list</div>
+          </div>
+        </div>
+        <div class="mermaid">
+flowchart TB
+  F["Vehicle Maintenance Requests Form"]
+  L[("Vehicle Maintenance Requests")]
+  W1["New Item Notification"]
+  W2["Status Change Notification"]
+  W3["Set date completed"]
+  C["Add Title"]
+  P["PW-MaintenanceApptNotice"]
+  N1["📫 New-request notification"]
+  N2["📫 Status-change notification"]
+  N3["📫 Appointment reminder"]
+
+  F --> L
+  L --> W1
+  W1 --> N1
+  L --> W2
+  W2 --> N2
+  L --> W3
+  W3 --> L
+  C --> L
+  L --> P
+  P --> N3
+
+  classDef form stroke:#f59e0b,stroke-width:3px,fill:#fef3c7,color:#111827;
+  classDef wf stroke:#198754,stroke-width:3px,fill:#fef3c7,color:#111827;
+  classDef ca stroke:#dc2626,stroke-width:3px,fill:#fef3c7,color:#111827;
+  classDef pa stroke:#2563eb,stroke-width:3px,fill:#eef6ff,color:#111827;
+  classDef list stroke:#64748b,stroke-width:2px,fill:#f1f5f9,color:#111827;
+
+  class F form;
+  class W1,W2,W3 wf;
+  class C ca;
+  class P pa;
+  class L list;
+        </div>
+      </div>
+    </details>
+  </section>
+<section class="section" id="internal-flow-routing-and-details">
+    <details>
+      <summary>Internal Flow</summary>
+      <!--
+      SECTION SCHEMA: INTERNAL FLOW ROUTING AND DETAILS
+      - Internal Flow classification and content rules live in references/section-classification-rules.md. HTML rendering rules live in references/html-generation-rules.md.
+      -->
+      <div class="indent-22 text-black">
+        <details>
+          <summary>👤 Submit or update a maintenance request</summary>
+          <div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+            <li>Enter vehicle, employee, service, scheduling, and concern information in Vehicle Maintenance Requests Form.</li>
+            <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> The form stores the request in Vehicle Maintenance Requests and provides the Open Calendar link.</li>
+          </ul></div></div>
+        </details>
+        <details>
+          <summary>🆕 Notify mechanics of a new request</summary>
+          <div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+            <li>New Item Notification runs when a request item is created.</li>
+            <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Sends the new-request message to the Mechanics role and copies Employee, Supervisor, and Seymour Cray.</li>
+            <li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> Seymour Cray is configured as a named copy recipient rather than being resolved from a request field or role.</li>
+          </ul></div></div>
+        </details>
+        <details>
+          <summary>✏️ Notify stakeholders of a status change</summary>
+          <div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+            <li>Status Change Notification runs when Request Status changes.</li>
+            <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Sends the status-change message to the Mechanics role and copies Employee, Supervisor, and Seymour Cray.</li>
+            <li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> The message uses VehicleMaint@siliconfalls.example as sender and Richard Clark as its configured reply-to recipient.</li>
+          </ul></div></div>
+        </details>
+        <details>
+          <summary>✅ Record request completion</summary>
+          <div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+            <li>Set date completed independently evaluates modified requests whose Request Status is Completed.</li>
+            <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Sets Date Completed to the current date.</li>
+          </ul></div></div>
+        </details>
+        <details>
+          <summary>🖱️ Build the request title</summary>
+          <div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+            <li>Run Add Title from the list-view ribbon or Edit Control Block for one or multiple selected requests.</li>
+            <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Sets Title from Vehicle Number followed by Concerns.</li>
+          </ul></div></div>
+        </details>
+        <details>
+          <summary>⏰ Send next-day appointment reminders</summary>
+          <div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+            <li>PW-MaintenanceApptNotice runs Monday through Friday at 05:12 Pacific.</li>
+            <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Calculates the next calendar day, gets requests whose Appointment Date equals that lead date, and emails Employee, Supervisor, and Extra_Recipients.</li>
+            <li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> Extra_Recipients is exported as an empty variable, so it adds no recipient unless configured.</li>
+          </ul></div></div>
+        </details>
+      </div>
+    </details>
+  </section></div></details></section>
+
+  <section class="section" id="unique-notes-prerequisites">
+    <details>
+      <summary>Notes</summary>
+      <!--
+      SECTION SCHEMA: UNIQUE NOTES / PREREQUISITES
+      - Unique Notes classification rules live in references/section-classification-rules.md. Omit this section when no meaningful content exists.
+      -->
+      <div class="indent-22"><ul>
+        <li>The reminder flow uses Pacific Standard Time, runs Monday through Friday at 05:12, and calculates its lead date by adding one calendar day.</li>
+        <li>Vehicle Maintenance Status remains in the exported process scope, but no source-supported lookup connects it to Vehicle Maintenance Requests.</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section class="section" id="faq-common-issues">
+    <details>
+      <summary>FAQ</summary>
+      <!--
+      SECTION SCHEMA: FAQ / COMMON ISSUES
+      - FAQ classification rules live in references/section-classification-rules.md. Render only evidence-supported maintainer/support questions.
+      -->
+      <div class="indent-22 text-black"><div class="faq-list">
+        <details class="faq-item"><summary>What happens when a new maintenance request is created?</summary><div>New Item Notification emails the Mechanics role and copies Employee, Supervisor, and Seymour Cray.</div></details>
+        <details class="faq-item"><summary>What starts the status-change notification?</summary><div>Status Change Notification runs when Request Status changes and sends the updated status to the same mechanics and request-stakeholder recipients.</div></details>
+        <details class="faq-item"><summary>When is Date Completed populated?</summary><div>When a modified request has Request Status equal to Completed, Set date completed sets Date Completed to the current date.</div></details>
+        <details class="faq-item"><summary>How are next-day appointment reminders selected?</summary><div>At 05:12 Pacific on business days, PW-MaintenanceApptNotice calculates the next calendar day and retrieves requests whose Appointment Date matches it.</div></details>
+        <details class="faq-item"><summary>Where is the request title rebuilt?</summary><div>Add Title is available from the Vehicle Maintenance Requests list-view ribbon and Edit Control Block and supports multiple selected items.</div></details>
+      </div></div>
+    </details>
+  </section>
+
+  <section class="section" id="issues-needs-review"><details><summary>Issues</summary><div class="indent-22">
+    <h3>Process Issues</h3><ul><li><strong>Known process/system issue — Vehicle Maintenance Status:</strong> The current overlay indicates this table appears to be unused and replaced by a Choice field. The source still exports the list but proves no lookup or other runtime relationship to Vehicle Maintenance Requests. Process-owner review should confirm whether the legacy list can be retired.</li></ul>
+  </div></details></section>
+
+</main>
+<!-- Footer date format is mm-dd-yyyy. Remove only terminal duplicate-download suffixes such as (1) immediately before .zip or .html. -->
+<footer><div>09-17-2026 | Generated with Skill DocGen v7.3.8</div><div>Vehicle_Maintenance_Requests_Process_Documentation_v7.3.8</div></footer>
+
+
+<script>
+/* v7.3.8 canonical support controls */
+(function () {
+  var header = document.querySelector('header[data-documentation-location]');
+  var troubleshoot = document.getElementById('troubleshoot-button');
+  var troubleshootModal = document.getElementById('troubleshootModal');
+  var nitroLink = document.getElementById('openNitroContacts');
+  var nitroModal = document.getElementById('nitroContactsModal');
+  var launch = document.getElementById('troubleshoot-chat-link');
+  function show(modal, closeButton) {
+    if (!modal) return;
+    modal.classList.add('is-open');
+    if (closeButton) closeButton.focus();
+  }
+  function hide(modal, openButton) {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    if (openButton) openButton.focus();
+  }
+  if (troubleshoot) troubleshoot.addEventListener('click', function () {
+    var location = header ? header.getAttribute('data-documentation-location') : '';
+    var processName = header ? header.getAttribute('data-process-name') : '[Process Display Name]';
+    var prompt = 'Use the workflow-process-troubleshooter skill to troubleshoot the ' + processName + ' process. Published Process Documentation location: ' + location + ' Problem: Attach the relevant process files, screenshots, and runtime evidence. [describe expected behavior, actual behavior, affected item or URL, and when it occurred.]';
+    if (launch) launch.href = 'https://chatgpt.com/?q=' + encodeURIComponent(prompt);
+    show(troubleshootModal, document.getElementById('closeTroubleshoot'));
+  });
+  if (nitroLink) nitroLink.addEventListener('click', function () { show(nitroModal, document.getElementById('closeNitroContacts')); });
+  var closeTroubleshoot = document.getElementById('closeTroubleshoot');
+  var cancelTroubleshoot = document.getElementById('troubleshoot-cancel');
+  var closeNitro = document.getElementById('closeNitroContacts');
+  if (closeTroubleshoot) closeTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (cancelTroubleshoot) cancelTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (closeNitro) closeNitro.addEventListener('click', function () { hide(nitroModal, nitroLink); });
+  [troubleshootModal, nitroModal].forEach(function (modal) {
+    if (modal) modal.addEventListener('click', function (event) {
+      if (event.target === modal) hide(modal, modal === troubleshootModal ? troubleshoot : nitroLink);
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    hide(troubleshootModal, troubleshoot);
+    hide(nitroModal, nitroLink);
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- Replace with: [Process Display Name] Process Documentation -->
+<!--
+PROCESS DOCUMENT VERSION HISTORY
+v7.3.8 - 09-17-2026 - Corrected SRD header links and aligned the process-output version with DocGen v7.3.8.
+v7.3.4 - 09-08-2026 - Completed a full source-first refresh while preserving the Index byte-for-byte; applied DocGen v7.3.4 header/support controls.
+v7.3.0 - 09-01-2026 - Refreshed narrative-driven sections from current source and applied the process header and support controls.
+v7.2.7 - 08-21-2026 - Refreshed narrative-driven sections and applied the verified Walkthrough legend format.
+v7.2.6 - 08-21-2026 - Refreshed narrative-driven sections from current source, extracted data, overlay, and supplied narrative.
+v7.2.4 - 08-19-2026 - Verified Access view paths, refreshed extracted view URLs, and reran narrative sections.
+v7.2.3 - 08-19-2026 - Refreshed narrative and downstream process sections from current source and supplied process narrative.
+v7.1.1 - 08-19-2026 - Renamed section title "Process Inventory Reference" to "Index".
+-->
+<title>Access Requests Process Documentation v7.3.8</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- Generated from Access_Requests_extracted_data_v7.3.4.zip; technical process data limited to the six extracted JSON files; presentation wording may also use the optional descriptions JSON in that ZIP. -->
+
+
+
+
+<style>
+:root {
+  --blue: #0d6efd;
+  --bg: #f4f7f9;
+  --text: #1a1a1a;
+  --muted: #666;
+  --link: var(--blue);
+  --border: #d0d7de;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+li { margin: 4px 0; }
+
+header,
+footer {
+  background: var(--blue);
+  color: #fff;
+}
+
+header { padding: 8px 16px; }
+
+.process-header-main,
+.process-header-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto;
+  max-width: 1100px;
+}
+
+.process-header-main { justify-content: space-between; }
+
+.header-title-row {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.header-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  line-height: 1;
+}
+
+.header-site {
+  color: rgba(255,255,255,.9);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.header-actions { display: flex; }
+.process-header-nav { margin-top: 4px; }
+
+.header-links {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.header-links a,
+.header-link-action,
+.topbar-action-button {
+  color: rgba(255,255,255,.96);
+  text-decoration: none;
+}
+
+.header-links a:hover,
+.header-links a:focus,
+.header-link-action:hover,
+.header-link-action:focus { text-decoration: underline; }
+
+.header-links .sep { color: rgba(255,255,255,.70); padding: 0 6px; }
+
+.header-link-action {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  margin-left: auto;
+  margin-right: 13px;
+  padding: 0;
+}
+
+.topbar-action-button {
+  align-items: center;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 999px;
+  box-shadow: none;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 6px 12px;
+}
+
+.topbar-action-button:hover,
+.topbar-action-button:focus {
+  background: rgba(255,255,255,.20);
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.modal-backdrop {
+  align-items: flex-start;
+  background: rgba(8, 27, 47, 0.45);
+  display: none;
+  inset: 0;
+  justify-content: center;
+  padding: 80px 16px 24px;
+  position: fixed;
+  z-index: 1000;
+}
+
+.modal-backdrop.is-open { display: flex; }
+.modal-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,.28); max-height: calc(100vh - 120px); overflow: auto; padding: 18px 20px; width: min(960px, 100%); }
+.troubleshoot-modal .modal-card { box-sizing: border-box; max-height: none; width: min(440px, 100%); }
+.modal-header { align-items: flex-start; display: flex; gap: 14px; justify-content: space-between; margin-bottom: 10px; }
+.modal-header h2 { color: #0d6efd; font-size: 18px; line-height: 1.2; margin: 0; }
+.modal-close { background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 16px; line-height: 1.3; padding: 2px 8px; }
+.modal-card h3 { color: #084298; font-size: 14px; margin: 12px 0 5px; }
+.contact-note { color: var(--muted); margin: 0; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+.resource-links a, .modal-card a { color: var(--link); font-weight: 700; text-decoration: underline; }
+.contact-table { border-collapse: collapse; margin: 10px 0 12px; width: 100%; }
+.contact-table th, .contact-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.contact-table th { background: #eef4fb; color: #084298; }
+.troubleshoot-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.troubleshoot-actions a, .troubleshoot-actions button { border: 1px solid var(--blue); border-radius: 6px; cursor: pointer; font: inherit; padding: 7px 11px; text-decoration: none; }
+.troubleshoot-actions a { background: var(--blue); color: #ffffff; }
+.troubleshoot-actions button { background: #ffffff; color: var(--blue); }
+
+@media (max-width: 760px) {
+  .process-header-main { align-items: flex-start; flex-direction: column; }
+  .process-header-nav { align-items: flex-start; }
+  .header-link-action { margin-left: 0; margin-right: 0; }
+  .header-site { font-size: 16px; }
+}
+
+main {
+  max-width: 1100px;
+  margin: 12px auto 24px;
+  padding: 0 16px;
+}
+
+footer {
+  padding: 10px 20px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.section {
+  margin: 18px 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.section > h2 {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 4px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 12px;
+  font-size: 13px;
+  margin: 0;
+  color: var(--text);
+}
+
+.label {
+  font-weight: 600;
+  color: #000;
+}
+
+details { margin-top: 6px; }
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+  user-select: none;
+  list-style: none;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▶ "; font-size: 11px; }
+details[open] > summary::before { content: "▼ "; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  margin-left: 0;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+th {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.group-row td {
+  padding: 3px 8px;
+  line-height: 1.1;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.group-header td {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.group-header td a { color: #ffffff; }
+
+.indent-22 { margin-left: 22px; }
+.indent-22 ul,
+.indent-22 ol { margin-left: 0; }
+.indent-22 table { margin-left: 0; }
+.text-black { color: #000; }
+
+.small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #000;
+}
+
+.dp-sep {
+  margin: 0 6px;
+  color: var(--muted);
+}
+
+.entry-point-scheduled {
+  display: inline-block;
+  margin: 1px 4px 1px 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.entry-point-scheduled a {
+  color: #ffffff;
+}
+
+.entry-point-scheduled--nitro {
+  background: #F59E0B;
+}
+
+.entry-point-scheduled--pa {
+  background: #2563EB;
+}
+
+.dp-action {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-left: 5px solid rgba(13,110,253,0.35);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.dp-action--person { border-left-color: #0d6efd; }
+.dp-action--system { border-left-color: #198754; }
+
+.dp-col {
+  display: inline-block;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+a.internal-link {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(13, 110, 253, 0.45);
+}
+a.internal-link:hover { text-decoration: underline; }
+
+.faq-list { display: grid; gap: 8px; }
+.faq-item { border: 1px solid var(--border); border-radius: 8px; background: #ffffff; }
+.faq-item > summary { font-size: 14px; padding: 10px 12px; }
+.faq-item > div { padding: 0 12px 12px 12px; }
+
+ul.dp-steps {
+  margin: 0;
+  padding-left: 18px;
+}
+
+ul.dp-steps > li { margin: 6px 0; }
+
+ul.dp-steps ul.dp-choices {
+  margin-top: 4px;
+  padding-left: 18px;
+}
+
+ul.dp-steps ul.dp-choices > li { margin: 3px 0; }
+
+.dp-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dp-meta-sys,
+.dp-meta-it,
+.dp-meta-gotcha {
+  display: block;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  list-style: none;
+  font-style: normal;
+}
+
+.dp-meta-sys {
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+}
+
+.dp-meta-it {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+}
+
+.dp-meta-gotcha {
+  color: #aa4a4a;
+  background: #ffe8e6;
+  border: 1px solid #f2a7a0;
+}
+
+#issues-needs-review > details > summary,
+#issues-needs-review > details > summary::before {
+  color: #800000;
+}
+
+.dp-label {
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.mermaid { margin-top: 8px; }
+.mermaid svg { max-width: 100%; height: auto; background: #ffffff; }
+.mermaid .edgeLabel { font-size: 11px; font-weight: 400; }
+.mermaid .edgeLabel rect { fill: #ffffff; }
+
+.badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9px;
+  height: 12px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge-nitro { background: #F59E0B; }
+.badge-powerautomate { background: #2563EB; }
+
+.diagram-legend { margin: 0 0 10px 0; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; background: #ffffff; display: inline-block; max-width: 100%; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+.diagram-legend-title { display: none; }
+.legend-grid { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; }
+.legend-item { display: flex; align-items: center; gap: 4px; min-height: 14px; font-size: 10px; line-height: 1.15; white-space: nowrap; }
+.swatch { display: inline-block; width: 17px; height: 9px; border-radius: 3px; border: 2px solid #64748b; background: #fff; }
+.swatch.form { border-color: #f59e0b; background: #fef3c7; }
+.swatch.wf { border-color: #2563eb; background: #fef3c7; }
+.swatch.ca { border-color: #dc2626; background: #fef3c7; }
+.swatch.pa { border-color: #2563eb; background: #eef6ff; }
+.swatch.list { border-width: 1px; border-color: #64748b; background: #f1f5f9; border-radius: 5px; }
+.swatch.sublist { border-width: 1px; border-style: dashed; border-color: #94a3b8; background: #f8fafc; border-radius: 5px; }
+.walkthrough-artifact { font-weight: 700; }
+.walkthrough-artifact.nitro-form { color: #f59e0b; }
+.walkthrough-artifact.ms-form { color: #00796b; }
+.walkthrough-artifact.wf { color: #198754; }
+.walkthrough-artifact.ca { color: #dc2626; }
+.walkthrough-artifact.pa { color: #2563eb; }
+.walkthrough-artifact.app { color: #742774; }
+#process-components tr.component-child-row > td:first-child { padding-left: 28px; font-size: 11px; }
+/* Form-associated button and link rows use the doubled first-level indent and no hierarchy arrow. */
+.config-child-row td:first-child { padding-left: 28px; font-size: 12px; }
+.config-child-row td:first-child::before { content: none; }
+.config-child-row .config-detail { margin-left: 0; }
+#process-components table,
+#process-components th,
+#process-components td,
+#process-components a {
+  font-size: 11px;
+}
+
+#process-components > details > summary {
+  font-size: 15px;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3),
+#process-components .list-detail-group,
+#process-components .list-detail-group summary,
+#process-components .view-line,
+#process-components .json-item-detail,
+#process-components .json-item-detail summary,
+#process-components .json-item,
+#process-components .json-item pre,
+#process-components .config-detail,
+#process-components .config-detail summary,
+#process-components .config-detail pre {
+  font-size: 10px;
+}
+
+.list-name-cell > .list-detail-group {
+  margin: 2px 0 0 28px;
+  padding: 0;
+  border: 0;
+  font-size: 10px;
+  line-height: 1.25;
+}
+.list-name-cell > .list-detail-group > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+  border: 0;
+}
+.list-name-cell > .list-detail-group > summary::before,
+.list-name-cell .json-item-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+  font-size: 8px;
+}
+.list-name-cell > .list-detail-group[open] > summary::before,
+.list-name-cell .json-item-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+.view-line, .json-item-detail { margin: 2px 0 2px 18px; }
+.json-item-detail > summary {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+}
+.json-item { margin: 0; }
+.json-item-label { font-weight: 600; color: var(--blue); }
+.json-item pre { margin: 3px 0 5px 0; }
+.trigger-line {
+  display: block;
+  margin: 1px 0;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  font-size: 10px;
+}
+
+.config-detail {
+  margin: 3px 0 3px 22px;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.config-detail > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 1px 0;
+}
+
+.config-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+}
+
+details.config-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+
+.config-detail pre,
+.json-item pre {
+  margin: 4px 0 0 0;
+  padding: 6px 8px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+
+
+
+/* v8.4.10 DocGen formatting locks */
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary::before { color: var(--blue); }
+.overview { border: 0; }
+.overview .label { font-weight: 600; color: #000; }
+.process-components-table th:nth-child(2),
+.process-components-table td:nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+}
+.process-components-table td:nth-child(4) { white-space: normal; }
+.group-row td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Template-only regression patch: v2.3.7-compatible display adjustments */
+.section > h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+  text-decoration: none;
+}
+.section > details > summary::before { color: var(--blue); }
+.section summary,
+.section summary:hover,
+.section summary:focus {
+  text-decoration: none;
+}
+.overview { border: 0; }
+.overview .label {
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+}
+#process-components table {
+  table-layout: auto;
+}
+#process-components th:nth-child(1),
+#process-components td:nth-child(1),
+#process-components th:nth-child(2),
+#process-components td:nth-child(2),
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  white-space: nowrap;
+}
+#process-components th:nth-child(2),
+#process-components td:nth-child(2) {
+  width: 1%;
+}
+#process-components td:nth-child(4) { white-space: normal; }
+#process-components .group-row td,
+#process-components .group-header td,
+.group-row td,
+.group-header td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+#internal-flow-routing-and-details > details > div > details {
+  margin: 6px 0;
+}
+#internal-flow-routing-and-details > details > div > details > summary {
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: none;
+  padding: 4px 0;
+}
+#internal-flow-routing-and-details .dp-action {
+  margin: 6px 0 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Batch 3 overview legend layout: keep overview details and compact emoji legend side by side. */
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: start;
+}
+.overview-layout .overview {
+  margin: 0;
+}
+.emoji-legend--overview {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 3px 10px;
+  align-content: start;
+  justify-content: start;
+}
+@media (max-width: 900px) {
+  .overview-layout {
+    grid-template-columns: 1fr;
+  }
+  .emoji-legend--overview {
+    grid-template-columns: repeat(2, max-content);
+    justify-self: start;
+  }
+}
+
+
+/* v7.3.8 canonical flat process header/support bundle */
+.process-header-main,
+.process-header-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto;
+  max-width: 1100px;
+}
+.process-header-main { justify-content: space-between; }
+.header-title-row { align-items: baseline; display: flex; flex-wrap: wrap; gap: 10px; }
+.header-title { font-size: 20px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.header-site { color: rgba(255,255,255,.9); font-size: 18px; line-height: 1; white-space: nowrap; }
+.header-actions { display: flex; }
+.process-header-nav { margin-top: 4px; }
+.header-links { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; width: 100%; }
+.header-links a,
+.header-link-action,
+.topbar-action-button { color: rgba(255,255,255,.96); text-decoration: none; }
+.header-links a:hover,
+.header-links a:focus,
+.header-link-action:hover,
+.header-link-action:focus { text-decoration: underline; }
+.header-link-action { background: transparent; border: 0; cursor: pointer; font: inherit; margin-left: auto; margin-right: 13px; padding: 0; }
+.topbar-action-button { align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; box-shadow: none; cursor: pointer; display: inline-flex; font: inherit; font-size: 12px; font-weight: 400; padding: 6px 12px; }
+.topbar-action-button:hover,
+.topbar-action-button:focus { background: rgba(255,255,255,.20); box-shadow: none; text-decoration: none; }
+.modal-backdrop { align-items: flex-start; background: rgba(8,27,47,.45); display: none; inset: 0; justify-content: center; padding: 80px 16px 24px; position: fixed; z-index: 1000; }
+.modal-backdrop.is-open { display: flex; }
+.modal-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,.28); max-height: calc(100vh - 120px); overflow: auto; padding: 18px 20px; width: min(960px, 100%); }
+.troubleshoot-modal .modal-card { box-sizing: border-box; max-height: none; width: min(440px, 100%); }
+.modal-header { align-items: flex-start; display: flex; gap: 14px; justify-content: space-between; margin-bottom: 10px; }
+.modal-header h2 { color: #0d6efd; font-size: 18px; line-height: 1.2; margin: 0; }
+.modal-close { background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 16px; line-height: 1.3; padding: 2px 8px; }
+.modal-card h3 { color: #084298; font-size: 14px; margin: 12px 0 5px; }
+.contact-note { color: var(--muted); margin: 0; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+.resource-links a, .modal-card a { color: var(--link); font-weight: 700; text-decoration: underline; }
+.contact-table { border-collapse: collapse; margin: 10px 0 12px; width: 100%; }
+.contact-table th, .contact-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.contact-table th { background: #eef4fb; color: #084298; }
+.troubleshoot-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.troubleshoot-actions a, .troubleshoot-actions button { border: 1px solid var(--blue); border-radius: 6px; cursor: pointer; font: inherit; padding: 7px 11px; text-decoration: none; }
+.troubleshoot-actions a { background: var(--blue); color: #fff; }
+.troubleshoot-actions button { background: #fff; color: var(--blue); }
+@media (max-width: 760px) {
+  .process-header-main { align-items: flex-start; flex-direction: column; }
+  .process-header-nav { align-items: flex-start; }
+  .header-link-action { margin-left: 0; margin-right: 0; }
+  .header-site { font-size: 16px; }
+}
+.walkthrough-artifact { font-weight: 700; }
+.walkthrough-artifact.nitro-form { color: #f59e0b; }
+.walkthrough-artifact.ms-form { color: #00796b; }
+.walkthrough-artifact.wf { color: #198754; }
+.walkthrough-artifact.ca { color: #dc2626; }
+.walkthrough-artifact.pa { color: #2563eb; }
+.walkthrough-artifact.app { color: #742774; }
+.walkthrough-button { font-weight: 700; }
+.walkthrough-phase { margin: 6px 0; }
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<script>
+/*
+Created: 05-22-2026
+Author: OpenAI
+Description: Template-only display cleanup for DocGen generated HTML. Adjusts Process Components presentation without changing generated data.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  var pc = document.querySelector("#process-components table tbody");
+  if (pc) {
+    var inSharePointLists = false;
+    Array.prototype.forEach.call(pc.rows, function (row) {
+      if (row.classList.contains("group-row") || row.classList.contains("group-header")) {
+        var groupText = (row.textContent || "").trim().toUpperCase();
+        inSharePointLists = groupText === "SHAREPOINT LISTS";
+        return;
+      }
+      if (inSharePointLists && row.cells.length > 1) {
+        row.cells[1].innerHTML = "";
+      }
+    });
+  }
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+
+<script>
+/*
+Created: 04-17-2026
+Author: OpenAI
+Description: Initialize Mermaid for relationship and high-level process diagrams.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+
+
+</head>
+<body>
+<header data-process-name="Access Requests" data-documentation-location="https://siliconfallsorg.sharepoint.com/sites/CityHallITDept/SharePoint/SharePoint%20Procedures/Process-Root/Process%20Files/Access%20Requests">
+  <div class="process-header-main">
+    <div class="header-title-row">
+      <div class="header-title">Access Requests Process</div>
+      <div class="header-site">Site - Access</div>
+    </div>
+    <div class="header-actions">
+      <button class="topbar-action-button" id="troubleshoot-button" type="button">Troubleshoot this process</button>
+    </div>
+  </div>
+  <div class="process-header-nav">
+    <nav class="header-links" aria-label="Process resources">
+      <a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span>
+      <a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span>
+      <a href="CheatSheet/Dimpy_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a>
+      <button class="header-link-action" id="openNitroContacts" type="button">NITRO Contacts</button>
+    </nav>
+  </div>
+</header>
+<div class="modal-backdrop troubleshoot-modal" id="troubleshootModal" role="dialog" aria-modal="true" aria-labelledby="troubleshootTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h2 id="troubleshootTitle">Troubleshoot Access Requests</h2>
+        <p class="contact-note">A new ChatGPT window will open. Describe the problem and attach the affected process files. Include screenshots or other helpful information.</p>
+      </div>
+      <button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button>
+    </div>
+    <div class="troubleshoot-actions">
+      <button id="troubleshoot-cancel" type="button">Cancel</button>
+      <a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="nitroContactsModal" role="dialog" aria-modal="true" aria-labelledby="nitroContactsTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div><h2 id="nitroContactsTitle">NITRO / Crow Canyon Contacts</h2><p class="contact-note">Reference contacts and official resources for NITRO Studio and Crow Canyon support.</p></div>
+      <button type="button" class="modal-close" id="closeNitroContacts" aria-label="Close NITRO contacts">×</button>
+    </div>
+    <h3>Official resources</h3>
+    <div class="resource-links">
+      <a href="https://www.crowcanyon.com" target="_blank" rel="noreferrer noopener">Website</a><a href="https://www.crowcanyon.com/nitro-studio/" target="_blank" rel="noreferrer noopener">NITRO Studio</a><a href="https://www.crowcanyon.help/" target="_blank" rel="noreferrer noopener">Support</a><a href="https://www.crowcanyon.help/forum/" target="_blank" rel="noreferrer noopener">Forum</a><a href="https://www.crowcanyon.info/nitro/appmanual_v2/index.html?nitro-studio.html" target="_blank" rel="noreferrer noopener">User Manual</a><a href="https://www.crowcanyon.com/submit-support-ticket/" target="_blank" rel="noreferrer noopener">Submit Support Ticket</a>
+    </div>
+    <h3>Support path</h3><p class="contact-note">Start with the forum and user manual for known issues or configuration questions. If the answer is not clear, submit a support ticket through Crow Canyon. Do not start with individual contacts unless the issue is already part of an active project, account discussion, or escalation.</p>
+    <h3>Contacts</h3>
+    <table class="contact-table" aria-label="Crow Canyon contacts"><thead><tr><th>Name</th><th>Role / Notes</th><th>Email</th><th>Phone</th></tr></thead><tbody>
+      <tr><td>John von Neumann</td><td>Sales &amp; Account Management; account reviews, renewals, and commercial questions.</td><td><a href="mailto:john.vonneumann@example.com">john.vonneumann@example.com</a></td><td></td></tr><tr><td>Grace Hopper</td><td>Senior Project Manager; project planning, implementations, and larger enhancement efforts.</td><td><a href="mailto:grace.hopper@example.com">grace.hopper@example.com</a></td><td></td></tr><tr><td>Alan Turing</td><td>Senior Support; technical support and troubleshooting.</td><td><a href="mailto:alan.turing@example.com">alan.turing@example.com</a></td><td>(555) 010-1946</td></tr><tr><td>Ada Lovelace</td><td>Heads up support and development.</td><td><a href="mailto:ada.lovelace@example.com">ada.lovelace@example.com</a></td><td>(707) 746-5272</td></tr><tr><td>Charles Babbage</td><td>CEO; executive, contract, and relationship escalation.</td><td><a href="mailto:charles.babbage@example.com">charles.babbage@example.com</a></td><td>Office: (707) 746-5272<br/>Mobile: (555) 010-1837</td></tr>
+    </tbody></table>
+    <h3>Corporate information</h3><p class="contact-note">Crow Canyon Software, 565 Lori Drive #71, Benicia, CA 94510. Main phone: (707) 746-5272.</p>
+  </div>
+</div>
+<main>
+
+  <section class="section">
+    <h2>Overview</h2>
+    <div class="overview-layout">
+    <div class="overview">
+      <div class="label">Purpose</div><div>Manages access requests from submission through approval, fulfillment, notification, and status tracking.</div>
+      <div class="label">Site</div><div><a href="Notice.html?from=sharepoint" target="_blank">Access</a><span class="dp-sep">|</span><a href="Notice.html?from=sharepoint" target="_blank">NITRO Studio</a></div>
+      <div class="label">Primary Platform</div><div><span class="badge-group" aria-label="NITRO"><span class="badge badge-nitro" title="NITRO">N</span></span></div>
+      <div class="label">Entry Points</div><div>📝 <a href="Notice.html?from=sharepoint" target="_blank">Access Requests Form</a><span class="dp-sep">|</span>🆕 <span>New Access Request</span><span class="dp-sep">|</span>✏️ <span>Director for Modified</span><span class="dp-sep">|</span>⏰ <span class="entry-point-scheduled entry-point-scheduled--nitro">IT Notification</span><span class="dp-sep">|</span>⏰ <span class="entry-point-scheduled entry-point-scheduled--nitro">Requestor Notification</span><span class="dp-sep">|</span>⏰ <span class="entry-point-scheduled entry-point-scheduled--nitro">Send Approval Reminder</span></div>
+    </div>
+    <div class="emoji-legend emoji-legend--overview"><span>⏰ Scheduled</span><span>🔘 Button</span><span>✏️ Item modified</span><span>➕ Create</span><span>🆕 Item created</span><span>🆕/✏️ Created or Modified</span><span>🎯 Filter/query</span><span>👁️ View</span><span>👤 User/manual</span><span>💾 Save/update</span><span>📄 Generate document</span><span>📝 Form</span><span>📫 Notification/email</span><span>🔗 Link</span><span>🖱️ List View</span><span>👥 Multiple</span><span>💻 Code</span><span>🚦 Condition</span></div>
+    </div>
+  </section>
+
+
+  <section class="section" id="process-summary">
+    <h2>Process Summary</h2>
+    <div class="indent-22 text-black"><p>A requestor selects permanent or temporary access points and submits one request. NITRO creates and routes a detail item for each selected point, allowing approvers to decide them independently. After all points are resolved, IT configures the approved access in Velocity, records completion, and the process sends its configured notices and history updates.</p></div>
+  </section>
+
+  <!--
+FORM DISPLAY NAME LOCK
+- Prefix every rendered Form display name exactly once with 📝.
+- Apply to Form rows, Entry Points, view references, and other proven Form-name cross-references.
+- Do not prefix non-Form artifacts or ordinary prose.
+-->
+<!--
+FORM BUTTON RENDERING LOCK
+- Preserve all button records in JSON; consolidate only HTML rows.
+- Same Form + same visible button text + same effective target + Submit and Custom Action contexts => one row.
+- Trigger values: 🔘 Submit, Custom Action | 🔘 Submit | 🔘 Custom Action.
+- Proven Custom Action description: Invokes Custom Action: <CustomActionDisplayName>.
+-->
+<section class="section" id="process-components">
+    <details>
+      <summary>Index</summary>
+      <div class="indent-22">
+        <table><thead><tr><th>Name</th><th>List</th><th>Trigger / Run Context</th><th>Description</th></tr></thead><tbody><tr class="group-row group-header"><td colspan="4">SHAREPOINT LISTS</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a><details class="list-detail-group"><summary>👁️ Views</summary><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" target="_blank">IT</a> — WF IT Notification</div><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" target="_blank">User Notice needed</a> — WF Requestor Notification</div></details><details class="list-detail-group"><summary>💻 JSON</summary><details class="json-item-detail"><summary>IT (View JSON)</summary><div class="json-item"><pre>{
+  &quot;additionalRowClass&quot;: {
+    &quot;operator&quot;: &quot;:&quot;,
+    &quot;operands&quot;: [
+      {
+        &quot;operator&quot;: &quot;==&quot;,
+        &quot;operands&quot;: [
+          &quot;[$Status]&quot;,
+          &quot;Completed&quot;
+        ]
+      },
+      &quot;sp-field-fontSizeSmall sp-field-strikeThrough sp-css-color-GrayText&quot;,
+      &quot;sp-field-fontSizeSmall&quot;
+    ]
+  },
+  &quot;rowClassTemplateId&quot;: &quot;ConditionalView&quot;
+}</pre></div></details><details class="json-item-detail"><summary>User Notice needed (View JSON)</summary><div class="json-item"><pre>{
+  &quot;additionalRowClass&quot;: {
+    &quot;operator&quot;: &quot;:&quot;,
+    &quot;operands&quot;: [
+      {
+        &quot;operator&quot;: &quot;==&quot;,
+        &quot;operands&quot;: [
+          &quot;[$Status]&quot;,
+          &quot;Completed&quot;
+        ]
+      },
+      &quot;sp-field-fontSizeSmall sp-field-strikeThrough sp-css-color-GrayText&quot;,
+      &quot;sp-field-fontSizeSmall&quot;
+    ]
+  },
+  &quot;rowClassTemplateId&quot;: &quot;ConditionalView&quot;
+}</pre></div></details></details></td><td></td><td></td><td>Tracks system and facility access requests through approval and fulfillment.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Access Points</a></td><td></td><td></td><td>Defines available access points, approvers, and access group mappings.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Access Request Details</a><details class="list-detail-group"><summary>👁️ Views</summary><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" target="_blank">All Open</a> — WF Send Approval Reminder</div><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" target="_blank">IT</a> — WF Status change logging</div></details><details class="list-detail-group"><summary>💻 JSON</summary><details class="json-item-detail"><summary>Action (Column JSON)</summary><div class="json-item"><pre>{
+  &quot;$schema&quot;: &quot;https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json&quot;,
+  &quot;elmType&quot;: &quot;div&quot;,
+  &quot;style&quot;: {
+    &quot;flex-directon&quot;: &quot;row&quot;,
+    &quot;justify-content&quot;: &quot;left&quot;,
+    &quot;align-items&quot;: &quot;center&quot;,
+    &quot;flex-wrap&quot;: &quot;nowrap&quot;
+  },
+  &quot;children&quot;: [
+    {
+      &quot;elmType&quot;: &quot;div&quot;,
+      &quot;style&quot;: {
+        &quot;display&quot;: &quot;=if([$ItemStatus] == &#x27;Pending&#x27; || [$ItemStatus] == &#x27;&#x27;, &#x27;inherit&#x27;,&#x27;none&#x27;)&quot;,
+        &quot;flex-directon&quot;: &quot;row&quot;,
+        &quot;justify-content&quot;: &quot;left&quot;,
+        &quot;align-items&quot;: &quot;center&quot;,
+        &quot;flex-wrap&quot;: &quot;wrap&quot;
+      },
+      &quot;children&quot;: [
+        {
+          &quot;elmType&quot;: &quot;button&quot;,
+          &quot;customRowAction&quot;: {
+            &quot;action&quot;: &quot;setValue&quot;,
+            &quot;actionInput&quot;: {
+              &quot;ItemStatus&quot;: &quot;Approved&quot;,
+              &quot;Approved&quot;: &quot;@now&quot;
+            }
+          },
+          &quot;attributes&quot;: {
+            &quot;class&quot;: &quot;ms-fontColor-green ms-fontColor-sharedGreenCyan10--hover&quot;
+          },
+          &quot;style&quot;: {
+            &quot;border&quot;: &quot;none&quot;,
+            &quot;background-color&quot;: &quot;transparent&quot;,
+            &quot;cursor&quot;: &quot;pointer&quot;,
+            &quot;display&quot;: &quot;flex&quot;,
+            &quot;flex-directon&quot;: &quot;row&quot;,
+            &quot;justify-content&quot;: &quot;left&quot;,
+            &quot;align-items&quot;: &quot;center&quot;,
+            &quot;flex-wrap&quot;: &quot;wrap&quot;
+          },
+          &quot;children&quot;: [
+            {
+              &quot;elmType&quot;: &quot;span&quot;,
+              &quot;attributes&quot;: {
+                &quot;iconName&quot;: &quot;SkypeCircleCheck&quot;
+              },
+              &quot;style&quot;: {
+                &quot;padding&quot;: &quot;4px&quot;
+              }
+            },
+            {
+              &quot;elmType&quot;: &quot;span&quot;,
+              &quot;txtContent&quot;: &quot;Approve&quot;,
+              &quot;style&quot;: {
+                &quot;word-break&quot;: &quot;keep-all&quot;
+              }
+            }
+          ]
+        },
+        {
+          &quot;elmType&quot;: &quot;button&quot;,
+          &quot;customRowAction&quot;: {
+            &quot;action&quot;: &quot;setValue&quot;,
+            &quot;actionInput&quot;: {
+              &quot;ItemStatus&quot;: &quot;Denied&quot;,
+              &quot;Approved&quot;: &quot;@now&quot;
+            }
+          },
+          &quot;attributes&quot;: {
+            &quot;class&quot;: &quot;ms-fontColor-redDark ms-fontColor-red--hover&quot;
+          },
+          &quot;style&quot;: {
+            &quot;border&quot;: &quot;none&quot;,
+            &quot;background-color&quot;: &quot;transparent&quot;,
+            &quot;cursor&quot;: &quot;pointer&quot;,
+            &quot;display&quot;: &quot;flex&quot;,
+            &quot;flex-directon&quot;: &quot;row&quot;,
+            &quot;justify-content&quot;: &quot;left&quot;,
+            &quot;align-items&quot;: &quot;center&quot;,
+            &quot;flex-wrap&quot;: &quot;wrap&quot;
+          },
+          &quot;children&quot;: [
+            {
+              &quot;elmType&quot;: &quot;span&quot;,
+              &quot;attributes&quot;: {
+                &quot;iconName&quot;: &quot;Blocked&quot;
+              },
+              &quot;style&quot;: {
+                &quot;padding&quot;: &quot;4px&quot;
+              }
+            },
+            {
+              &quot;elmType&quot;: &quot;span&quot;,
+              &quot;txtContent&quot;: &quot;Deny&quot;,
+              &quot;style&quot;: {
+                &quot;word-break&quot;: &quot;keep-all&quot;
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      &quot;elmType&quot;: &quot;div&quot;,
+      &quot;children&quot;: [
+        {
+          &quot;elmType&quot;: &quot;span&quot;,
+          &quot;txtContent&quot;: &quot;=&#x27;This item is &#x27; + toLowerCase([$ItemStatus])&quot;,
+          &quot;style&quot;: {
+            &quot;display&quot;: &quot;=if([$ItemStatus] == &#x27;Pending&#x27; ||[$ItemStatus] == &#x27;&#x27; , &#x27;none&#x27;,&#x27;inherit&#x27;)&quot;,
+            &quot;padding-left&quot;: &quot;5px&quot;,
+            &quot;word-break&quot;: &quot;keep-all&quot;
+          }
+        }
+      ]
+    }
+  ]
+}</pre></div></details><details class="json-item-detail"><summary>Action (Column JSON)</summary><div class="json-item"><pre>{
+  &quot;$schema&quot;: &quot;https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json&quot;,
+  &quot;elmType&quot;: &quot;div&quot;,
+  &quot;style&quot;: {
+    &quot;flex-directon&quot;: &quot;row&quot;,
+    &quot;justify-content&quot;: &quot;left&quot;,
+    &quot;align-items&quot;: &quot;center&quot;,
+    &quot;flex-wrap&quot;: &quot;nowrap&quot;
+  },
+  &quot;children&quot;: [
+    {
+      &quot;elmType&quot;: &quot;div&quot;,
+      &quot;style&quot;: {
+        &quot;display&quot;: &quot;=if([$ItemStatus] == &#x27;Pending&#x27; || [$ItemStatus] == &#x27;&#x27;, &#x27;inherit&#x27;,&#x27;none&#x27;)&quot;,
+        &quot;flex-directon&quot;: &quot;row&quot;,
+        &quot;justify-content&quot;: &quot;left&quot;,
+        &quot;align-items&quot;: &quot;center&quot;,
+        &quot;flex-wrap&quot;: &quot;wrap&quot;
+      },
+      &quot;children&quot;: [
+        {
+          &quot;elmType&quot;: &quot;button&quot;,
+          &quot;customRowAction&quot;: {
+            &quot;action&quot;: &quot;setValue&quot;,
+            &quot;actionInput&quot;: {
+              &quot;ItemStatus&quot;: &quot;Approved&quot;,
+              &quot;Approved&quot;: &quot;@now&quot;
+            }
+          },
+          &quot;attributes&quot;: {
+            &quot;class&quot;: &quot;ms-fontColor-green ms-fontColor-sharedGreenCyan10--hover&quot;
+          },
+          &quot;style&quot;: {
+            &quot;border&quot;: &quot;none&quot;,
+            &quot;background-color&quot;: &quot;transparent&quot;,
+            &quot;cursor&quot;: &quot;pointer&quot;,
+            &quot;display&quot;: &quot;flex&quot;,
+            &quot;flex-directon&quot;: &quot;row&quot;,
+            &quot;justify-content&quot;: &quot;left&quot;,
+            &quot;align-items&quot;: &quot;center&quot;,
+            &quot;flex-wrap&quot;: &quot;wrap&quot;
+          },
+          &quot;children&quot;: [
+            {
+              &quot;elmType&quot;: &quot;span&quot;,
+              &quot;attributes&quot;: {
+                &quot;iconName&quot;: &quot;SkypeCircleCheck&quot;
+              },
+              &quot;style&quot;: {
+                &quot;padding&quot;: &quot;4px&quot;
+              }
+            },
+            {
+              &quot;elmType&quot;: &quot;span&quot;,
+              &quot;txtContent&quot;: &quot;Approve&quot;,
+              &quot;style&quot;: {
+                &quot;word-break&quot;: &quot;keep-all&quot;
+              }
+            }
+          ]
+        },
+        {
+          &quot;elmType&quot;: &quot;button&quot;,
+          &quot;customRowAction&quot;: {
+            &quot;action&quot;: &quot;setValue&quot;,
+            &quot;actionInput&quot;: {
+              &quot;ItemStatus&quot;: &quot;Denied&quot;,
+              &quot;Approved&quot;: &quot;@now&quot;
+            }
+          },
+          &quot;attributes&quot;: {
+            &quot;class&quot;: &quot;ms-fontColor-redDark ms-fontColor-red--hover&quot;
+          },
+          &quot;style&quot;: {
+            &quot;border&quot;: &quot;none&quot;,
+            &quot;background-color&quot;: &quot;transparent&quot;,
+            &quot;cursor&quot;: &quot;pointer&quot;,
+            &quot;display&quot;: &quot;flex&quot;,
+            &quot;flex-directon&quot;: &quot;row&quot;,
+            &quot;justify-content&quot;: &quot;left&quot;,
+            &quot;align-items&quot;: &quot;center&quot;,
+            &quot;flex-wrap&quot;: &quot;wrap&quot;
+          },
+          &quot;children&quot;: [
+            {
+              &quot;elmType&quot;: &quot;span&quot;,
+              &quot;attributes&quot;: {
+                &quot;iconName&quot;: &quot;Blocked&quot;
+              },
+              &quot;style&quot;: {
+                &quot;padding&quot;: &quot;4px&quot;
+              }
+            },
+            {
+              &quot;elmType&quot;: &quot;span&quot;,
+              &quot;txtContent&quot;: &quot;Deny&quot;,
+              &quot;style&quot;: {
+                &quot;word-break&quot;: &quot;keep-all&quot;
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      &quot;elmType&quot;: &quot;div&quot;,
+      &quot;children&quot;: [
+        {
+          &quot;elmType&quot;: &quot;span&quot;,
+          &quot;txtContent&quot;: &quot;=&#x27;This item is &#x27; + toLowerCase([$ItemStatus])&quot;,
+          &quot;style&quot;: {
+            &quot;display&quot;: &quot;=if([$ItemStatus] == &#x27;Pending&#x27; ||[$ItemStatus] == &#x27;&#x27; , &#x27;none&#x27;,&#x27;inherit&#x27;)&quot;,
+            &quot;padding-left&quot;: &quot;5px&quot;,
+            &quot;word-break&quot;: &quot;keep-all&quot;
+          }
+        }
+      ]
+    }
+  ]
+}
+
+{
+  &quot;$schema&quot;: &quot;https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json&quot;,
+  &quot;elmType&quot;: &quot;div&quot;,
+  &quot;style&quot;: {
+    &quot;display&quot;: &quot;flex&quot;,
+    &quot;align-items&quot;: &quot;center&quot;,
+    &quot;justify-content&quot;: &quot;=if(Number([$ITCompleted]) == 0, &#x27;center&#x27;, &#x27;left&#x27;)&quot;
+  },
+  &quot;children&quot;: [
+    {
+      &quot;elmType&quot;: &quot;span&quot;,
+      &quot;txtContent&quot;: &quot;[$ITCompleted.displayValue]&quot;,
+      &quot;style&quot;: {
+        &quot;display&quot;: &quot;=if(Number([$ITCompleted]) == 0, &#x27;none&#x27;, &#x27;block&#x27;)&quot;,
+        &quot;color&quot;: &quot;green&quot;
+      }
+    },
+    {
+      &quot;elmType&quot;: &quot;button&quot;,
+      &quot;customRowAction&quot;: {
+        &quot;action&quot;: &quot;setValue&quot;,
+        &quot;actionInput&quot;: {
+          &quot;ITCompleted&quot;: &quot;@now&quot;,
+          &quot;ItemStatus&quot;: &quot;Done&quot;
+        }
+      },
+      &quot;attributes&quot;: {
+        &quot;class&quot;: &quot;ms-fontColor-themePrimary ms-fontColor-themeDarker--hover&quot;
+      },
+      &quot;style&quot;: {
+        &quot;border&quot;: &quot;none&quot;,
+        &quot;background-color&quot;: &quot;transparent&quot;,
+        &quot;cursor&quot;: &quot;pointer&quot;,
+        &quot;display&quot;: &quot;=if(Number([$ITCompleted]) == 0, &#x27;flex&#x27;, &#x27;none&#x27;)&quot;,
+        &quot;align-items&quot;: &quot;center&quot;,
+        &quot;justify-content&quot;: &quot;center&quot;
+      },
+      &quot;children&quot;: [
+        {
+          &quot;elmType&quot;: &quot;span&quot;,
+          &quot;attributes&quot;: {
+            &quot;iconName&quot;: &quot;CheckBox&quot;
+          }
+        }
+      ]
+    }
+  ]
+}
+
+</pre></div></details><details class="json-item-detail"><summary>Return Reason (Column JSON)</summary><div class="json-item"><pre>{
+  &quot;$schema&quot;: &quot;https://developer.microsoft.com/json-schemas/sp/column-formatting.schema.json&quot;,
+  &quot;elmType&quot;: &quot;div&quot;,
+  &quot;inlineEditField&quot;: &quot;@currentField&quot;,
+  &quot;txtContent&quot;: &quot;@currentField&quot;,
+  &quot;style&quot;: {
+    &quot;display&quot;: &quot;flex&quot;,
+    &quot;width&quot;: &quot;98%&quot;,
+    &quot;border&quot;: &quot;1px solid transparent&quot;,
+    &quot;--inline-editor-border-color&quot;: &quot;Red&quot;,
+    &quot;cursor&quot;: &quot;pointer&quot;,
+    &quot;margin-left&quot;: &quot;0px&quot;,
+    &quot;background-color&quot;: &quot;=if([$ItemStatus.displayValue] == &#x27;Denied&#x27;, &#x27;Pink&#x27;, &#x27;transparent&#x27;)&quot;
+  }
+}</pre></div></details><details class="json-item-detail"><summary>Status (Column JSON)</summary><div class="json-item"><pre>{
+  &quot;elmType&quot;: &quot;div&quot;,
+  &quot;style&quot;: {
+    &quot;flex-wrap&quot;: &quot;wrap&quot;,
+    &quot;display&quot;: &quot;flex&quot;
+  },
+  &quot;children&quot;: [
+    {
+      &quot;elmType&quot;: &quot;div&quot;,
+      &quot;style&quot;: {
+        &quot;box-sizing&quot;: &quot;border-box&quot;,
+        &quot;padding&quot;: &quot;4px 8px 5px 8px&quot;,
+        &quot;overflow&quot;: &quot;hidden&quot;,
+        &quot;text-overflow&quot;: &quot;ellipsis&quot;,
+        &quot;display&quot;: &quot;flex&quot;,
+        &quot;border-radius&quot;: &quot;16px&quot;,
+        &quot;height&quot;: &quot;24px&quot;,
+        &quot;align-items&quot;: &quot;center&quot;,
+        &quot;white-space&quot;: &quot;nowrap&quot;,
+        &quot;margin&quot;: &quot;4px 4px 4px 4px&quot;
+      },
+      &quot;attributes&quot;: {
+        &quot;class&quot;: {
+          &quot;operator&quot;: &quot;:&quot;,
+          &quot;operands&quot;: [
+            {
+              &quot;operator&quot;: &quot;==&quot;,
+              &quot;operands&quot;: [
+                &quot;[$ItemStatus]&quot;,
+                &quot;Pending&quot;
+              ]
+            },
+            &quot;sp-css-color-BlackText sp-field-bold&quot;,
+            {
+              &quot;operator&quot;: &quot;:&quot;,
+              &quot;operands&quot;: [
+                {
+                  &quot;operator&quot;: &quot;==&quot;,
+                  &quot;operands&quot;: [
+                    &quot;[$ItemStatus]&quot;,
+                    &quot;Approved&quot;
+                  ]
+                },
+                &quot;sp-css-backgroundColor-BgMintGreen sp-css-color-MintGreenFont&quot;,
+                {
+                  &quot;operator&quot;: &quot;:&quot;,
+                  &quot;operands&quot;: [
+                    {
+                      &quot;operator&quot;: &quot;==&quot;,
+                      &quot;operands&quot;: [
+                        &quot;[$ItemStatus]&quot;,
+                        &quot;Denied&quot;
+                      ]
+                    },
+                    &quot;sp-css-backgroundColor-BgPeach sp-css-borderColor-PeachFont sp-css-color-PeachFont&quot;,
+                    {
+                      &quot;operator&quot;: &quot;:&quot;,
+                      &quot;operands&quot;: [
+                        {
+                          &quot;operator&quot;: &quot;==&quot;,
+                          &quot;operands&quot;: [
+                            &quot;[$ItemStatus]&quot;,
+                            &quot;Done&quot;
+                          ]
+                        },
+                        &quot;sp-css-color-GrayText sp-field-strikeThrough&quot;,
+                        &quot;sp-css-color-BlackText&quot;
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      &quot;children&quot;: [
+        {
+          &quot;elmType&quot;: &quot;span&quot;,
+          &quot;style&quot;: {
+            &quot;overflow&quot;: &quot;hidden&quot;,
+            &quot;text-overflow&quot;: &quot;ellipsis&quot;,
+            &quot;padding&quot;: &quot;0 3px&quot;
+          },
+          &quot;txtContent&quot;: &quot;[$ItemStatus]&quot;,
+          &quot;attributes&quot;: {
+            &quot;class&quot;: {
+              &quot;operator&quot;: &quot;:&quot;,
+              &quot;operands&quot;: [
+                {
+                  &quot;operator&quot;: &quot;==&quot;,
+                  &quot;operands&quot;: [
+                    &quot;[$ItemStatus]&quot;,
+                    &quot;Pending&quot;
+                  ]
+                },
+                &quot;sp-css-color-BlackText sp-field-bold&quot;,
+                {
+                  &quot;operator&quot;: &quot;:&quot;,
+                  &quot;operands&quot;: [
+                    {
+                      &quot;operator&quot;: &quot;==&quot;,
+                      &quot;operands&quot;: [
+                        &quot;[$ItemStatus]&quot;,
+                        &quot;Approved&quot;
+                      ]
+                    },
+                    &quot;sp-css-color-MintGreenFont&quot;,
+                    {
+                      &quot;operator&quot;: &quot;:&quot;,
+                      &quot;operands&quot;: [
+                        {
+                          &quot;operator&quot;: &quot;==&quot;,
+                          &quot;operands&quot;: [
+                            &quot;[$ItemStatus]&quot;,
+                            &quot;Denied&quot;
+                          ]
+                        },
+                        &quot;sp-css-color-PeachFont&quot;,
+                        {
+                          &quot;operator&quot;: &quot;:&quot;,
+                          &quot;operands&quot;: [
+                            {
+                              &quot;operator&quot;: &quot;==&quot;,
+                              &quot;operands&quot;: [
+                                &quot;[$ItemStatus]&quot;,
+                                &quot;Done&quot;
+                              ]
+                            },
+                            &quot;sp-css-color-GrayText sp-field-strikeThrough&quot;,
+                            &quot;sp-css-color-BlackText&quot;
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  &quot;templateId&quot;: &quot;BgColorChoicePill&quot;
+}</pre></div></details></details></td><td></td><td></td><td>Records individual access items requested within an access request.</td></tr><tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">ARHistory</a></td><td></td><td></td><td>Records access request actions and status history.</td></tr><tr class="group-row group-header"><td colspan="4">NITRO FORMS</td></tr><tr><td><a href="Notice.html?from=sharepoint" target="_blank">📝 Access Requests Form</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td><span class="trigger-line">📝 NITRO Form</span></td><td>Captures and updates access requests for approval and fulfillment.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">🔗 Access Points Reference Map</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td><span class="trigger-line">🔗 Link on 📝 Access Requests Form</span></td><td>Opens Access Points Reference Map.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" target="_blank">🔗 IT Approval view</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td><span class="trigger-line">🔗 Link on 📝 Access Requests Form</span></td><td>Opens IT Approval view.</td></tr><tr class="component-child-row"><td>🔘 IT Complete button</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td><span class="trigger-line">🔘 Submit, Custom Action</span></td><td>Updates Status to Completed.</td></tr><tr class="config-child-row"><td><details class="config-detail"><summary>🎨 Inline CSS</summary><pre>#row_AccessPoints #ccs_control_AccessPoints &gt; div &gt; label {
+    opacity: 0.6; /* Dim unchecked labels by default */
+    font-size: 12px;
+    transition: opacity 0.2s, font-weight 0.2s;
+}
+
+/* Highlight checked labels */
+#row_AccessPoints #ccs_control_AccessPoints &gt; div &gt; input[type=&quot;checkbox&quot;]:checked + label {
+    opacity: 1;
+    font-weight: bold;
+}
+
+/* Dim Read Only field */
+#span_ccs_control_DepartmentHead {
+    opacity: 0.4; 
+    font-size: 12px;
+}
+
+ </pre></details></td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td></td><td></td></tr><tr class="group-row group-header"><td colspan="4">NITRO WORKFLOWS</td></tr><tr><td>Access Point Updated</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Request Details</a></td><td><span class="trigger-line">👤 User/manual</span></td><td>Process doors called from director</td></tr><tr><td>Director for Modified</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Request Details</a></td><td><span class="trigger-line">✏️ Item modified</span><span class="trigger-line">🎯 Status = &quot;afterchange:[[any]]&quot;</span></td><td>where to go next avoiding multiple executions</td></tr><tr><td>IT Notification</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td><span class="trigger-line">⏰ Daily at 09:00</span><span class="trigger-line">👁️ Source View: <a href="Notice.html?from=sharepoint" target="_blank">IT</a></span><span class="trigger-line">🎯 (IT Notice Sent != &quot;Yes&quot;) AND (Status = &quot;IT&quot; OR Status = &quot;Pending&quot;)</span></td><td>Hourly</td></tr><tr><td>New Access Request</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td><span class="trigger-line">🆕 Item created</span><span class="trigger-line">🎯 WF Ran = &quot;No&quot;</span></td><td>Create detail records and notify Multiple Approvers RECREATED because trigger is wrong</td></tr><tr><td>Requestor Notification</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td><span class="trigger-line">⏰ Hourly</span><span class="trigger-line">👁️ Source View: <a href="Notice.html?from=sharepoint" target="_blank">User Notice needed</a></span><span class="trigger-line">🎯 Status = &quot;IT&quot; AND Req Appr Notice Sent != &quot;Yes&quot;</span></td><td>Hourly</td></tr><tr><td>Send Approval Reminder</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Request Details</a></td><td><span class="trigger-line">⏰ Daily at 15:00</span><span class="trigger-line">👁️ Source View: <a href="Notice.html?from=sharepoint" target="_blank">All Open</a></span></td><td>Supports the access request process through send approval reminder actions.</td></tr><tr><td>Status change logging</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Request Details</a></td><td><span class="trigger-line">👤 User/manual</span><span class="trigger-line">👁️ Source View: <a href="Notice.html?from=sharepoint" target="_blank">IT</a></span></td><td>Notices are handled separately</td></tr><tr><td>Test Email</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td><span class="trigger-line">👤 User/manual</span></td><td>Supports the access request process through test email actions.</td></tr><tr class="group-row group-header"><td colspan="4">CUSTOM ACTIONS</td></tr><tr><td>Call Notices</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td>🖱️ List View</td><td>Notifies Requestor and IT of pending actions</td></tr><tr><td>Complete</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td>🖱️ List View | 👥 Multiple</td><td>Just sets status</td></tr><tr><td>Resubmit</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td>🖱️ List View<span class="trigger-line">🎯 Status = &quot;Returned&quot;</span></td><td>Supports the process with the resubmit action.</td></tr><tr><td>Test Workflow</td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td>🖱️ List View</td><td>Supports the process with the test workflow action.</td></tr><tr class="group-row group-header"><td colspan="4">TEMPLATES, FILES, AND OTHER RESOURCES</td></tr><tr><td><a href="Notice.html?from=sharepoint" target="_blank">Secured doors.pdf</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Access Requests</a></td><td><span class="trigger-line">🔗 Access Points Reference Map</span></td><td>Provides a visual reference for secured access locations.</td></tr></tbody></table>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="process-flow-image"><details open><summary>Process Flow</summary><div class="indent-22"><figure class="process-flow-figure" style="margin:12px 0 18px;max-width:100%"><a href="Images/Access_Requests_Process_Flow.png" target="_blank" rel="noopener noreferrer"><img src="Images/Access_Requests_Process_Flow.png" alt="Access Requests process flow showing evidenced process branches, artifact owners, and email sends" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;box-sizing:border-box"></a></figure></div></details></section>
+<section class="section" id="list-relationships">
+    <details>
+      <summary>List Relationships</summary>
+      <!--
+      SECTION SCHEMA: LIST RELATIONSHIPS
+      - List Relationships rendering rules live in references/html-generation-rules.md. Relationship/cardinality interpretation lives in references/interpretation-rules.md.
+      -->
+      <div class="indent-22"><div class="mermaid">
+erDiagram
+  "Access Requests" ||--o{ "Access Request Details" : "RequestID"
+  "Access Requests" ||--o{ "ARHistory" : "RequestID"
+        </div><p>The source proves two primary lookup columns. <strong>Access Request Details.RequestID</strong> and <strong>ARHistory.RequestID</strong> each reference <strong>Access Requests.ID</strong>; their projected title fields remain attributes of those lookups and do not create extra edges.</p></div>
+    </details>
+  </section>
+<section class="section" id="legacy-flow"><details><summary>Legacy Flow</summary><div class="indent-22 legacy-flow-card" style="margin-top:10px;padding:8px 14px;border:1px solid #d0d7de;border-radius:8px;background:#fff"><section class="section" id="how-the-process-works">
+    <details>
+      <summary>Walkthrough</summary>
+      <div class="indent-22 text-black">
+        <div class="diagram-legend walkthrough-legend"><div class="legend-grid">
+          <div class="legend-item"><span class="walkthrough-artifact nitro-form">NITRO Form</span></div>
+          <div class="legend-item"><span class="walkthrough-artifact wf">Workflow</span></div>
+          <div class="legend-item"><span class="walkthrough-artifact ca">Custom Action</span></div>
+        </div></div>
+        <div class="walkthrough-phases">
+        <details class="walkthrough-phase"><summary>Submit the request</summary><div>
+          <p>The requestor opens <strong class="walkthrough-artifact nitro-form">Access Requests Form</strong>, identifies the person needing access, enters the reason, selects only the new Access Points needed, and chooses Permanent or Temporary duration. Temporary requests display Start Date and End Date. Form Event Actions default Requestor when blank, initialize the temporary dates, and prevent End Date from preceding Start Date.</p>
+          <p>The <a href="Notice.html?from=sharepoint" target="_blank">Access Points Reference Map</a> opens <strong>Secured doors.pdf</strong>. History displays point status and approval activity. The restricted Admin tab exposes workflow counters and control values for IT support.</p>
+          <p><strong>Form buttons:</strong> <strong class="walkthrough-artifact nitro-form walkthrough-button">Save</strong> stores the request and starts item-created processing. <strong class="walkthrough-artifact nitro-form walkthrough-button">IT Complete button</strong> records completion after IT finishes the approved work. <strong class="walkthrough-artifact nitro-form walkthrough-button">Call Notices</strong> runs the <strong class="walkthrough-artifact ca">Call Notices</strong> Custom Action.</p>
+        </div></details>
+        <details class="walkthrough-phase"><summary>Create and route access-point work</summary><div>
+          <p>When an Access Requests item is created with <strong>WF Ran = &quot;No&quot;</strong>, <strong class="walkthrough-artifact wf">New Access Request</strong> loops through the selected Access Points, resolves each configured approver, creates one Access Request Details item per point, sends the approver notices, writes ARHistory, and updates the parent only after the loop finishes.</p>
+        </div></details>
+        <details class="walkthrough-phase"><summary>Record approval decisions</summary><div>
+          <p>Each approver uses the Action column in the <a href="Notice.html?from=sharepoint" target="_blank">Approval view</a> to approve or deny the assigned point. The column formatter sets ItemStatus and the approval timestamp. When the detail item changes, <strong class="walkthrough-artifact wf">Director for Modified</strong> routes the status change to the configured outcome processing, including <strong class="walkthrough-artifact wf">Access Point Updated</strong>.</p>
+          <p>A denied or returned point sends the requestor its recorded reason while the remaining access points continue independently. When the parent request is Returned, <strong class="walkthrough-artifact ca">Resubmit</strong> sets Status to <strong>Approver</strong> and adds an ARHistory entry. Its source action label says “Set status to Dept Head,” which does not match the configured value.</p>
+        </div></details>
+        <details class="walkthrough-phase"><summary>Fulfill approved access</summary><div>
+          <p>After all selected access points are approved or denied, IT configures only the approved access in Velocity. IT marks IT Completed in the <a href="Notice.html?from=sharepoint" target="_blank">IT view</a> or uses the <strong class="walkthrough-artifact nitro-form walkthrough-button">IT Complete button</strong>. Completion processing updates request and detail state, writes ARHistory, and sends the configured completion notice.</p>
+        </div></details>
+        <details class="walkthrough-phase"><summary>Run notices and maintain history</summary><div>
+          <p>When invoked, <strong class="walkthrough-artifact ca">Call Notices</strong> runs <strong class="walkthrough-artifact wf">IT Notification</strong> and <strong class="walkthrough-artifact wf">Requestor Notification</strong>; each workflow retains its configured view and status filters. <strong class="walkthrough-artifact wf">Send Approval Reminder</strong> runs daily at 15:00 against All Open. Status and notification activity is written to ARHistory.</p>
+          <p>Source evidence retains an unresolved run-context conflict for <strong class="walkthrough-artifact wf">Status change logging</strong>: it is labeled manual but also contains monthly schedule metadata.</p>
+        </div></details>
+        </div>
+      </div>
+    </details>
+  </section><section class="section" id="overall-process-flow">
+    <details>
+      <summary>Overall Process Flow</summary>
+      <div class="indent-22"><div class="mermaid">
+flowchart TD
+  A["📝 Submit access request"] --> B["💾 Create and route point details"]
+  B --> C["👤 Decide each access point"]
+  C --> D["🚦 Wait for all decisions"]
+  D --> E["👤 Configure approved access"]
+  E --> F["💾 Record completion and history"]
+  F --> G["📫 Send configured notices"]
+  classDef step stroke:#64748b,fill:#ffffff,color:#111827
+  class A,B,C,D,E,F,G step
+        </div><ol>
+          <li>The requestor selects access points, duration, and temporary dates when applicable.</li>
+          <li>NITRO creates one detail item for each point and routes it to the configured approver.</li>
+          <li>Approvers decide their assigned points independently.</li>
+          <li>The request remains in decision processing until every selected point is resolved.</li>
+          <li>IT configures the approved access in Velocity.</li>
+          <li>Completion processing updates the request and detail state and records history.</li>
+          <li>The configured notice and reminder workflows contact the appropriate participants.</li>
+        </ol></div>
+    </details>
+  </section><section class="section" id="action-details">
+    <details>
+      <summary>Action Details</summary>
+      <div class="indent-22">
+        <div class="diagram-legend"><div class="legend-grid">
+          <div class="legend-item"><span class="swatch form"></span>NITRO Form</div>
+          <div class="legend-item"><span class="swatch wf" style="border-color:#198754;"></span>Workflow</div>
+          <div class="legend-item"><span class="swatch ca"></span>Custom Action</div>
+          <div class="legend-item"><span class="swatch list"></span>Primary list</div>
+          <div class="legend-item"><span class="swatch sublist"></span>Supporting list</div>
+        </div></div>
+        <h3>Request and decision processing</h3>
+        <div class="mermaid">
+flowchart TB
+  F1["📝 Access Requests Form"] --> L1[("Access Requests")]
+  L1 -->|"item created"| W1["New Access Request"]
+  W1 -->|"read point approver"| L2[("Access Points")]
+  W1 -->|"create point detail"| L3[("Access Request Details")]
+  W1 --> N1["📫 Notify approver"]
+  L3 -->|"item modified"| W2["Director for Modified"]
+  W2 --> W3["Access Point Updated"]
+  W3 --> N2["📫 Send outcome notice"]
+  W1 --> L4[("ARHistory")]
+  W3 --> L4
+  classDef form stroke:#f59e0b,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef wf stroke:#198754,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef event stroke:#64748b,stroke-width:2px,fill:#ffffff,color:#111827
+  classDef list stroke:#64748b,stroke-width:2px,fill:#f1f5f9,color:#111827
+  classDef sublist stroke:#94a3b8,stroke-width:2px,stroke-dasharray:4 4,fill:#f8fafc,color:#111827
+  class F1 form
+  class W1,W2,W3 wf
+  class N1,N2 event
+  class L1 list
+  class L2,L3,L4 sublist
+        </div>
+        <h3>Notices and completion controls</h3>
+        <div class="mermaid">
+flowchart TB
+  C1["Call Notices"] --> W4["IT Notification"]
+  C1 --> W5["Requestor Notification"]
+  W4 -->|"filtered parent requests"| L1[("Access Requests")]
+  W5 -->|"filtered parent requests"| L1
+  W6["Send Approval Reminder"] -->|"open detail items"| L3[("Access Request Details")]
+  W4 --> N1["📫 Notify IT"]
+  W5 --> N2["📫 Notify requestor"]
+  W6 --> N3["📫 Remind approver"]
+  C2["Complete"] -->|"set Completed"| L1
+  C3["Resubmit"] -->|"set Approver"| L1
+  W4 --> L4[("ARHistory")]
+  W5 --> L4
+  W6 --> L4
+  C2 --> L4
+  C3 --> L4
+  classDef wf stroke:#198754,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef ca stroke:#dc2626,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef event stroke:#64748b,stroke-width:2px,fill:#ffffff,color:#111827
+  classDef list stroke:#64748b,stroke-width:2px,fill:#f1f5f9,color:#111827
+  classDef sublist stroke:#94a3b8,stroke-width:2px,stroke-dasharray:4 4,fill:#f8fafc,color:#111827
+  class W4,W5,W6 wf
+  class C1,C2,C3 ca
+  class N1,N2,N3 event
+  class L1 list
+  class L3,L4 sublist
+        </div>
+      </div>
+    </details>
+  </section><section class="section" id="internal-flow-routing-and-details">
+    <details>
+      <summary>Internal Flow</summary>
+      <div class="indent-22 text-black">
+        <details><summary>👤 📝 Capture the request</summary><div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+          <li>The requestor identifies the person needing access, explains the reason, chooses Permanent or Temporary duration, and selects only the new Access Points needed.</li>
+          <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> The form defaults Requestor when blank, reveals temporary-date fields only for Temporary requests, initializes Start Date and End Date, prevents End Date from preceding Start Date, and saves the parent Access Requests item.</li>
+          <li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> The Admin tab exposes workflow counters and control fields and is restricted to IT.</li>
+        </ul></div></div></details>
+        <details><summary>🆕 💾 Build access-point work</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+          <li>New Access Request starts when an Access Requests item is created with <strong>WF Ran = &quot;No&quot;</strong>.</li>
+          <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> The workflow loops through the selected points, reads each approver from Access Points, creates one Access Request Details item per point, sends approver notices, writes ARHistory, and updates the parent after the loop.</li>
+          <li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> The source-authored workflow description says its trigger is wrong, and the current definition retains debug and manual-only branches.</li>
+        </ul></div></div></details>
+        <details><summary>👤 🚦 Process point decisions</summary><div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+          <li>Each approver clicks Approve or Deny in the Action column of the <a href="Notice.html?from=sharepoint" target="_blank">Approval view</a>.</li>
+          <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> The formatter sets ItemStatus and the approval timestamp. Director for Modified and Access Point Updated route the outcome, update parent and detail state, write ARHistory, and send the configured outcome notice.</li>
+          <li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> Director for Modified contains invoked-workflow actions whose target identity is incomplete in the extracted data.</li>
+        </ul></div></div></details>
+        <details><summary>🔘 Return a request to approval</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+          <li>When the parent Status is Returned, Resubmit updates the request and writes an ARHistory entry.</li>
+          <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> The configured field mapping sets Status to <strong>Approver</strong>.</li>
+          <li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> The source action is named “Set status to Dept Head,” but its mapped value is Approver.</li>
+        </ul></div></div></details>
+        <details><summary>👤 💾 Fulfill approved access</summary><div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+          <li>After every selected point is approved or denied, the request advances to IT for fulfillment.</li>
+          <li class="dp-meta dp-meta-it"><span class="dp-label">IT Action:</span> Configure only approved access in Velocity, then mark IT Completed in the <a href="Notice.html?from=sharepoint" target="_blank">IT view</a> or use the IT Complete button.</li>
+          <li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Completion processing updates the detail and parent state, writes ARHistory, and sends the configured completion notice.</li>
+        </ul></div></div></details>
+        <details><summary>⏰ 📫 Send notices and reminders</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+          <li>IT Notification runs daily at 09:00 against the IT view and its status filter. Requestor Notification runs hourly against User Notice needed and its status filter.</li>
+          <li>Send Approval Reminder runs daily at 15:00 against All Open. Call Notices invokes the IT and requestor notification workflows without bypassing their configured filters.</li>
+          <li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> Status change logging is labeled User/manual but also retains a monthly day-1 09:00 schedule and the IT source view.</li>
+        </ul></div></div></details>
+      </div>
+    </details>
+  </section></div></details></section>
+
+    <section class="section" id="unique-notes-prerequisites">
+    <details>
+      <summary>Notes</summary>
+      <div class="indent-22"><ul>
+        <li><a href="Notice.html?from=sharepoint" target="_blank">Access Points Reference Map</a> opens <strong>Secured doors.pdf</strong>, the secured-location reference used while selecting points.</li>
+        <li>NITRO Form Event Actions control the temporary-date visibility, defaults, and minimum End Date. Inline CSS dims unselected Access Points and the read-only Department Head field.</li>
+        <li>The form's Inline JavaScript writes placeholder text; it does not implement the temporary-date behavior.</li>
+        <li>Access Request Details and ARHistory correlate to the parent Access Requests item through the RequestID lookup.</li>
+        <li>A denied or returned point can notify the requestor while other point decisions continue independently.</li>
+      </ul></div>
+    </details>
+  </section>
+
+    <section class="section" id="faq-common-issues">
+    <details>
+      <summary>FAQ</summary>
+      <div class="indent-22 text-black"><div class="faq-list">
+        <details class="faq-item"><summary>What should IT check when a submission creates no detail items?</summary><div>Confirm the parent item was created with <strong>WF Ran = &quot;No&quot;</strong>, then check New Access Request for approver resolution, Access Request Details creation, ARHistory creation, and the approver notice. The source still warns that this workflow's trigger should be reviewed.</div></details>
+        <details class="faq-item"><summary>How are temporary dates handled?</summary><div>When Duration is Temporary, Form Event Actions show the date fields, default Start Date to today when blank, initialize End Date from Start Date, and prevent an earlier End Date. Check those Form Event Actions—not the placeholder Inline JavaScript—if the behavior stops working.</div></details>
+        <details class="faq-item"><summary>How does an approver record a decision?</summary><div>Use the Approve or Deny control in the Action column of the <a href="Notice.html?from=sharepoint" target="_blank">Approval view</a>. The formatter updates ItemStatus and the approval timestamp; the modified-item workflow then routes the result.</div></details>
+        <details class="faq-item"><summary>When is IT expected to configure Velocity?</summary><div>After all selected access points are resolved, IT configures only approved access in Velocity and then marks IT Completed in the <a href="Notice.html?from=sharepoint" target="_blank">IT view</a> or uses the IT Complete button.</div></details>
+        <details class="faq-item"><summary>How is a returned request resubmitted?</summary><div>When the parent Status is Returned, run Resubmit. The Custom Action's configured mapping sets Status to <strong>Approver</strong> and adds an ARHistory record. Its action label still says “Set status to Dept Head,” so verify the intended destination before changing this configuration.</div></details>
+        <details class="faq-item"><summary>Which conditions control notices and reminders?</summary><div>IT Notification and Requestor Notification apply their configured views and status filters. Send Approval Reminder runs daily at 15:00 against All Open. Call Notices invokes the two notice workflows but does not bypass their filters.</div></details>
+        <details class="faq-item"><summary>Why can IT receive duplicate notifications?</summary><div>The IT Notification email template warns that a known NITRO workflow quirk can send multiple messages for one request. Correlate the parent request and detail items before performing duplicate work.</div></details>
+        <details class="faq-item"><summary>Why is Status change logging's run context uncertain?</summary><div>The workflow is labeled User/manual while the same record contains an EveryMonth day-1 09:00 schedule and an IT source view. The current evidence cannot establish which context is intended.</div></details>
+      </div></div>
+    </details>
+  </section>
+
+    <section class="section" id="issues-needs-review"><details><summary style="color:#800000;">Issues</summary>
+      <div class="indent-22"><h3>Documentation Issues</h3><ul>
+        <li><strong>Unresolved invoked identity:</strong> Director for Modified contains Invoke Workflow actions whose extracted target identity is incomplete; one source target name is absent from the exported workflow collection.</li>
+      </ul>
+        <h3>Process Issues</h3><ul>
+        <li><strong>New Access Request trigger:</strong> The source-authored description says the workflow was recreated because its trigger is wrong. Review the startup behavior against the intended design.</li>
+        <li><strong>Status change logging context:</strong> The workflow is configured as User/manual but also retains an EveryMonth day-1 09:00 schedule and an IT source view.</li>
+        <li><strong>Resubmit status mismatch:</strong> The action is labeled “Set status to Dept Head,” but its configured field mapping sets Status to <strong>Approver</strong>.</li>
+        <li><strong>Missing workflow target:</strong> Director for Modified references Log AP change, which is absent from the exported workflow collection; Test Workflow also calls the absent Process Access Request Mult Appr workflow.</li>
+        <li><strong>Production test/debug artifacts:</strong> Current workflow evidence retains Debug, Testing, manual-only, person-specific Test Email, and related test controls.</li>
+        <li><strong>Placeholder Form script:</strong> The current Inline JavaScript writes “This is where the javascript can be found” into the page and appears to be a diagnostic remnant.</li>
+        <li><strong>Duplicate IT notices:</strong> The IT notification template warns that a known NITRO workflow quirk can send multiple emails for one request.</li>
+        <li><strong>Completion recipient ambiguity:</strong> Requestor Notification contains an action named Notify user - Complete whose configured recipient is the ITemail variable.</li>
+        <li><strong>Formatter typo:</strong> Access Request Details Action formatting contains <code>flex-directon</code> in three locations, so SharePoint may ignore the intended CSS property.</li>
+      </ul></div>
+    </details>
+  </section>
+
+</main>
+<!-- Footer date format is mm-dd-yyyy. Remove only terminal duplicate-download suffixes such as (1) immediately before .zip or .html. -->
+<footer>
+  <div>09-17-2026 | Generated with Skill DocGen v7.3.8</div>
+  <div>Access_Requests_Process_Documentation_v7.3.8</div>
+</footer>
+
+<script>
+/* v7.3.8 canonical support controls */
+(function () {
+  var header = document.querySelector('header[data-documentation-location]');
+  var troubleshoot = document.getElementById('troubleshoot-button');
+  var troubleshootModal = document.getElementById('troubleshootModal');
+  var nitroLink = document.getElementById('openNitroContacts');
+  var nitroModal = document.getElementById('nitroContactsModal');
+  var launch = document.getElementById('troubleshoot-chat-link');
+  function show(modal, closeButton) {
+    if (!modal) return;
+    modal.classList.add('is-open');
+    if (closeButton) closeButton.focus();
+  }
+  function hide(modal, openButton) {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    if (openButton) openButton.focus();
+  }
+  if (troubleshoot) troubleshoot.addEventListener('click', function () {
+    var location = header ? header.getAttribute('data-documentation-location') : '';
+    var processName = header ? header.getAttribute('data-process-name') : 'Access Requests';
+    var prompt = 'Use the workflow-process-troubleshooter skill to troubleshoot the ' + processName + ' process. Published Process Documentation location: ' + location + ' Problem: Attach the relevant process files, screenshots, and runtime evidence. [describe expected behavior, actual behavior, affected item or URL, and when it occurred.]';
+    if (launch) launch.href = 'https://chatgpt.com/?q=' + encodeURIComponent(prompt);
+    show(troubleshootModal, document.getElementById('closeTroubleshoot'));
+  });
+  if (nitroLink) nitroLink.addEventListener('click', function () { show(nitroModal, document.getElementById('closeNitroContacts')); });
+  var closeTroubleshoot = document.getElementById('closeTroubleshoot');
+  var cancelTroubleshoot = document.getElementById('troubleshoot-cancel');
+  var closeNitro = document.getElementById('closeNitroContacts');
+  if (closeTroubleshoot) closeTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (cancelTroubleshoot) cancelTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (closeNitro) closeNitro.addEventListener('click', function () { hide(nitroModal, nitroLink); });
+  [troubleshootModal, nitroModal].forEach(function (modal) {
+    if (modal) modal.addEventListener('click', function (event) {
+      if (event.target === modal) hide(modal, modal === troubleshootModal ? troubleshoot : nitroLink);
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    hide(troubleshootModal, troubleshoot);
+    hide(nitroModal, nitroLink);
+  });
+})();
+</script>
+
+</body>
+</html>

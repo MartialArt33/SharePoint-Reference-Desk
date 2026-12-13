@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!--
+PROCESS DOCUMENT VERSION HISTORY
+v7.3.8 - 09-17-2026 - Corrected SRD header links and aligned the process-output version with DocGen v7.3.8.
+v7.3.5 - 09-08-2026 - Full Existing Process source-first refresh; preserved Index byte-for-byte; applied the v7.3.5 canonical header/support bundle and synchronized final artifacts.
+v7.3.0 - 09/01/2026 - Narrative Refresh from current source and human narrative; refreshed Process Summary, Walkthrough, Overall Process Flow, Action Details, Internal Flow, Notes, FAQ, and supported Issues; applied v7.3.0 header/support controls.
+v7.2.9 - 08/24/2026 - Refreshed Process Summary, Walkthrough, Overall Process Flow, Action Details, Internal Flow, Notes, FAQ, and supported Issues.
+v7.1.2 - 08/19/2026 - Renamed section title "Process Inventory Reference" to "Index".
+v7.1.1 - 08/14/2026 - Freshly synthesized all normal documentation sections from current authoritative evidence.
+-->
+<!-- Generated from IT_Orders_and_Assets_extracted_data_v7.3.5.zip using current source evidence, the selected process overlay, and the selected process narrative. -->
+<title>IT Orders and Assets Process Documentation v7.3.8</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
+:root {
+  --blue: #0d6efd;
+  --bg: #f4f7f9;
+  --text: #1a1a1a;
+  --muted: #666;
+  --link: var(--blue);
+  --border: #d0d7de;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+li { margin: 4px 0; }
+
+header,
+footer {
+  background: var(--blue);
+  color: #fff;
+}
+
+header {
+  padding: 8px 16px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+header .subtitle {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 12px auto 24px;
+  padding: 0 16px;
+}
+
+footer {
+  padding: 10px 20px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.section {
+  margin: 18px 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.section > h2 {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 4px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 12px;
+  font-size: 13px;
+  margin: 0;
+  color: var(--text);
+}
+
+.label {
+  font-weight: 600;
+  color: #000;
+}
+
+details { margin-top: 6px; }
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+  user-select: none;
+  list-style: none;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▶ "; font-size: 11px; }
+details[open] > summary::before { content: "▼ "; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  margin-left: 0;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+th {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.group-row td {
+  padding: 3px 8px;
+  line-height: 1.1;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.group-header td {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.group-header td a { color: #ffffff; }
+
+.indent-22 { margin-left: 22px; }
+.indent-22 ul,
+.indent-22 ol { margin-left: 0; }
+.indent-22 table { margin-left: 0; }
+.text-black { color: #000; }
+
+.small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #000;
+}
+
+.dp-sep {
+  margin: 0 6px;
+  color: var(--muted);
+}
+
+.entry-point-scheduled {
+  display: inline-block;
+  margin: 1px 4px 1px 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.entry-point-scheduled a {
+  color: #ffffff;
+}
+
+.entry-point-scheduled--nitro {
+  background: #F59E0B;
+}
+
+.entry-point-scheduled--pa {
+  background: #2563EB;
+}
+
+.dp-action {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-left: 5px solid rgba(13,110,253,0.35);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.dp-action--person { border-left-color: #0d6efd; }
+.dp-action--system { border-left-color: #198754; }
+
+.dp-col {
+  display: inline-block;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+a.internal-link {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(13, 110, 253, 0.45);
+}
+a.internal-link:hover { text-decoration: underline; }
+
+.faq-list { display: grid; gap: 8px; }
+.faq-item { border: 1px solid var(--border); border-radius: 8px; background: #ffffff; }
+.faq-item > summary { font-size: 14px; padding: 10px 12px; }
+.faq-item > div { padding: 0 12px 12px 12px; }
+
+ul.dp-steps {
+  margin: 0;
+  padding-left: 18px;
+}
+
+ul.dp-steps > li { margin: 6px 0; }
+
+ul.dp-steps ul.dp-choices {
+  margin-top: 4px;
+  padding-left: 18px;
+}
+
+ul.dp-steps ul.dp-choices > li { margin: 3px 0; }
+
+.dp-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dp-meta-sys,
+.dp-meta-it,
+.dp-meta-gotcha {
+  display: block;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  list-style: none;
+  font-style: normal;
+}
+
+.dp-meta-sys {
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+}
+.dp-meta-it {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+}
+.dp-meta-gotcha {
+  color: #aa4a4a;
+  background: #ffe8e6;
+  border: 1px solid #f2a7a0;
+}
+
+.dp-label {
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.mermaid { margin-top: 8px; }
+.mermaid svg { max-width: 100%; height: auto; background: #ffffff; }
+.mermaid .edgeLabel { font-size: 11px; font-weight: 400; }
+.mermaid .edgeLabel rect { fill: #ffffff; }
+
+#issues-needs-review > details > summary,
+#issues-needs-review > details > summary::before {
+  color: #800000;
+}
+
+.link-caveat {
+  margin-left: 0.35em;
+  color: #6b7280;
+  font-size: 0.78em;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9px;
+  height: 12px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge-nitro { background: #F59E0B; }
+.badge-powerautomate { background: #2563EB; }
+
+.diagram-legend { margin: 0 0 10px 0; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; background: #ffffff; display: inline-block; max-width: 100%; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+.diagram-legend-title { display: none; }
+.legend-grid { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; }
+.legend-item { display: flex; align-items: center; gap: 4px; min-height: 14px; font-size: 10px; line-height: 1.15; white-space: nowrap; }
+.swatch { display: inline-block; width: 17px; height: 9px; border-radius: 3px; border: 2px solid #64748b; background: #fff; }
+.swatch.form { border-color: #f59e0b; background: #fef3c7; }
+.swatch.wf { border-color: #198754; background: #fef3c7; }
+.swatch.ca { border-color: #dc2626; background: #fef3c7; }
+.swatch.pa { border-color: #2563eb; background: #eef6ff; }
+.swatch.app { border-color: #742774; background: #f6eaf6; }
+.swatch.list { border-width: 1px; border-color: #64748b; background: #f1f5f9; border-radius: 5px; }
+.swatch.sublist { border-width: 1px; border-style: dashed; border-color: #94a3b8; background: #f8fafc; border-radius: 5px; }
+#process-components tr.component-child-row > td:first-child { padding-left: 28px; font-size: 11px; }
+/* Form-associated button and link rows use the doubled first-level indent and no hierarchy arrow. */
+.config-child-row td:first-child { padding-left: 28px; font-size: 12px; }
+.config-child-row td:first-child::before { content: none; }
+.config-child-row .config-detail { margin-left: 0; }
+#process-components table,
+#process-components th,
+#process-components td,
+#process-components a {
+  font-size: 11px;
+}
+
+#process-components > details > summary {
+  font-size: 15px;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3),
+#process-components .list-detail-group,
+#process-components .list-detail-group summary,
+#process-components .view-line,
+#process-components .json-item-detail,
+#process-components .json-item-detail summary,
+#process-components .json-item,
+#process-components .json-item pre,
+#process-components .config-detail,
+#process-components .config-detail summary,
+#process-components .config-detail pre {
+  font-size: 10px;
+}
+
+.list-name-cell > .list-detail-group {
+  margin: 2px 0 0 28px;
+  padding: 0;
+  border: 0;
+  font-size: 10px;
+  line-height: 1.25;
+}
+.list-name-cell > .list-detail-group > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+  border: 0;
+}
+.list-name-cell > .list-detail-group > summary::before,
+.list-name-cell .json-item-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+  font-size: 8px;
+}
+.list-name-cell > .list-detail-group[open] > summary::before,
+.list-name-cell .json-item-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+.view-line, .json-item-detail { margin: 2px 0 2px 18px; }
+.json-item-detail > summary {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+}
+.json-item { margin: 0; }
+.json-item-label { font-weight: 600; color: var(--blue); }
+.json-item pre { margin: 3px 0 5px 0; }
+.trigger-line {
+  display: block;
+  margin: 1px 0;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  font-size: 10px;
+}
+
+.config-detail {
+  margin: 3px 0 3px 22px;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.config-detail > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 1px 0;
+}
+
+.config-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+}
+
+details.config-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+
+.config-detail pre,
+.json-item pre {
+  margin: 4px 0 0 0;
+  padding: 6px 8px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+
+
+
+/* v8.4.10 DocGen formatting locks */
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary::before { color: var(--blue); }
+.overview { border: 0; }
+.overview .label { font-weight: 600; color: #000; }
+.process-components-table th:nth-child(2),
+.process-components-table td:nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+}
+.process-components-table td:nth-child(4) { white-space: normal; }
+.group-row td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Template-only regression patch: v2.3.7-compatible display adjustments */
+.section > h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+  text-decoration: none;
+}
+.section > details > summary::before { color: var(--blue); }
+.section summary,
+.section summary:hover,
+.section summary:focus {
+  text-decoration: none;
+}
+
+/* Final cascade lock: keep the direct Issues title and arrow maroon. */
+#issues-needs-review > details > summary,
+#issues-needs-review > details > summary::before {
+  color: #800000;
+}
+.overview { border: 0; }
+.overview .label {
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+}
+#process-components table {
+  table-layout: auto;
+}
+#process-components th:nth-child(1),
+#process-components td:nth-child(1),
+#process-components th:nth-child(2),
+#process-components td:nth-child(2),
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  white-space: nowrap;
+}
+#process-components th:nth-child(2),
+#process-components td:nth-child(2) {
+  width: 1%;
+}
+#process-components td:nth-child(4) { white-space: normal; }
+#process-components .group-row td,
+#process-components .group-header td,
+.group-row td,
+.group-header td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+#internal-flow-routing-and-details > details > div > details {
+  margin: 6px 0;
+}
+#internal-flow-routing-and-details > details > div > details > summary {
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: none;
+  padding: 4px 0;
+}
+#internal-flow-routing-and-details .dp-action {
+  margin: 6px 0 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Batch 3 overview legend layout: keep overview details and compact emoji legend side by side. */
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: start;
+}
+.overview-layout .overview {
+  margin: 0;
+}
+.emoji-legend--overview {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 3px 10px;
+  align-content: start;
+  justify-content: start;
+}
+@media (max-width: 900px) {
+  .overview-layout {
+    grid-template-columns: 1fr;
+  }
+  .emoji-legend--overview {
+    grid-template-columns: repeat(2, max-content);
+    justify-self: start;
+  }
+}
+
+
+/* v7.3.8 canonical flat process header/support bundle */
+.process-header-main,
+.process-header-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto;
+  max-width: 1100px;
+}
+.process-header-main { justify-content: space-between; }
+.header-title-row { align-items: baseline; display: flex; flex-wrap: wrap; gap: 10px; }
+.header-title { font-size: 20px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.header-site { color: rgba(255,255,255,.9); font-size: 18px; line-height: 1; white-space: nowrap; }
+.header-actions { display: flex; }
+.process-header-nav { margin-top: 4px; }
+.header-links { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; width: 100%; }
+.header-links a,
+.header-link-action,
+.topbar-action-button { color: rgba(255,255,255,.96); text-decoration: none; }
+.header-links a:hover,
+.header-links a:focus,
+.header-link-action:hover,
+.header-link-action:focus { text-decoration: underline; }
+.header-link-action { background: transparent; border: 0; cursor: pointer; font: inherit; margin-left: auto; margin-right: 13px; padding: 0; }
+.topbar-action-button { align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; box-shadow: none; cursor: pointer; display: inline-flex; font: inherit; font-size: 12px; font-weight: 400; padding: 6px 12px; }
+.topbar-action-button:hover,
+.topbar-action-button:focus { background: rgba(255,255,255,.20); box-shadow: none; text-decoration: none; }
+.modal-backdrop { align-items: flex-start; background: rgba(8,27,47,.45); display: none; inset: 0; justify-content: center; padding: 80px 16px 24px; position: fixed; z-index: 1000; }
+.modal-backdrop.is-open { display: flex; }
+.modal-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,.28); max-height: calc(100vh - 120px); overflow: auto; padding: 18px 20px; width: min(960px, 100%); }
+.troubleshoot-modal .modal-card { box-sizing: border-box; max-height: none; width: min(440px, 100%); }
+.modal-header { align-items: flex-start; display: flex; gap: 14px; justify-content: space-between; margin-bottom: 10px; }
+.modal-header h2 { color: #0d6efd; font-size: 18px; line-height: 1.2; margin: 0; }
+.modal-close { background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 16px; line-height: 1.3; padding: 2px 8px; }
+.modal-card h3 { color: #084298; font-size: 14px; margin: 12px 0 5px; }
+.contact-note { color: var(--muted); margin: 0; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+.resource-links a, .modal-card a { color: var(--link); font-weight: 700; text-decoration: underline; }
+.contact-table { border-collapse: collapse; margin: 10px 0 12px; width: 100%; }
+.contact-table th, .contact-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.contact-table th { background: #eef4fb; color: #084298; }
+.troubleshoot-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.troubleshoot-actions a, .troubleshoot-actions button { border: 1px solid var(--blue); border-radius: 6px; cursor: pointer; font: inherit; padding: 7px 11px; text-decoration: none; }
+.troubleshoot-actions a { background: var(--blue); color: #fff; }
+.troubleshoot-actions button { background: #fff; color: var(--blue); }
+@media (max-width: 760px) {
+  .process-header-main { align-items: flex-start; flex-direction: column; }
+  .process-header-nav { align-items: flex-start; }
+  .header-link-action { margin-left: 0; margin-right: 0; }
+  .header-site { font-size: 16px; }
+}
+.walkthrough-artifact { font-weight: 700; }
+.walkthrough-artifact.nitro-form { color: #f59e0b; }
+.walkthrough-artifact.ms-form { color: #00796b; }
+.walkthrough-artifact.wf { color: #198754; }
+.walkthrough-artifact.ca { color: #dc2626; }
+.walkthrough-artifact.pa { color: #2563eb; }
+.walkthrough-artifact.app { color: #742774; }
+.walkthrough-button { font-weight: 700; }
+.walkthrough-phase { margin: 6px 0; }
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<script>
+/*
+Created: 05-22-2026
+Author: OpenAI
+Description: Template-only display cleanup for DocGen generated HTML. Adjusts Process Components presentation without changing generated data.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  var pc = document.querySelector("#process-components table tbody");
+  if (pc) {
+    var inSharePointLists = false;
+    Array.prototype.forEach.call(pc.rows, function (row) {
+      if (row.classList.contains("group-row") || row.classList.contains("group-header")) {
+        var groupText = (row.textContent || "").trim().toUpperCase();
+        inSharePointLists = groupText === "SHAREPOINT LISTS";
+        return;
+      }
+      if (inSharePointLists && row.cells.length > 1) {
+        row.cells[1].innerHTML = "";
+      }
+    });
+  }
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+
+<script>
+/*
+Created: 04-17-2026
+Author: OpenAI
+Description: Initialize Mermaid for relationship and high-level process diagrams.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+</head>
+<body>
+<header data-process-name="IT Orders and Assets" data-documentation-location="https://siliconfallsorg.sharepoint.com/sites/CityHallITDept/SharePoint/SharePoint%20Procedures/Process-Root/Process%20Files/IT%20Orders%20and%20Assets">
+  <div class="process-header-main">
+    <div class="header-title-row">
+      <div class="header-title">IT Orders and Assets Process</div>
+      <div class="header-site">Site - City Hall IT Department</div>
+    </div>
+    <div class="header-actions">
+      <button class="topbar-action-button" id="troubleshoot-button" type="button">Troubleshoot this process</button>
+    </div>
+  </div>
+  <div class="process-header-nav">
+    <nav class="header-links" aria-label="Process resources">
+      <a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span>
+      <a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span>
+      <a href="CheatSheet/Dimpy_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a>
+      <button class="header-link-action" id="openNitroContacts" type="button">NITRO Contacts</button>
+    </nav>
+  </div>
+</header>
+<div class="modal-backdrop troubleshoot-modal" id="troubleshootModal" role="dialog" aria-modal="true" aria-labelledby="troubleshootTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h2 id="troubleshootTitle">Troubleshoot IT Orders and Assets</h2>
+        <p class="contact-note">A new ChatGPT window will open. Describe the problem and attach the affected process files. Include screenshots or other helpful information.</p>
+      </div>
+      <button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button>
+    </div>
+    <div class="troubleshoot-actions">
+      <button id="troubleshoot-cancel" type="button">Cancel</button>
+      <a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="nitroContactsModal" role="dialog" aria-modal="true" aria-labelledby="nitroContactsTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div><h2 id="nitroContactsTitle">NITRO / Crow Canyon Contacts</h2><p class="contact-note">Reference contacts and official resources for NITRO Studio and Crow Canyon support.</p></div>
+      <button type="button" class="modal-close" id="closeNitroContacts" aria-label="Close NITRO contacts">×</button>
+    </div>
+    <h3>Official resources</h3>
+    <div class="resource-links">
+      <a href="https://www.crowcanyon.com" target="_blank" rel="noreferrer noopener">Website</a><a href="https://www.crowcanyon.com/nitro-studio/" target="_blank" rel="noreferrer noopener">NITRO Studio</a><a href="https://www.crowcanyon.help/" target="_blank" rel="noreferrer noopener">Support</a><a href="https://www.crowcanyon.help/forum/" target="_blank" rel="noreferrer noopener">Forum</a><a href="https://www.crowcanyon.info/nitro/appmanual_v2/index.html?nitro-studio.html" target="_blank" rel="noreferrer noopener">User Manual</a><a href="https://www.crowcanyon.com/submit-support-ticket/" target="_blank" rel="noreferrer noopener">Submit Support Ticket</a>
+    </div>
+    <h3>Support path</h3><p class="contact-note">Start with the forum and user manual for known issues or configuration questions. If the answer is not clear, submit a support ticket through Crow Canyon. Do not start with individual contacts unless the issue is already part of an active project, account discussion, or escalation.</p>
+    <h3>Contacts</h3>
+    <table class="contact-table" aria-label="Crow Canyon contacts"><thead><tr><th>Name</th><th>Role / Notes</th><th>Email</th><th>Phone</th></tr></thead><tbody>
+      <tr><td>John von Neumann</td><td>Sales &amp; Account Management; account reviews, renewals, and commercial questions.</td><td><a href="mailto:john.vonneumann@example.com">john.vonneumann@example.com</a></td><td></td></tr><tr><td>Grace Hopper</td><td>Senior Project Manager; project planning, implementations, and larger enhancement efforts.</td><td><a href="mailto:grace.hopper@example.com">grace.hopper@example.com</a></td><td></td></tr><tr><td>Alan Turing</td><td>Senior Support; technical support and troubleshooting.</td><td><a href="mailto:alan.turing@example.com">alan.turing@example.com</a></td><td>(555) 010-1946</td></tr><tr><td>Ada Lovelace</td><td>Heads up support and development.</td><td><a href="mailto:ada.lovelace@example.com">ada.lovelace@example.com</a></td><td>(707) 746-5272</td></tr><tr><td>Charles Babbage</td><td>CEO; executive, contract, and relationship escalation.</td><td><a href="mailto:charles.babbage@example.com">charles.babbage@example.com</a></td><td>Office: (707) 746-5272<br/>Mobile: (555) 010-1837</td></tr>
+    </tbody></table>
+    <h3>Corporate information</h3><p class="contact-note">Crow Canyon Software, 565 Lori Drive #71, Benicia, CA 94510. Main phone: (707) 746-5272.</p>
+  </div>
+</div>
+<main>
+<section class="section">
+<h2>Overview</h2>
+
+
+<div class="overview-layout">
+<div class="overview">
+<div class="label">Purpose</div>
+<div>Coordinates technology purchasing, asset inventory and history, equipment checkout, assignment tracking, notifications, and acquisition or disposal document generation.</div>
+<div class="label">Site</div>
+<div><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">City Hall IT Department</a><span class="dp-sep">|</span><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">NITRO Studio</a></div>
+<div class="label">Primary Platform</div>
+<div><span aria-label="NITRO" class="badge-group"><span class="badge badge-nitro" title="NITRO">N</span></span></div>
+
+<div class="label">Entry Points</div>
+
+<div>📝 <a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Orders Form</a><span class="dp-sep">|</span>📝 <a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets Form</a><span class="dp-sep">|</span>📝 <a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Asset Checkout Form</a><span class="dp-sep">|</span>⏰ <span class="entry-point-scheduled entry-point-scheduled--nitro">Check out Notification</span></div>
+</div>
+<div class="emoji-legend emoji-legend--overview"><span>🔘 Button</span><span>💻 Code</span><span>🚦 Condition</span><span>➕ Create</span><span>🆕/✏️ Created or Modified</span><span>🎯 Filter/query</span><span>📄 Generate document</span><span>🆕 Item created</span><span>✏️ Item modified</span><span>↗️ Link</span><span>🖱️ List View</span><span>📋 Microsoft Forms</span><span>👥 Multiple</span><span>📝 NITRO Forms</span><span>📫 Notification/email</span><span>🟪 Power Apps</span><span>💾 Save/update</span><span>⏰ Scheduled</span><span>👤 User/manual</span><span>👁️ View</span></div>
+</div>
+</section>
+
+<section class="section" id="process-summary">
+<h2>Process Summary</h2>
+<p>IT records technology purchases in Orders, creates and maintains linked IT Assets, and tracks each asset through assignment, checkout, acquisition, disposal, and history. NITRO actions carry order data and attachments into asset records, maintain audit history, generate Finance documents, and support bulk disposal work; a scheduled workflow reports checked-out equipment that still requires notice.</p>
+</section>
+
+
+<section class="section" id="process-components">
+<details>
+<summary>Index</summary>
+
+
+<div class="indent-22">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>List</th>
+<th>Trigger / Run Context</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr class="group-row group-header"><td colspan="4">SHAREPOINT LISTS</td></tr><tr><td><div class="list-name-cell"><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Orders</a></div></td><td>-</td><td>-</td><td>Tracks technology purchase requests and their order status.</td></tr><tr><td><div class="list-name-cell"><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Order History</a></div></td><td>-</td><td>-</td><td>Records actions and status changes for related Orders records.</td></tr><tr><td><div class="list-name-cell"><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a><details class="list-detail-group"><summary>👁️ Views</summary><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Asset Entry</a> — CA Edit Assets</div><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Pending Disposal</a> — CA ALL Disposal Forms</div></details></div></td><td>-</td><td>-</td><td>Maintains technology asset inventory, assignments, and lifecycle status.</td></tr><tr><td><div class="list-name-cell"><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Asset History</a></div></td><td>-</td><td>-</td><td>Records actions and assignment/status history for related IT Assets records.</td></tr><tr><td><div class="list-name-cell"><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Asset Checkout</a><details class="list-detail-group"><summary>👁️ Views</summary><div class="view-line">👁️ <a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Checked out notification</a> — WF Check out Notification</div></details></div></td><td>-</td><td>-</td><td>Records equipment checkout and return activity linked to IT Assets.</td></tr><tr class="group-row group-header"><td colspan="4">NITRO FORMS</td></tr><tr><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">📝 Orders Form</a></td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Orders</a></td><td>📝 NITRO Form</td><td>Creates and maintains records in the Orders list.</td></tr><tr class="config-child-row"><td><details class="config-detail"><summary>🎨 Advanced &gt; Custom CSS</summary><pre>
+
+
+
+/* Double-size radio button */
+#ccs_control_Site input[type="radio"] {
+    transform: scale(2);
+    margin-right: 6px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Label aligned with the button */
+#ccs_control_Site label {
+    font-size: 1.5em;
+    vertical-align: middle;
+    padding-left: 1.2em;       /* about 1 character shift */
+    display: inline-block;
+    position: relative;
+    top: -7px;               /* nudge upward; adjust -1px to -3px as needed */
+    cursor: pointer;
+}
+</pre></details></td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Orders</a></td><td></td><td>Applies form-specific CSS to enlarge and align the Site radio-button controls.</td></tr><tr><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">📝 IT Assets Form</a></td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>📝 NITRO Form</td><td>Creates and maintains records in the IT Assets list.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=network" rel="noopener noreferrer" target="_blank">↗️ Lansweeper record</a></td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>↗️ Link on 📝 IT Assets Form</td><td>Opens a Lansweeper search for the current asset serial number.</td></tr><tr class="component-child-row"><td>🔘 Check In</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🔘 Custom Action</td><td>Checks selected IT Assets in.</td></tr><tr class="component-child-row"><td>🔘 Check Out</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🔘 Custom Action</td><td>Checks an IT Asset out to a user.</td></tr><tr class="config-child-row"><td><details class="config-detail"><summary>🎨 Advanced &gt; Custom CSS</summary><pre>/* Double-size radio button */
+#ccs_control_Site input[type="radio"] {
+    transform: scale(2);
+    margin-right: 6px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Label aligned with the button */
+#ccs_control_Site label {
+    font-size: 1.5em;
+    vertical-align: middle;
+    padding-left: 1.2em;       /* about 1 character shift */
+    display: inline-block;
+    position: relative;
+    top: -7px;               /* nudge upward; adjust -1px to -3px as needed */
+    cursor: pointer;
+}
+</pre></details></td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td></td><td>Applies form-specific CSS to enlarge and align the Site radio-button controls.</td></tr><tr><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">📝 IT Asset Checkout Form</a></td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Asset Checkout</a></td><td>📝 NITRO Form</td><td>Creates and maintains records in the IT Asset Checkout list.</td></tr><tr class="component-child-row"><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">↗️ IT Assets List</a></td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Asset Checkout</a></td><td>↗️ Link on 📝 IT Asset Checkout Form</td><td>Opens the IT Assets list from the IT Asset Checkout Form.</td></tr><tr class="component-child-row"><td>🔘 Check-In</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Asset Checkout</a></td><td>🔘 Submit</td><td>Runs the configured IT Asset Checkout form action.</td></tr><tr class="group-row group-header"><td colspan="4">NITRO WORKFLOWS</td></tr><tr><td>New order notification</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Orders</a></td><td>🆕 Item created</td><td>Processes newly created Orders items for notification.</td></tr><tr><td>Build Asset title</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🆕/✏️ Created or Modified<span class="trigger-line">🎯 Title is empty</span></td><td>Builds a missing asset title from the asset tag, manufacturer, and model.</td></tr><tr><td>MDC Assignment</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>✏️ Item modified<span class="trigger-line">🎯 Vehicle # changed</span></td><td>Records vehicle-assignment additions, removals, or changes in asset history.</td></tr><tr><td>Check out Notification</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Asset Checkout</a></td><td>⏰ Weekly Wednesday at 09:00<span class="trigger-line">👁️ Source View: <a href="Notice.html?from=sharepoint" target="_blank">Checked out notification</a></span><span class="trigger-line">🎯 SkipNotice = "No"</span></td><td>Processes IT Asset Checkout notifications weekly for records where SkipNotice is No.</td></tr><tr class="group-row group-header"><td colspan="4">CUSTOM ACTIONS</td></tr><tr><td>Create Assets</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Orders</a></td><td>🖱️ List View</td><td>Creates IT Assets records from Orders.</td></tr><tr><td>Edit Assets</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Orders</a></td><td>🖱️ List View<span class="trigger-line">👁️ Source View: <a href="Notice.html?from=sharepoint" target="_blank">Asset Entry</a></span></td><td>Updates asset information from the Asset Entry view.</td></tr><tr><td>Acquisition Form</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🖱️ List View | 👥 Multiple</td><td>Generates the Finance acquisition document for selected IT Assets.</td></tr><tr><td>ALL Disposal Forms</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🖱️ List View<span class="trigger-line">👁️ Source View: <a href="Notice.html?from=sharepoint" target="_blank">Pending Disposal</a></span></td><td>Runs disposal-form processing from the Pending Disposal view.</td></tr><tr><td>Approve Disposal</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🖱️ List View | 👥 Multiple</td><td>Marks selected IT Assets as approved for disposal.</td></tr><tr><td>Check In</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🖱️ List View | 👥 Multiple</td><td>Checks selected IT Assets in.</td></tr><tr><td>Check Out</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🖱️ List View</td><td>Checks an IT Asset out to a user.</td></tr><tr><td>Disposal Form</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🖱️ List View | 👥 Multiple</td><td>Generates the Finance disposal document for selected IT Assets.</td></tr><tr><td>Pending Disposal</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🖱️ List View | 👥 Multiple</td><td>Marks selected IT Assets as awaiting Council approval.</td></tr><tr><td>Check In asset-alt</td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Asset Checkout</a></td><td>🖱️ List View | 👥 Multiple<span class="trigger-line">🎯 CheckinDate is empty</span></td><td>Checks in selected IT Asset Checkout records whose CheckinDate is empty.</td></tr><tr class="group-row group-header"><td colspan="4">TEMPLATES, FILES, AND OTHER RESOURCES</td></tr><tr><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Fixed-Asset-Acquisition_Template.docx</a></td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🔄 Acquisition Form</td><td>Word template used by Acquisition Form to generate the Finance acquisition document.</td></tr><tr><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">Fixed-Asset-Disposal_Template.docx</a></td><td><a href="Notice.html?from=sharepoint" rel="noopener noreferrer" target="_blank">IT Assets</a></td><td>🔄 Disposal Form</td><td>Word template used by Disposal Form to generate the Finance disposal document.</td></tr></tbody>
+</table>
+</div>
+</details>
+</section>
+<section class="section" id="process-flow-image"><details open><summary>Process Flow</summary><div class="indent-22"><figure class="process-flow-figure" style="margin:12px 0 18px;max-width:100%"><a href="Images/IT_Orders_and_Assets_Process_Flow.png" target="_blank" rel="noopener noreferrer"><img src="Images/IT_Orders_and_Assets_Process_Flow.png" alt="IT Orders and Assets process flow showing evidenced process branches, artifact owners, and email sends" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;box-sizing:border-box"></a></figure></div></details></section>
+<section class="section" id="list-relationships">
+<details>
+<summary>List Relationships</summary>
+<div class="indent-22">
+<div class="mermaid">
+erDiagram
+  L1["Asset History"]
+  L2["IT Assets"]
+  L3["IT Asset Checkout"]
+  L4["Orders"]
+  L5["Order History"]
+  L1 ||--|| L2 : "Asset Tag"
+  L3 o|--|| L2 : "Asset Tag"
+  L2 o|--|| L4 : "PO"
+  L5 o|--|| L4 : "PO Number"
+  L4 o|--|{ L2 : "Asset Link"
+</div>
+</div>
+
+</details>
+</section>
+<section class="section" id="legacy-flow"><details><summary>Legacy Flow</summary><div class="indent-22 legacy-flow-card" style="margin-top:10px;padding:8px 14px;border:1px solid #d0d7de;border-radius:8px;background:#fff"><section class="section" id="process-narrative">
+<details>
+<summary>Walkthrough</summary>
+<div class="indent-22 text-black">
+<style>
+.walkthrough-artifact.nitro-form { color: #f59e0b; font-weight: 700; }
+.walkthrough-artifact.wf { color: #198754; font-weight: 700; }
+.walkthrough-artifact.ca { color: #dc2626; font-weight: 700; }
+</style>
+<div class="diagram-legend walkthrough-legend"><div class="legend-grid">
+<div class="legend-item"><span class="walkthrough-artifact nitro-form">NITRO Form</span></div>
+<div class="legend-item"><span class="walkthrough-artifact wf">Workflow</span></div>
+<div class="legend-item"><span class="walkthrough-artifact ca">Custom Action</span></div>
+</div></div>
+<div class="walkthrough-phases">
+<details class="walkthrough-phase"><summary>Record the purchase and create linked assets</summary><div class="indent-22">
+<p>Start in the <strong class="walkthrough-artifact nitro-form">Orders Form</strong>. Add the PO number when available because it is the key link between the order and its assets. Attach the purchase order, invoice, packing list, and other order documents. The Assets tab shows associated assets, and the History tab shows order events such as asset creation and notifications.</p>
+<p>Run <strong class="walkthrough-artifact ca">Create Assets</strong> to create one IT Assets record for each entered asset number. It carries common order data into each asset, copies order attachments, and writes supporting history. If the permanent asset tag is not known yet, use the serial number temporarily and replace it when the tag is assigned.</p>
+<p>Run <strong class="walkthrough-artifact ca">Edit Assets</strong> to update values that are unique to each unit, including asset tag and serial number. Creating assets from Orders is the preferred path because it establishes the order/asset relationship in both directions.</p>
+</div></details>
+<details class="walkthrough-phase"><summary>Maintain the asset record</summary><div class="indent-22">
+<p>Use the <strong class="walkthrough-artifact nitro-form">IT Assets Form</strong> for normal lifecycle maintenance. Direct asset entry is supported, but add the PO on Purchase Details so the asset links back to its Orders record. Add packing lists and other asset-specific documents when they were not already copied from the order.</p>
+<p>The Checkout tab shows current checkout data and the IT Asset Checkout audit trail. The History tab shows Asset History through a NITRO associated-items control. Purchase Details includes Financing Source used by disposal/acquisition processing, and the Disposal tab holds disposal information.</p>
+<p>The Lansweeper record link searches by serial number. If the City replaces Lansweeper or changes the asset-system endpoint, this link must be updated.</p>
+<p>When an asset is saved without a Title, <strong class="walkthrough-artifact wf">Build Asset title</strong> composes it from Asset Tag, Manufacturer, and Model Number. <strong class="walkthrough-artifact wf">MDC Assignment</strong> records supported assignment changes in Asset History.</p>
+</div></details>
+<details class="walkthrough-phase"><summary>Check equipment out and back in</summary><div class="indent-22">
+<p>Select <strong class="walkthrough-artifact nitro-form walkthrough-button">Check Out</strong> on the <strong class="walkthrough-artifact nitro-form">IT Assets Form</strong> to run <strong class="walkthrough-artifact ca">Check Out</strong>. The action records the borrower and notes, creates an IT Asset Checkout row, updates the asset with checkout information, and writes Asset History. Maintain the expected return date on the checkout record when applicable.</p>
+<p>Select <strong class="walkthrough-artifact nitro-form walkthrough-button">Check In</strong> to run <strong class="walkthrough-artifact ca">Check In</strong>. It clears the current checkout values on IT Assets, closes the related checkout row, and records the return in history. IT Asset Checkout remains the audit trail after check-in.</p>
+<p><strong class="walkthrough-artifact ca">Check In asset-alt</strong> starts from IT Asset Checkout while CheckinDate is empty and invokes the related IT Assets check-in action through AssetTag. The checkout-list action and asset-list action are separate contexts.</p>
+</div></details>
+<details class="walkthrough-phase"><summary>Generate acquisition and disposal records</summary><div class="indent-22">
+<p>Run <strong class="walkthrough-artifact ca">Acquisition Form</strong> to generate acquisition paperwork. The action saves the generated document with the asset, records history, and sends the configured Finance notice.</p>
+<p>Run <strong class="walkthrough-artifact ca">Pending Disposal</strong> to move an asset into pending disposal and write audit history. Pending assets appear in the Pending Disposal view for reporting and bulk work. <strong class="walkthrough-artifact ca">Approve Disposal</strong> can process one or multiple selected assets and sets them to Approved for Disposal.</p>
+<p>Run <strong class="walkthrough-artifact ca">Disposal Form</strong> to complete disposal processing, generate the Finance disposal document, save it with the asset, write history, and notify Finance. <strong class="walkthrough-artifact ca">ALL Disposal Forms</strong> prompts for a Surplus Date and processes records from the Pending Disposal view; the export does not resolve the display name of the downstream action it invokes for each record.</p>
+<p>NITRO List Print and Item Print templates support additional reporting, including the former Council-approval report. They are maintained through Print Manager on the NITRO Admin home page and cannot be exported, so their detailed configuration does not appear in the Index.</p>
+</div></details>
+<details class="walkthrough-phase"><summary>Review scheduled checkout notices</summary><div class="indent-22">
+<p><strong class="walkthrough-artifact wf">Check out Notification</strong> runs weekly on Wednesday at 09:00 and can also run manually. It reports checked-out equipment from the configured view and excludes rows where Skip Notice is enabled, preventing repeated notices for intentionally long-term checkouts.</p>
+</div></details>
+</div>
+</div>
+</details>
+</section><section class="section" id="overall-process-flow">
+<details>
+<summary>Overall Process Flow</summary>
+<div class="indent-22">
+<div class="mermaid">
+flowchart TD
+  A["📝 Record purchase"] --> B["📦 Create or link assets"]
+  B --> C["🏷️ Maintain asset record"]
+  C --> D{"🚦 Lifecycle activity"}
+  D -->|Borrow or return| E["🔘 Update checkout and history"]
+  D -->|Acquire or dispose| F["📄 Generate documents and update status"]
+  E --> G["✅ Asset record current"]
+  F --> G
+  H["⏰ Evaluate checkout notices"] --> I["📫 Send eligible checkout report"]
+</div>
+<ol>
+<li>Record the purchase and create or link the related asset records.</li>
+<li>Maintain asset identity, purchase, assignment, documents, and lifecycle values.</li>
+<li>Use checkout/check-in actions for borrowed equipment and preserve the checkout audit trail.</li>
+<li>Use acquisition and disposal actions to generate documents, update status, and preserve history.</li>
+<li>Separately, send the scheduled checkout report for records that are not marked Skip Notice.</li>
+</ol>
+</div>
+</details>
+</section><section class="section" id="action-details">
+<details>
+<summary>Action Details</summary>
+<div class="indent-22">
+<style>#action-details .swatch.wf { border-color: #198754; }</style>
+<h3>Purchasing and Asset Creation</h3>
+<div class="diagram-legend"><div class="legend-grid">
+<div class="legend-item"><span class="swatch form"></span>Form</div>
+<div class="legend-item"><span class="swatch wf"></span>Workflow</div>
+<div class="legend-item"><span class="swatch ca"></span>Custom Action</div>
+<div class="legend-item"><span class="swatch list"></span>List</div>
+</div></div>
+<div class="mermaid">
+flowchart TD
+  F1["Orders Form"] --> L1[("Orders")]
+  L1 --> W1["New order notification"]
+  W1 --> N1["📫 Order notice"]
+  W1 --> L2[("Order History")]
+  L1 --> C1["Create Assets"]
+  C1 --> L3[("IT Assets")]
+  C1 --> L4[("Asset History")]
+  C1 --> L2
+  L1 --> C2["Edit Assets"]
+  C2 --> V1["👁️ Asset Entry view"]
+  classDef form stroke:#f59e0b,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef wf stroke:#198754,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef ca stroke:#dc2626,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef list stroke:#64748b,stroke-width:2px,fill:#f1f5f9,color:#111827
+  class F1 form
+  class W1 wf
+  class C1,C2 ca
+  class L1,L2,L3,L4 list
+</div>
+<h3>Asset Maintenance and Checkout</h3>
+<div class="mermaid">
+flowchart TD
+  F1["IT Assets Form"] --> L1[("IT Assets")]
+  L1 --> W1["Build Asset title"]
+  L1 --> W2["MDC Assignment"]
+  W2 --> L2[("Asset History")]
+  L1 --> C1["Check Out"]
+  C1 --> L3[("IT Asset Checkout")]
+  C1 --> L2
+  L1 --> C2["Check In"]
+  C2 --> L3
+  C2 --> L2
+  F2["IT Asset Checkout Form"] --> L3
+  L3 --> C3["Check In asset-alt"]
+  C3 --> C2
+  classDef form stroke:#f59e0b,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef wf stroke:#198754,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef ca stroke:#dc2626,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef list stroke:#64748b,stroke-width:2px,fill:#f1f5f9,color:#111827
+  class F1,F2 form
+  class W1,W2 wf
+  class C1,C2,C3 ca
+  class L1,L2,L3 list
+</div>
+<h3>Acquisition, Disposal, and Checkout Reporting</h3>
+<div class="mermaid">
+flowchart TD
+  L1[("IT Assets")] --> C1["Acquisition Form"]
+  C1 --> N1["📫 Finance notice"]
+  L1 --> C2["Pending Disposal"]
+  C2 --> V1["👁️ Pending Disposal view"]
+  V1 --> C3["ALL Disposal Forms"]
+  L1 --> C4["Approve Disposal"]
+  L1 --> C5["Disposal Form"]
+  C5 --> N1
+  C1 --> L2[("Asset History")]
+  C5 --> L2
+  C1 --> L3[("Order History")]
+  C5 --> L3
+  L4[("IT Asset Checkout")] --> V2["👁️ Checked out notification view"]
+  V2 --> W1["Check out Notification"]
+  W1 --> N2["📫 Checkout report"]
+  classDef wf stroke:#198754,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef ca stroke:#dc2626,stroke-width:3px,fill:#fef3c7,color:#111827
+  classDef list stroke:#64748b,stroke-width:2px,fill:#f1f5f9,color:#111827
+  class W1 wf
+  class C1,C2,C3,C4,C5 ca
+  class L1,L2,L3,L4 list
+</div>
+</div>
+</details>
+</section><section class="section" id="internal-flow-routing-and-details">
+<details>
+<summary>Internal Flow</summary>
+<div class="indent-22 text-black">
+<details><summary>📝📦 Record the order and create assets</summary><div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+<li>Enter the order, PO number, common asset values, and supporting order documents. Use Create Assets for the normal asset-creation path, then Edit Assets for values unique to each unit.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Create Assets creates the IT Assets records, copies common values and attachments, and writes supporting Asset History and Order History. New order notification sends its configured notice and logs Order History when its trigger criteria are met.</li>
+<li class="dp-meta dp-meta-it"><span class="dp-label">IT Action:</span> Add the PO and order documents, replace temporary serial-number tags when permanent tags are assigned, and maintain unique per-asset values.</li>
+<li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> Direct asset creation is supported, but the PO must be added on Purchase Details to establish the order link.</li>
+</ul></div></div></details>
+<details><summary>🏷️ Maintain the asset lifecycle record</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+<li>Maintain identity, purchase details, attachments, assignment, checkout state, lifecycle history, and disposal values through the IT Assets Form.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> Build Asset title fills an empty Title from Asset Tag, Manufacturer, and Model Number. MDC Assignment writes supported assignment changes to Asset History.</li>
+<li class="dp-meta dp-meta-it"><span class="dp-label">IT Action:</span> Keep asset tag, serial number, PO, Financing Source, assignments, and supporting documents current.</li>
+<li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> The Lansweeper link uses an internal quick-search endpoint and must be revised when the asset system changes.</li>
+</ul></div></div></details>
+<details><summary>🔘💾 Check equipment out or in</summary><div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+<li>Check Out records borrower information and notes, creates an IT Asset Checkout row, updates the asset, and writes Asset History. Check In clears the active checkout values, closes the related checkout row, and records the return.</li>
+<li class="dp-meta dp-meta-it"><span class="dp-label">IT Action:</span> Record the borrower and notes, maintain the applicable expected return date on the checkout record, and use Check In when the equipment returns.</li>
+<li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> Check In asset-alt starts from IT Asset Checkout and invokes the related asset-side action through AssetTag; it is not the same action in a second location.</li>
+</ul></div></div></details>
+<details><summary>📄✅ Process acquisition and disposal</summary><div class="indent-22"><div class="dp-action dp-action--person"><ul class="dp-steps">
+<li>Acquisition Form generates acquisition paperwork. Pending Disposal and Approve Disposal move assets through disposal review, and Disposal Form completes disposal paperwork and final history.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> ALL Disposal Forms prompts for a Surplus Date, queries the Pending Disposal view, updates each returned asset, and invokes a downstream Custom Action whose display-name mapping is unresolved in the export.</li>
+<li class="dp-meta dp-meta-it"><span class="dp-label">IT Action:</span> Review the asset's acquisition/disposal fields, use the action matching its stage, and verify the generated document is stored with the asset and routed to Finance.</li>
+<li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> NITRO List Print and Item Print templates are maintained through Print Manager but are not exportable, so their detailed setup is outside the extracted documentation.</li>
+</ul></div></div></details>
+<details><summary>⏰📫 Send checkout reports</summary><div class="indent-22"><div class="dp-action dp-action--system"><ul class="dp-steps">
+<li>Check out Notification runs weekly Wednesday at 09:00, or manually, against the configured checked-out notification view.</li>
+<li class="dp-meta dp-meta-sys"><span class="dp-label">System behavior:</span> The workflow sends the eligible checked-out equipment report and excludes records where Skip Notice is enabled.</li>
+<li class="dp-meta dp-meta-gotcha"><span class="dp-label">Gotcha:</span> Long-term checkouts continue to appear until Skip Notice is set or the equipment is checked in.</li>
+</ul></div></div></details>
+</div>
+</details>
+</section></div></details></section>
+<section class="section" id="unique-notes-prerequisites">
+<details>
+<summary>Notes</summary>
+<div class="indent-22"><ul>
+<li>Create assets from the related Orders record whenever possible; this is the preferred path for preserving the two-way order/asset relationship.</li>
+<li>Add the PO number when available. Order attachments are copied during Create Assets; add asset-specific packing lists or other documents directly to the asset when needed.</li>
+<li>The Checkout tab exposes current checkout information plus the IT Asset Checkout audit trail. The History tab exposes Asset History through a NITRO associated-items control.</li>
+<li>Purchase Details &gt; Financing Source is used by acquisition/disposal processing.</li>
+<li>The Lansweeper link searches the asset serial number through an internal endpoint and must be changed when the asset platform changes.</li>
+<li>NITRO List Print and Item Print templates are maintained through Print Manager and cannot be exported, so they do not appear as configurable artifacts in the Index.</li>
+<li>Skip Notice suppresses intentionally long-term checkouts from the weekly report; it does not close the checkout record.</li>
+</ul></div>
+</details>
+</section>
+<section class="section" id="faq-common-issues">
+<details>
+<summary>FAQ</summary>
+<div class="indent-22 text-black"><div class="faq-list">
+<details class="faq-item"><summary>What is the preferred way to add an asset?</summary><div>Create it from the related Orders record with <strong>Create Assets</strong>. This copies common order data and attachments and establishes the order/asset relationship. Direct entry is supported, but add the PO on Purchase Details afterward.</div></details>
+<details class="faq-item"><summary>What should be used before the permanent asset tag is known?</summary><div>Use the serial number temporarily, then replace it with the permanent asset tag through <strong>Edit Assets</strong> after tagging.</div></details>
+<details class="faq-item"><summary>Where is checkout history kept?</summary><div>The IT Assets Form's Checkout tab shows current checkout information and the IT Asset Checkout audit trail. Check-in closes the active checkout row but leaves the row in the list as history.</div></details>
+<details class="faq-item"><summary>Which check-in action belongs to each list?</summary><div><strong>Check In</strong> belongs to IT Assets. <strong>Check In asset-alt</strong> belongs to IT Asset Checkout and invokes the related asset-side action through AssetTag while the checkout row is still open.</div></details>
+<details class="faq-item"><summary>How do the disposal stages differ?</summary><div><strong>Pending Disposal</strong> moves an asset into the pending queue. <strong>Approve Disposal</strong> sets Approved for Disposal and can be used on multiple selected assets. <strong>Disposal Form</strong> completes the disposal paperwork, stores the generated document, writes history, and notifies Finance.</div></details>
+<details class="faq-item"><summary>What does ALL Disposal Forms do?</summary><div><strong>ALL Disposal Forms</strong> prompts for a Surplus Date and processes assets from the Pending Disposal view. The source export does not resolve the display name of the downstream Custom Action it invokes for each record.</div></details>
+<details class="faq-item"><summary>Why are NITRO print templates not in the Index?</summary><div>NITRO List Print and Item Print templates are maintained through Print Manager but cannot be exported with the process package, so DocGen cannot enumerate or validate their internal configuration.</div></details>
+<details class="faq-item"><summary>How are repeated checkout notices suppressed?</summary><div><strong>Check out Notification</strong> runs weekly Wednesday at 09:00 and excludes records where Skip Notice is enabled. Use Skip Notice for equipment intentionally checked out long-term.</div></details>
+</div></div>
+</details>
+</section>
+<section class="section" id="issues-needs-review">
+<details>
+<summary>Issues</summary>
+<div class="indent-22">
+<h3>Documentation Issues</h3>
+<ul>
+<li><strong>Generated source derivatives:</strong> The source package's generated derivative JSON does not represent every current form and Custom Action present in the raw NITRO exports. The raw exports and validated extracted-data package remain necessary for complete documentation.</li>
+<li><strong>ALL Disposal Forms target:</strong> The Call CA to print step invokes Custom Action ID <code>71ec7783-b473-48ca-9b89-b2e82f73f077</code>, but the supplied evidence does not map that stable ID to a display name.</li>
+<li><strong>Expected return input:</strong> The current narrative says staff enter an expected return date during checkout, while the exported Check Out action exposes borrower and notes prompts only. The expected-return field exists on IT Asset Checkout, but the exact capture point should be verified before documenting it as a Custom Action prompt.</li>
+<li><strong>Unexportable print templates:</strong> NITRO List Print and Item Print templates are maintained through Print Manager but are absent from the export, so their exact configuration cannot be validated here.</li>
+</ul>
+<h3>Process Issues</h3>
+<ul>
+<li><strong>Person-specific notification routing:</strong> Acquisition Form, Disposal Form, New order notification, and Check out Notification contain static individual recipient settings. Staff changes can leave notices routed to obsolete recipients.</li>
+<li><strong>Lansweeper dependency:</strong> The IT Assets Form links to an internal Lansweeper quick-search URL. Replace the link when a new asset system or endpoint is adopted.</li>
+</ul>
+</div>
+</details>
+</section>
+</main>
+<footer>
+  <div>09-17-2026 | Generated with Skill DocGen v7.3.8</div>
+  <div>IT_Orders_and_Assets_Process_Documentation_v7.3.8</div>
+</footer>
+<script>
+/* v7.3.8 canonical support controls */
+(function () {
+  var header = document.querySelector('header[data-documentation-location]');
+  var troubleshoot = document.getElementById('troubleshoot-button');
+  var troubleshootModal = document.getElementById('troubleshootModal');
+  var nitroLink = document.getElementById('openNitroContacts');
+  var nitroModal = document.getElementById('nitroContactsModal');
+  var launch = document.getElementById('troubleshoot-chat-link');
+  function show(modal, closeButton) {
+    if (!modal) return;
+    modal.classList.add('is-open');
+    if (closeButton) closeButton.focus();
+  }
+  function hide(modal, openButton) {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    if (openButton) openButton.focus();
+  }
+  if (troubleshoot) troubleshoot.addEventListener('click', function () {
+    var location = header ? header.getAttribute('data-documentation-location') : '';
+    var processName = header ? header.getAttribute('data-process-name') : '[Process Display Name]';
+    var prompt = 'Use the workflow-process-troubleshooter skill to troubleshoot the ' + processName + ' process. Published Process Documentation location: ' + location + ' Problem: Attach the relevant process files, screenshots, and runtime evidence. [describe expected behavior, actual behavior, affected item or URL, and when it occurred.]';
+    if (launch) launch.href = 'https://chatgpt.com/?q=' + encodeURIComponent(prompt);
+    show(troubleshootModal, document.getElementById('closeTroubleshoot'));
+  });
+  if (nitroLink) nitroLink.addEventListener('click', function () { show(nitroModal, document.getElementById('closeNitroContacts')); });
+  var closeTroubleshoot = document.getElementById('closeTroubleshoot');
+  var cancelTroubleshoot = document.getElementById('troubleshoot-cancel');
+  var closeNitro = document.getElementById('closeNitroContacts');
+  if (closeTroubleshoot) closeTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (cancelTroubleshoot) cancelTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (closeNitro) closeNitro.addEventListener('click', function () { hide(nitroModal, nitroLink); });
+  [troubleshootModal, nitroModal].forEach(function (modal) {
+    if (modal) modal.addEventListener('click', function (event) {
+      if (event.target === modal) hide(modal, modal === troubleshootModal ? troubleshoot : nitroLink);
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    hide(troubleshootModal, troubleshoot);
+    hide(nitroModal, nitroLink);
+  });
+})();
+</script>
+</body>
+</html>

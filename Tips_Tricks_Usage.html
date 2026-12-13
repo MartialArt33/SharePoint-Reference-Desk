@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<script>
+    /*
+      06-22-2026
+      Author: Art Malin / ChatGPT
+      Root folder settings for SharePoint-hosted Dimpy and SharePoint handoff reference files.
+      Update CHEATSHEET_ROOT once if the folder moves.
+    */
+    window.CHEATSHEET_ROOT = "./CheatSheet/";
+    window.SHAREPOINT_REFERENCE_DESK_URL = "./SharePoint_Reference_Desk.html";
+  </script>
+<title>Tips &amp; Tricks Usage</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!--
+VERSION HISTORY
+08-04-2026 - v1.5 - Update Reference Desk header link to the Procedures folder.
+06-22-2026 - v1.4 - Rework full instructions into search and maintenance sections.
+06-22-2026 - v1.3 - Compact quick actions and remove published note.
+06-22-2026 - v1.2 - Add field guidance and published name.
+06-22-2026 - v1.1 - Limit header links and separate full instructions.
+06-22-2026 - v1.0 - Initial Tips & Tricks usage guide.
+-->
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-soft: #f9fbfe;
+    --text: #1f1f1f;
+    --muted: #5f6b76;
+    --border: #dde5ee;
+    --accent: #0c5fb0;
+    --accent-dark: #083a6e;
+    --link: #0c5fb0;
+    --font: "Segoe UI", Tahoma, Arial, sans-serif;
+    --narrow: "Arial Narrow", "Bahnschrift SemiCondensed", "Segoe UI Semibold", "Segoe UI", Tahoma, Arial, sans-serif;
+    --shadow: 0 10px 24px rgba(0,0,0,.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+  }
+
+  body {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 12px 24px;
+  }
+
+  .topbar {
+    justify-content: space-between;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+    background: radial-gradient(900px 220px at 20% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%), linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+  }
+
+  .topbar-left,
+  .header-leftwrap,
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-right {
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+
+  .searchbox {
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 8px;
+    width: 180px;
+    font-family: var(--narrow);
+    font-size: 11.5px;
+    line-height: 1.25;
+    font-weight: 500;
+    margin: auto;
+  }
+
+  .search-hidden { display: none !important; }
+
+  .search-hit {
+    background: #fff59d;
+    color: #000;
+    padding: 0 1px;
+    border-radius: 2px;
+  }
+
+  .header-leftwrap { gap: 14px; }
+
+  .header-titlewrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: .2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+
+  .header-desc {
+    margin-top: 2px;
+    font-size: 12px;
+    color: rgba(255,255,255,.9);
+  }
+
+  .cheatsheet-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .cheatsheet-topbar .topbar-main {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+  }
+
+  .topbar-links {
+    width: 100%;
+    font-size: 12px;
+    color: rgba(255,255,255,.92);
+    line-height: 1.2;
+  }
+
+  .topbar-links a {
+    color: rgba(255,255,255,.96);
+    text-decoration: none;
+  }
+
+  .topbar-links a:hover,
+  .topbar-links a:focus { text-decoration: underline; }
+
+
+  .page-intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+
+  .page-intro h1 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+
+  .page-intro p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+
+  .notes-board {
+    display: grid;
+    gap: 12px;
+  }
+
+  .note-row {
+    scroll-margin-top: 12px;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .quick-actions-row {
+    border-left: 4px solid var(--accent);
+    box-shadow: 0 6px 16px rgba(0,0,0,.06);
+  }
+
+  .quick-actions-row .note-label {
+    background: #eef4fb;
+  }
+
+  .quick-actions-row .note-body {
+    padding: 10px 14px;
+  }
+
+  .quick-actions-row .note-body h2 {
+    margin-bottom: 4px;
+  }
+
+  .quick-actions-list {
+    columns: 2;
+    column-gap: 26px;
+    margin-top: 2px;
+  }
+
+  .quick-actions-list li {
+    break-inside: avoid;
+    margin: 2px 0 4px;
+  }
+
+  .full-instructions-row {
+    margin-top: 10px;
+    border: 2px solid var(--accent-dark);
+    box-shadow: 0 14px 30px rgba(8,58,110,.16);
+  }
+
+  .full-instructions-row .note-label {
+    background: var(--accent-dark);
+    color: #fff;
+  }
+
+  .full-instructions-row .note-label span {
+    color: rgba(255,255,255,.82);
+  }
+
+  .full-instructions-row .note-body {
+    padding: 16px 18px;
+  }
+
+  .full-instructions-row .note-body h2 {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .instruction-intro {
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .instruction-sections {
+    display: grid;
+    gap: 14px;
+  }
+
+  .instruction-section {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .instruction-section h3 {
+    color: var(--accent-dark);
+    font-size: 14px;
+    margin: 0 0 6px;
+  }
+
+  .instruction-section p {
+    margin: 0 0 8px;
+  }
+
+  .instruction-section h4 {
+    color: var(--accent);
+    font-size: 12.5px;
+    margin: 10px 0 4px;
+  }
+
+  .field-guide {
+    display: grid;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .field-guide div {
+    border-left: 3px solid var(--accent);
+    background: #fff;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+
+  .note-row:target {
+    border-left: 5px solid var(--accent);
+    background: #fff8dc;
+    box-shadow: 0 0 0 3px rgba(12, 95, 176, .12), var(--shadow);
+  }
+
+  .note-label {
+    background: #eef4fb;
+    border-right: 1px solid var(--border);
+    padding: 12px 14px;
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+
+  .note-label span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .note-body {
+    padding: 12px 14px;
+  }
+
+  .note-body h2 {
+    margin: 0 0 6px 0;
+    color: var(--accent);
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .note-body p {
+    margin: 0 0 8px 0;
+    color: var(--text);
+    font-size: 12.5px;
+  }
+
+  .note-body ul,
+  .note-body ol {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text);
+  }
+
+  .note-body li { margin: 3px 0; }
+
+  .note-body a {
+    color: var(--link);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .note-body a:hover,
+  .note-body a:focus { text-decoration: underline; }
+
+  .callout-note {
+    border-left: 4px solid var(--accent);
+    background: #f2f7fd;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  .header-logo {
+    height: 34px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  }
+
+  footer.topbar {
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 760px) {
+    .note-row { grid-template-columns: 1fr; }
+    .quick-actions-list { columns: 1; }
+    .note-label { border-right: 0; border-bottom: 1px solid var(--border); }
+    .topbar,
+    footer.topbar { align-items: flex-start; }
+    footer.topbar { flex-direction: column; }
+    .topbar-right {
+      margin-left: 0;
+      justify-content: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar cheatsheet-topbar">
+    <div class="topbar-main">
+      <div class="topbar-left">
+        <div class="header-leftwrap">
+          <div class="header-titlewrap">
+            <div class="header-title">Tips &amp; Tricks Usage</div>
+            <div class="header-desc">Quick support notes, reusable fixes, and useful once-in-a-while IT knowledge.</div>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <input id="pageSearch" class="searchbox" type="search" placeholder="Search page..." />
+      </div>
+    </div>
+    <div class="topbar-links">
+      <a href="#" id="navReferenceDesk" target="_top" title="Quick reference page for SharePoint links and Dimpy help pages">SharePoint Reference Desk</a>
+    </div>
+  </div>
+
+  <main aria-label="Tips and Tricks usage guide">
+    <section class="page-intro">
+      <h1>Tips &amp; Tricks Usage</h1>
+      <p>The Tips &amp; Tricks list is the IT department's shared quick-reference library for support notes, troubleshooting fixes, how-to steps, formatting samples, and other information we only need once in a while but do not want to rediscover from scratch. It is searchable, reusable operational memory for current staff and whoever inherits the keyboard later.</p>
+    </section>
+
+    <section class="notes-board" aria-label="Tips and Tricks instructions">
+      <article class="note-row quick-actions-row" id="quick-actions">
+        <div class="note-label">Quick Actions<span>Use first</span></div>
+        <div class="note-body">
+          <h2>Tips &amp; Tricks Quick Actions</h2>
+          <ul class="quick-actions-list">
+            <li>Search Tips &amp; Tricks before troubleshooting from scratch.</li>
+            <li>Open likely <strong>Best Bet</strong> items first.</li>
+            <li>Add or update a tip when useful once-in-a-while knowledge is missing.</li>
+            <li>Use a clear title another technician would search for.</li>
+            <li>Add <strong>Search Terms</strong> for synonyms, acronyms, and alternate wording.</li>
+            <li>Use <strong>More Info</strong> for external source links.</li>
+            <li>Use <strong>Internal Link</strong> for internal examples of where the tip is used.</li>
+            <li>Use the <strong>Sample</strong> tab and <strong>Format Samples</strong> view for rendered HTML/CSS examples.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="note-row full-instructions-row" id="full-instructions">
+        <div class="note-label">Full Instructions<span>Details</span></div>
+        <div class="note-body">
+          <h2>Detailed Tips &amp; Tricks Usage Instructions</h2>
+          <p class="instruction-intro">Use these instructions by situation. Most users will either be looking for an existing answer or capturing/updating one so it can be found later.</p>
+
+          <div class="instruction-sections">
+            <section class="instruction-section" id="search-existing-items">
+              <h3>Searching for Existing Items</h3>
+              <p>Start with Tips &amp; Tricks when the issue is familiar enough that someone may have solved it before, but not common enough to remember all the details. Search by the system, symptom, error message, vendor, application, process name, command, or phrase a technician would naturally use.</p>
+              <p>When search results are broad, use the title, categories, classifications, and search terms to narrow the likely matches. Open items that look directly related before chasing a brand-new rabbit trail. The rabbit trail will still be there, grinning.</p>
+
+              <h4>Best Bets</h4>
+              <p>If an item is the preferred first place to check for a topic, mark it as <strong>Best Bet</strong>. Use the <a href="Notice.html?from=sharepoint" target="_top">Best Bets view</a> to see those recommended starting points.</p>
+
+              <h4>Useful Views</h4>
+              <p>Use the <a href="Notice.html?from=sharepoint" target="_top">All Items view</a> for normal searching, browsing, editing, and adding. Use the <a href="Notice.html?from=sharepoint" target="_top">Format Samples view</a> when looking specifically for saved rendered HTML/CSS or formatting examples.</p>
+            </section>
+
+            <section class="instruction-section" id="add-update-items">
+              <h3>Adding or Updating Items</h3>
+              <p>Add a new item when useful once-in-a-while knowledge is missing. Update an existing item when the answer already exists but needs correction, clarification, a better link, a newer example, or better search terms. Prefer improving the existing item over creating a near-duplicate unless the topics really are separate.</p>
+
+              <h4>What to Capture</h4>
+              <p>Write the entry so another IT staff member can understand the problem, when the note applies, what action to take, and where to go for more information. Include the fix, important steps, commands, settings, screenshots, attachments, gotchas, and any limits or warnings that would prevent avoidable pain later.</p>
+
+              <h4>How to Make It Findable</h4>
+              <p>Use a clear title that matches how someone would search for the answer. Add categories and classifications for the systems or subject areas involved, such as SharePoint, PowerShell, NITRO, Power Automate, Email, Phones, or Windows.</p>
+              <div class="field-guide" aria-label="Tips and Tricks field guidance">
+                <div><strong>Search Terms:</strong> add alternate names, acronyms, synonyms, common misspellings, error text, and other words that should return this item when searched.</div>
+                <div><strong>More Info:</strong> link to the external source of the information, such as Microsoft, vendor, or other outside documentation.</div>
+                <div><strong>Internal Link:</strong> link to an internal example of where the tip is being used.</div>
+              </div>
+
+              <h4>Formatting Samples</h4>
+              <p>For HTML/CSS snippets or formatted artifacts, use the <strong>Sample</strong> tab and add the snippet to <strong>View Code</strong>. The rendered image or formatted artifact displays consistently, and saved examples can be reviewed together in the <a href="Notice.html?from=sharepoint" target="_top">Format Samples view</a>.</p>
+
+              <h4>Writing Standard</h4>
+              <p>Keep each entry focused on one tip or a tightly related set of details. Write for the next analyst, not for the person who already knows the answer. If someone could solve the same issue six months from now using only the item, it is probably detailed enough.</p>
+            </section>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="topbar">
+    <div class="topbar-left">
+      <div class="header-leftwrap">
+        
+        <div class="header-desc">06-22-2026 Art Malin - rework full instructions into search and maintenance sections.</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="header-desc">Tips_Tricks_Usage_v1.4_full-instructions.html</div>
+    </div>
+  </footer>
+</div>
+<script>
+    /*
+      06-22-2026
+      Author: Art Malin / ChatGPT
+      Filter Tips & Tricks usage sections from the header search box and highlight visible search terms.
+    */
+
+    // Normalize text for simple case-insensitive matching.
+    function NormalizeText(value) {
+      return (value || "").toLowerCase();
+    }
+
+    // Escape user search text before building a regular expression.
+    function EscapeRegExp(value) {
+      return String(value).split("").map(function (character) {
+        return "\\^$*+?.()|[]{}-/".indexOf(character) !== -1 ? "\\" + character : character;
+      }).join("");
+    }
+
+    // Remove all active search highlights before applying a new search.
+    function ClearSearchHighlights() {
+      Array.prototype.slice.call(document.querySelectorAll(".search-hit")).forEach(function (hit) {
+        var parent = hit.parentNode;
+        hit.replaceWith(document.createTextNode(hit.textContent));
+        if (parent) parent.normalize();
+      });
+    }
+
+    // Split the search string into highlightable terms.
+    function GetSearchTerms(query) {
+      return (query || "").split(/\s+/).filter(function (term) {
+        return term.length > 0;
+      });
+    }
+
+    // Highlight matching text inside a visible note.
+    function HighlightTerms(scope, terms) {
+      if (!terms.length || !scope || scope.classList.contains("search-hidden")) return;
+
+      var pattern = terms.map(EscapeRegExp).join("|");
+      var regex = new RegExp("(" + pattern + ")", "gi");
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          var parent = node.parentElement;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+          if (parent.closest("script, style, input, button, .search-hit")) return NodeFilter.FILTER_REJECT;
+          if (!regex.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          regex.lastIndex = 0;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+
+      nodes.forEach(function (node) {
+        var text = node.nodeValue;
+        var fragment = document.createDocumentFragment();
+        var lastIndex = 0;
+        regex.lastIndex = 0;
+
+        text.replace(regex, function (match, ignored, offset) {
+          if (offset > lastIndex) {
+            fragment.appendChild(document.createTextNode(text.slice(lastIndex, offset)));
+          }
+          var mark = document.createElement("span");
+          mark.className = "search-hit";
+          mark.textContent = match;
+          fragment.appendChild(mark);
+          lastIndex = offset + match.length;
+          return match;
+        });
+
+        if (lastIndex < text.length) {
+          fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+        }
+        node.parentNode.replaceChild(fragment, node);
+      });
+    }
+
+    // Show matching notes and hide non-matching notes.
+    function SetSearchVisibility(query) {
+      var notes = Array.prototype.slice.call(document.querySelectorAll(".note-row"));
+      ClearSearchHighlights();
+
+      notes.forEach(function (note) {
+        var noteMatches = !query || NormalizeText(note.textContent).indexOf(query) !== -1;
+        note.classList.toggle("search-hidden", !noteMatches);
+      });
+
+      if (query) {
+        var terms = GetSearchTerms(query);
+        notes.forEach(function (note) {
+          HighlightTerms(note, terms);
+        });
+      }
+    }
+
+    // Main execution.
+    document.addEventListener("DOMContentLoaded", function () {
+      var pageSearch = document.getElementById("pageSearch");
+      if (pageSearch) {
+        pageSearch.addEventListener("input", function () {
+          SetSearchVisibility(NormalizeText(pageSearch.value).trim());
+        });
+      }
+    });
+  </script>
+<script>
+    /*
+      06-22-2026
+      Author: Art Malin / ChatGPT
+      Wire the SharePoint Reference Desk top navigation link from the configured page URL.
+    */
+
+    // Main execution.
+    document.addEventListener("DOMContentLoaded", function () {
+      var referenceDeskLink = document.getElementById("navReferenceDesk");
+      if (referenceDeskLink) referenceDeskLink.href = window.SHAREPOINT_REFERENCE_DESK_URL;
+    });
+  </script>
+</body>
+</html>

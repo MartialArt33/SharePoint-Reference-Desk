@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PRTG Hyper-V Monitoring Handoff v1.3.7</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!--
+VERSION HISTORY
+06-29-2026 - v1.3.7 - Add PRTG sensor create/recreate setup steps.
+06-29-2026 - v1.3.6 - Update IT Home Page link and subtitle separator.
+06-29-2026 - v1.3.5 - Add favicon, polish headings and TOC tip, move IT Home Page link to subtitle.
+06-29-2026 - v1.3.4 - Add IT Home Page link and make Table of Contents and Overall Flow collapsible/open.
+06-29-2026 - v1.3.3 - Compact section/card spacing, remove heading underlines, and split footer alignment.
+06-29-2026 - v1.3.2 - Removed section-name numbering and made all sections collapsible except Table of Contents and Overall Flow.
+06-29-2026 - v1.3.1 - Removed numbering from Overall Flow headings and moved Data Flow directly below Overall Flow Diagram.
+06-29-2026 - v1.3.0 - Replaced rendered/image flow with HTML architecture diagram and added compact inline item styles.
+06-29-2026 - v1.2.0 - Reduced page text size, added brief overall flow summary, and added rendered flow diagram.
+06-29-2026 - v1.1.0 - Updated current-state setup for parallel monitoring on \\univac-svr1 and \\univac-svr2; collapsed all details by default; added PRTG screenshot reference and production-file verification notes.
+06-29-2026 - v1.0.0 - Initial current-state handoff for PRTG Hyper-V monitoring.
+-->
+<style>
+  :root {
+    --pf-blue: #0078d4;
+    --pf-blue-dark: #106ebe;
+    --pf-bg: #f5f7fb;
+    --pf-border: #d0d7e2;
+    --pf-text: #333;
+    --pf-muted: #666;
+    --pf-card: #fff;
+    --pf-shadow: 0 2px 10px rgba(0,0,0,.08);
+  }
+  html, body { margin:0; padding:0; font-family: Segoe UI, Tahoma, sans-serif; font-size:13px; color:var(--pf-text); background:var(--pf-bg); }
+  p, li, td, th, summary, .mini-card, .note, .warn, .ok { font-size:13px; }
+  a { color:var(--pf-blue); }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size:13px; }
+  pre { background:#fff; border:1px solid var(--pf-border); border-radius:8px; padding:10px; overflow:auto; box-shadow:var(--pf-shadow); white-space:pre; }
+  table { width:100%; border-collapse:collapse; margin:6px 0; }
+  th, td { border:1px solid var(--pf-border); padding:3px 4px; text-align:left; vertical-align:top; }
+  th { background:#eef5fc; }
+  .topbar { background:var(--pf-blue); color:#fff; padding:22px 26px; box-shadow:var(--pf-shadow); }
+  .topbar h1 { margin:0; font-size:22px; }
+  .topbar p { margin:6px 0 0; opacity:.95; }
+  .wrap { max-width:1120px; margin:12px auto; padding:0 8px; }
+  .card { background:var(--pf-card); border:1px solid var(--pf-border); border-radius:10px; box-shadow:var(--pf-shadow); padding:6px 8px; margin:5px 0; }
+  h2 { color:var(--pf-blue); border-bottom:0; padding-bottom:0; margin:6px 0 4px; font-size:15px; }
+  h3 { color:var(--pf-blue-dark); margin:7px 0 4px; font-size:13px; }
+  .toc-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .toc-tip, .muted { color:var(--pf-muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:4px; }
+  .mini-card { border:1px solid var(--pf-border); border-radius:8px; padding:4px; background:#fbfdff; }
+  .mini-card strong { display:block; margin-bottom:2px; color:var(--pf-blue-dark); }
+  details { background:#fff; border:1px solid var(--pf-border); border-radius:8px; padding:4px 5px; margin:4px 0; box-shadow:var(--pf-shadow); }
+  summary { cursor:pointer; font-weight:600; color:var(--pf-blue-dark); }
+  details[open] summary { margin-bottom:3px; }
+  .note { background:#f0f7ff; border-left:4px solid var(--pf-blue); padding:4px 5px; border-radius:6px; }
+  .warn { background:#fff8e6; border-left:4px solid #d18800; padding:4px 5px; border-radius:6px; }
+  .ok { background:#eefaf1; border-left:4px solid #2f8f46; padding:4px 5px; border-radius:6px; }
+  .tight li { margin:2px 0; }
+  .item-tag { display:inline-block; padding:1px 6px; border-radius:5px; border:1px solid var(--pf-border); background:#f8fbff; font-family:Consolas, "Courier New", monospace; font-size:12px; font-weight:700; white-space:nowrap; }
+  .server-tag, .hyperv-tag { color:#0b6a0b; background:#f0fff0; border-color:#8bd18b; }
+  .prtg-tag { color:#003d8f; background:#f0f6ff; border-color:#8fb7f0; }
+  .path-tag, .file-tag, .share-tag { color:#075c13; background:#f5fff5; border-color:#a7dca7; }
+  .config-tag { color:#5b2e91; background:#f8f2ff; border-color:#c8a7ef; }
+  .architecture-diagram { overflow:auto; border:1px solid var(--pf-border); border-radius:8px; background:#fff; padding:5px; box-shadow:var(--pf-shadow); }
+  .flow-grid { display:grid; grid-template-columns:minmax(260px,1fr) 82px minmax(260px,1fr) 82px minmax(210px,.75fr); gap:4px; align-items:center; min-width:880px; }
+  .flow-column { display:flex; flex-direction:column; gap:4px; }
+  .flow-card { border:1px solid var(--pf-border); border-radius:8px; padding:4px 5px; background:#fbfdff; }
+  .flow-card h3 { margin:0 0 3px; border:0; padding:0; font-size:13px; }
+  .flow-card ul { margin:3px 0 0 15px; padding:0; }
+  .flow-card li { margin:2px 0; }
+  .flow-hyperv { border-color:#8bd18b; background:#f8fff8; }
+  .flow-hyperv h3 { color:#0b6a0b; }
+  .flow-prtg { border-color:#8fb7f0; background:#f7fbff; }
+  .flow-prtg h3 { color:#003d8f; }
+  .flow-dashboard { border-color:#b998e8; background:#fbf7ff; }
+  .flow-dashboard h3 { color:#4b238a; }
+  .flow-arrow { text-align:center; color:#0b6a0b; font-weight:700; line-height:1.3; }
+  .flow-arrow .arrow { display:block; font-size:28px; margin-bottom:3px; }
+  .flow-arrow.prtg-out { color:#5b2e91; }
+  .flow-legend { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; color:var(--pf-muted); font-size:12px; }
+
+  .section-wrap { background:transparent; border:0; box-shadow:none; padding:0; margin:0; }
+  .section-wrap > summary { list-style:none; cursor:pointer; color:var(--pf-blue); border-bottom:0; padding-bottom:0; margin:0 0 4px; font-size:15px; font-weight:400; }
+  .section-wrap > summary::-webkit-details-marker { display:none; }
+  .section-wrap > summary::before { content:"▶"; color:var(--pf-blue-dark); font-size:13px; margin-right:8px; }
+  .section-wrap[open] > summary::before { content:"▼"; }
+  .section-wrap > summary.toc-summary { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .section-wrap > summary.toc-summary .toc-title { flex:0 0 auto; }
+  .section-wrap > summary.toc-summary .toc-tip { margin-left:auto; text-align:right; }
+  .topbar a { color:#fff; text-decoration:underline; }
+  footer { background:var(--pf-blue); color:#fff; padding:8px 10px; margin-top:12px; display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+  .footer-left { text-align:left; }
+  .footer-right { text-align:right; margin-left:auto; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>PRTG Hyper-V Monitoring Handoff</h1>
+  <p>Current supported configuration for tracing, maintaining, and updating Silicon Falls Hyper-V monitoring in PRTG.  |  Used on the <a href="Notice.html?from=sharepoint" target="_blank" rel="noreferrer noopener">IT Home Page</a>.</p>
+</header>
+
+<main class="wrap">
+  <section class="card" id="toc">
+    <details class="section-wrap" open>
+      <summary class="toc-summary"><span class="toc-title">Table of Contents</span><span class="toc-tip">Tip: use Ctrl+F to search this page.</span></summary>
+      <ul class="tight">
+        <li><a href="#overall-flow">Overall Flow</a></li>
+        <li><a href="#overall-diagram">Overall Flow Diagram</a></li>
+        <li><a href="#inventory">Key Items at a Glance</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#data-flow">Data Flow</a></li>
+        <li><a href="#channels">PRTG Channels</a></li>
+        <li><a href="#implementation">Implementation / Rebuild Steps</a></li>
+        <li><a href="#maintenance">Maintenance Tasks</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#scripts">Scripts and Configurations</a></li>
+        <li><a href="#open-items">Known Gaps / Verify On Server</a></li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card" id="overall-flow">
+    <details class="section-wrap" open>
+      <summary>Overall Flow</summary>
+      <p>Every minute, a local PowerShell script runs on each Hyper-V server to collect host health, VM, storage, snapshot, and recent error-event data. Each server writes its own XML output and error log to a local PRTG folder. The PRTG server reads those XML files over the hidden shares and displays each host as its own sensor set.</p>
+      <p class="warn"><strong>Production-file rule:</strong> for scripts, configs, and paths, always check the production file on both Hyper-V servers <span class="item-tag server-tag">\\univac-svr1</span> and <span class="item-tag server-tag">\\univac-svr2</span> for the current deployed version.</p>
+    </details>
+  </section>
+
+  <section class="card" id="overall-diagram">
+    <details class="section-wrap">
+      <summary>Overall Flow Diagram</summary>
+    <div class="architecture-diagram" aria-label="PRTG Hyper-V monitoring architecture diagram">
+      <div class="flow-grid">
+        <div class="flow-column">
+          <div class="flow-card flow-hyperv">
+            <h3>Hyper-V server: <span class="item-tag server-tag">\\univac-svr1</span></h3>
+            <ul>
+              <li>Runs generator script every minute.</li>
+              <li>Collects host, VM, disk, snapshot, and event data.</li>
+              <li>Writes XML and error log to <span class="item-tag path-tag">C:\PRTG</span>.</li>
+              <li>Publishes output through <span class="item-tag share-tag">PRTG$</span>.</li>
+            </ul>
+          </div>
+          <div class="flow-card flow-hyperv">
+            <h3>Hyper-V server: <span class="item-tag server-tag">\\univac-svr2</span></h3>
+            <ul>
+              <li>Runs generator script every minute.</li>
+              <li>Collects host, VM, disk, snapshot, and event data.</li>
+              <li>Writes XML and error log to <span class="item-tag path-tag">C:\PRTG</span>.</li>
+              <li>Publishes output through <span class="item-tag share-tag">PRTG$</span>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-arrow"><span class="arrow">→</span>SMB read only</div>
+
+        <div class="flow-column">
+          <div class="flow-card flow-prtg">
+            <h3>PRTG server: <span class="item-tag prtg-tag">\\colossus-svr</span></h3>
+            <ul>
+              <li>Runs one EXE/Script Advanced sensor path per host.</li>
+              <li>Reads XML from each Hyper-V server share.</li>
+              <li>Parses each XML result into PRTG channels.</li>
+              <li>Shows host status text from the XML output.</li>
+            </ul>
+          </div>
+          <div class="flow-card flow-prtg">
+            <h3>Reader scripts / sensors</h3>
+            <ul>
+              <li><span class="item-tag file-tag">Read_univac-svr1_Health.ps1</span></li>
+              <li><span class="item-tag file-tag">Read_univac-svr2_Health.ps1</span></li>
+              <li>Sensor type: <span class="item-tag config-tag">EXE/Script Advanced</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flow-arrow prtg-out"><span class="arrow">→</span>PRTG channels</div>
+
+        <div class="flow-card flow-dashboard">
+          <h3>PRTG dashboards</h3>
+          <ul>
+            <li>Shows gauges for each channel.</li>
+            <li>Displays one sensor set per Hyper-V host.</li>
+            <li>Provides alerts, history, and reporting.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-legend">
+        <span><span class="item-tag server-tag">green</span> Hyper-V server-side work</span>
+        <span><span class="item-tag prtg-tag">blue</span> PRTG server-side work</span>
+        <span><span class="item-tag config-tag">purple</span> PRTG display/configuration</span>
+      </div>
+    </div>
+    </details>
+  </section>
+
+  <section class="card" id="data-flow">
+    <details class="section-wrap">
+      <summary>Data Flow</summary>
+    <ol class="tight">
+      <li>Task Scheduler runs <span class="item-tag file-tag">C:\Scripts\prtg\Hyper-V_Generate_prtg.ps1</span> locally on <span class="item-tag server-tag">\\univac-svr1</span> and <span class="item-tag server-tag">\\univac-svr2</span>.</li>
+      <li>Each script instance auto-detects its host name using <code>$env:COMPUTERNAME.ToLower()</code>.</li>
+      <li>Each host writes <span class="item-tag file-tag">C:\PRTG\&lt;hostname&gt;_Health.xml</span> and <span class="item-tag file-tag">C:\PRTG\&lt;hostname&gt;_ErrorLog.txt</span>.</li>
+      <li>PRTG on <span class="item-tag prtg-tag">\\colossus-svr</span> runs an EXE/Script Advanced reader for each host.</li>
+      <li>The reader pulls XML from <span class="item-tag server-tag">\\univac-svr1\PRTG$\univac-svr1_Health.xml</span> and <span class="item-tag server-tag">\\univac-svr2\PRTG$\univac-svr2_Health.xml</span>.</li>
+      <li>PRTG parses each <code>&lt;result&gt;</code> as a channel and displays the status text panel.</li>
+    </ol>
+    </details>
+  </section>
+
+
+  <section class="card" id="architecture">
+    <details class="section-wrap">
+      <summary>Architecture</summary>
+    <div class="grid">
+      <div class="mini-card"><strong>Hyper-V Host 1</strong><span class="item-tag server-tag">\\univac-svr1</span><br />Runs local health collection and writes <span class="item-tag file-tag">univac-svr1_Health.xml</span>.</div>
+      <div class="mini-card"><strong>Hyper-V Host 2</strong><span class="item-tag server-tag">\\univac-svr2</span><br />Runs local health collection and writes <span class="item-tag file-tag">univac-svr2_Health.xml</span>.</div>
+      <div class="mini-card"><strong>PRTG Server</strong><span class="item-tag prtg-tag">\\colossus-svr</span><br />Runs EXE/Script Advanced reader sensors, one per Hyper-V host.</div>
+      <div class="mini-card"><strong>Shared Output</strong><span class="item-tag share-tag">\\univac-svr1\PRTG$</span><br /><span class="item-tag share-tag">\\univac-svr2\PRTG$</span><br />Hidden shares exposing generated XML to PRTG.</div>
+    </div>
+    </details>
+  </section>
+
+  <section class="card" id="inventory">
+    <details class="section-wrap">
+      <summary>Key Items at a Glance</summary>
+    <table>
+      <thead><tr><th>Computer</th><th>Path / Item</th><th>Purpose</th><th>Runtime / Owner</th></tr></thead>
+      <tbody>
+        <tr><td><span class="item-tag server-tag">\\univac-svr1</span></td><td><span class="item-tag file-tag">C:\Scripts\prtg\Hyper-V_Generate_prtg.ps1</span></td><td>Generator script for host 1. Collects Hyper-V and host metrics, writes XML and error log.</td><td>Task Scheduler on local host.</td></tr>
+        <tr><td><span class="item-tag server-tag">\\univac-svr1</span></td><td><a href="Notice.html?from=file-share">\\univac-svr1\PRTG$\univac-svr1_Health.xml</a></td><td>PRTG-compatible XML read by the PRTG sensor.</td><td>Created/overwritten by generator script.</td></tr>
+        <tr><td><span class="item-tag server-tag">\\univac-svr1</span></td><td><a href="Notice.html?from=file-share">\\univac-svr1\PRTG$\univac-svr1_ErrorLog.txt</a></td><td>Human-readable recent error details used when PRTG reports events.</td><td>Created/overwritten by generator script.</td></tr>
+        <tr><td><span class="item-tag server-tag">\\univac-svr2</span></td><td><span class="item-tag file-tag">C:\Scripts\prtg\Hyper-V_Generate_prtg.ps1</span></td><td>Generator script for host 2. Collects Hyper-V and host metrics, writes XML and error log.</td><td>Task Scheduler on local host.</td></tr>
+        <tr><td><span class="item-tag server-tag">\\univac-svr2</span></td><td><a href="Notice.html?from=file-share">\\univac-svr2\PRTG$\univac-svr2_Health.xml</a></td><td>PRTG-compatible XML read by the PRTG sensor.</td><td>Created/overwritten by generator script.</td></tr>
+        <tr><td><span class="item-tag server-tag">\\univac-svr2</span></td><td><a href="Notice.html?from=file-share">\\univac-svr2\PRTG$\univac-svr2_ErrorLog.txt</a></td><td>Human-readable recent error details used when PRTG reports events.</td><td>Created/overwritten by generator script.</td></tr>
+        <tr><td><span class="item-tag prtg-tag">\\colossus-svr</span></td><td><span class="item-tag path-tag">C:\Program Files (x86)\PRTG Network Monitor\Custom Sensors\EXEXML\</span></td><td>PRTG custom sensor script folder. Contains one reader script per Hyper-V host or a parameterized reader script.</td><td>PRTG Probe Service / sensor security context.</td></tr>
+        <tr><td><span class="item-tag prtg-tag">\\colossus-svr</span></td><td>PRTG device sensors for <span class="item-tag server-tag">\\univac-svr1</span> and <span class="item-tag server-tag">\\univac-svr2</span></td><td>EXE/Script Advanced sensors that read each host XML.</td><td>PRTG UI configuration.</td></tr>
+      </tbody>
+    </table>
+    </details>
+  </section>
+
+
+  <section class="card" id="channels">
+    <details class="section-wrap">
+      <summary>PRTG Channels</summary>
+    <details>
+      <summary>Channels expected on \\univac-svr1</summary>
+      <table>
+        <thead><tr><th>Channel</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>All Error Events last 24 hours</code></td><td>Total selected System + Hyper-V error/critical events from the last 24 hours.</td></tr>
+          <tr><td><code>Disk 0 (C:) Queue</code></td><td>C: disk queue length counter, scaled by the script.</td></tr>
+          <tr><td><code>Disk 2 (MEVol1) Queue</code></td><td>MEVol1 queue length counter.</td></tr>
+          <tr><td><code>Disk 3 (MEVol2) Queue</code></td><td>MEVol2 queue length counter.</td></tr>
+          <tr><td><code>Disk 4 (NASVOL) Queue</code></td><td>NASVOL queue length counter.</td></tr>
+          <tr><td><code>Disk 5 (e: f: g:) Queue</code></td><td>Combined disk label used by the script map.</td></tr>
+          <tr><td><code>Drive - C: Free Space</code></td><td>Rounded free space on C: in GB.</td></tr>
+          <tr><td><code>Snapshots Total</code></td><td>Total Hyper-V snapshots/checkpoints across all VMs.</td></tr>
+          <tr><td><code>VMs Paused/Critical</code></td><td>VMs in Paused or PausedCritical state.</td></tr>
+          <tr><td><code>VMs Running</code></td><td>VMs in Running state.</td></tr>
+          <tr><td><code>Text/status panel</code></td><td>Displays no-error status or latest error-event note.</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details>
+      <summary>Channels expected on \\univac-svr2</summary>
+      <table>
+        <thead><tr><th>Channel</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>All Error Events last 24 hours</code></td><td>Total selected System + Hyper-V error/critical events from the last 24 hours.</td></tr>
+          <tr><td><code>Disk 0 (C:) Queue</code></td><td>C: disk queue length counter, scaled by the script.</td></tr>
+          <tr><td><code>Disk 2 (MEVol1) Queue</code></td><td>MEVol1 queue length counter.</td></tr>
+          <tr><td><code>Disk 3 (MEVol2) Queue</code></td><td>MEVol2 queue length counter.</td></tr>
+          <tr><td><code>Drive - C: Free Space</code></td><td>Rounded free space on C: in GB.</td></tr>
+          <tr><td><code>Snapshots Total</code></td><td>Total Hyper-V snapshots/checkpoints across all VMs.</td></tr>
+          <tr><td><code>VMs Paused/Critical</code></td><td>VMs in Paused or PausedCritical state.</td></tr>
+          <tr><td><code>VMs Running</code></td><td>VMs in Running state.</td></tr>
+          <tr><td><code>Text/status panel</code></td><td>Displays no-error status or latest error-event note.</td></tr>
+        </tbody>
+      </table>
+    </details>
+    </details>
+  </section>
+
+  <section class="card" id="implementation">
+    <details class="section-wrap">
+      <summary>Implementation / Rebuild Steps</summary>
+    <details>
+      <summary>On both Hyper-V hosts</summary>
+      <ol class="tight">
+        <li>Verify <span class="item-tag file-tag">C:\Scripts\prtg\Hyper-V_Generate_prtg.ps1</span> exists on <span class="item-tag server-tag">\\univac-svr1</span> and <span class="item-tag server-tag">\\univac-svr2</span>.</li>
+        <li>Verify <span class="item-tag path-tag">C:\PRTG</span> exists on both hosts.</li>
+        <li>Verify <span class="item-tag path-tag">C:\PRTG</span> is shared as <span class="item-tag share-tag">PRTG$</span> on both hosts.</li>
+        <li>Verify share and NTFS permissions allow the PRTG sensor/probe account read access.</li>
+        <li>Verify the scheduled task exists and runs the generator script on both hosts.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Scheduled Task baseline</summary>
+      <table>
+        <tbody>
+          <tr><th>Computer</th><td><span class="item-tag server-tag">\\univac-svr1</span> and <span class="item-tag server-tag">\\univac-svr2</span></td></tr>
+          <tr><th>Name</th><td>Verify the live task name on each host.</td></tr>
+          <tr><th>Frequency</th><td>Verify on both hosts. Source history mentions more than one interval; production task settings win.</td></tr>
+          <tr><th>Program</th><td><code>powershell.exe</code></td></tr>
+          <tr><th>Arguments</th><td><code>-ExecutionPolicy Bypass -File "C:\Scripts\prtg\Hyper-V_Generate_prtg.ps1"</code></td></tr>
+          <tr><th>Run As</th><td>Verify production task identity on each host.</td></tr>
+          <tr><th>Privileges</th><td>Run with highest privileges.</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details>
+      <summary>On \\colossus-svr</summary>
+      <ol class="tight">
+        <li>Open <span class="item-tag path-tag">C:\Program Files (x86)\PRTG Network Monitor\Custom Sensors\EXEXML\</span>.</li>
+        <li>Verify there is a reader script for each host, or one parameterized reader script used by both sensors.</li>
+        <li>From <span class="item-tag prtg-tag">\\colossus-svr</span>, test both UNC XML paths directly.</li>
+        <li>Verify PRTG has one EXE/Script Advanced sensor for <span class="item-tag server-tag">\\univac-svr1</span> and one for <span class="item-tag server-tag">\\univac-svr2</span>.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Create or recreate PRTG EXE/Script Advanced sensors</summary>
+      <p class="warn"><strong>Before changing sensors:</strong> verify the production reader script and sensor settings on <span class="item-tag prtg-tag">\\colossus-svr</span>. Also verify both Hyper-V output files are current before blaming PRTG. It has enough emotional baggage already.</p>
+      <ol class="tight">
+        <li>On <span class="item-tag prtg-tag">\\colossus-svr</span>, confirm the reader script exists under <span class="item-tag path-tag">C:\Program Files (x86)\PRTG Network Monitor\Custom Sensors\EXEXML\</span>.</li>
+        <li>From <span class="item-tag prtg-tag">\\colossus-svr</span>, confirm these paths open successfully:<br />
+          <a href="Notice.html?from=file-share">\\univac-svr1\PRTG$\univac-svr1_Health.xml</a><br />
+          <a href="Notice.html?from=file-share">\\univac-svr2\PRTG$\univac-svr2_Health.xml</a>
+        </li>
+        <li>In the PRTG web UI, open the appropriate parent device for the Hyper-V host or monitoring group.</li>
+        <li>Select <strong>Add Sensor</strong>, then choose <span class="item-tag config-tag">EXE/Script Advanced</span>.</li>
+        <li>Select the reader script that corresponds to the host, or select the shared reader script and provide the host XML path as the parameter if production uses a parameterized reader.</li>
+        <li>Name the sensor so the host is obvious, using Windows double-backslash format in the description or notes, for example <span class="item-tag server-tag">\\univac-svr1</span> or <span class="item-tag server-tag">\\univac-svr2</span>.</li>
+        <li>Set the security context/service account so the sensor can read both the hidden share and the file. Confirm this against the existing production sensor before changing it.</li>
+        <li>Set the scan interval to match or trail the generator schedule. Do not scan faster than the XML is generated.</li>
+        <li>Save the sensor and confirm PRTG creates the expected channels from the XML.</li>
+        <li>Compare the new channel list against the <a href="#channels">PRTG Channels</a> section, then apply any production-specific channel names, units, limits, or map/dashboard display settings.</li>
+      </ol>
+      <p class="note"><strong>Recreate rule:</strong> if XML channel names or channel order changed, delete and recreate the affected PRTG sensor so PRTG rebuilds channel metadata cleanly.</p>
+    </details>
+    </details>
+  </section>
+
+  <section class="card" id="maintenance">
+    <details class="section-wrap">
+      <summary>Maintenance Tasks</summary>
+    <details>
+      <summary>Before editing scripts or PRTG sensors</summary>
+      <ul class="tight">
+        <li>Check <span class="item-tag file-tag">C:\Scripts\prtg\Hyper-V_Generate_prtg.ps1</span> on both <span class="item-tag server-tag">\\univac-svr1</span> and <span class="item-tag server-tag">\\univac-svr2</span>.</li>
+        <li>Compare versions and modification dates before changing either copy.</li>
+        <li>If changing logic, update both servers or intentionally document why one differs.</li>
+        <li>After changing XML channel names or order, be prepared to recreate PRTG sensors so PRTG rebuilds channels cleanly.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Change event lookback window</summary>
+      <p>Edit <code>$DaysBack</code> in <span class="item-tag file-tag">Hyper-V_Generate_prtg.ps1</span> on both Hyper-V hosts. Current supported display is “last 24 hours,” so production should normally use <code>$DaysBack = 1</code>.</p>
+    </details>
+    <details>
+      <summary>Add or remove monitored event logs</summary>
+      <p>Edit the <code>$hyperVLogs</code> array. Make the same intended change on both hosts unless there is a documented host-specific reason not to.</p>
+    </details>
+    <details>
+      <summary>Change disk queue channels</summary>
+      <p>Edit the <code>$diskMap</code> switch block. It is intentionally host-specific because <span class="item-tag server-tag">\\univac-svr1</span> and <span class="item-tag server-tag">\\univac-svr2</span> expose different disks.</p>
+    </details>
+    <details>
+      <summary>Change channel order or names</summary>
+      <p>Channel order is controlled by the order of XML <code>&lt;result&gt;</code> blocks. Changing channel names/order may require deleting and recreating the PRTG sensor. PRTG likes to remember old channel metadata, because apparently nostalgia is a monitoring feature.</p>
+    </details>
+    </details>
+  </section>
+
+  <section class="card" id="troubleshooting">
+    <details class="section-wrap">
+      <summary>Troubleshooting</summary>
+    <details>
+      <summary>PRTG sensor is down or says file not found</summary>
+      <ol class="tight">
+        <li>From <span class="item-tag prtg-tag">\\colossus-svr</span>, browse to <span class="item-tag server-tag">\\univac-svr1\PRTG$\univac-svr1_Health.xml</span>.</li>
+        <li>From <span class="item-tag prtg-tag">\\colossus-svr</span>, browse to <span class="item-tag server-tag">\\univac-svr2\PRTG$\univac-svr2_Health.xml</span>.</li>
+        <li>Confirm the PRTG sensor account has share and NTFS read permission on both hosts.</li>
+        <li>Confirm the reader script path is under <code>Custom Sensors\EXEXML</code>.</li>
+        <li>Run each reader script manually on <span class="item-tag prtg-tag">\\colossus-svr</span>.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>XML file is stale</summary>
+      <ol class="tight">
+        <li>On the affected Hyper-V host, check the timestamp on <span class="item-tag file-tag">C:\PRTG\&lt;hostname&gt;_Health.xml</span>.</li>
+        <li>Run the scheduled task manually on that host.</li>
+        <li>Run <code>powershell.exe -ExecutionPolicy Bypass -File "C:\Scripts\prtg\Hyper-V_Generate_prtg.ps1"</code> manually from an elevated PowerShell session on that host.</li>
+        <li>If the XML contains <code>&lt;error&gt;1&lt;/error&gt;</code>, read the <code>&lt;text&gt;</code> message.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Event count looks wrong</summary>
+      <ol class="tight">
+        <li>Check <code>$DaysBack</code> on both production script copies.</li>
+        <li>Compare with Event Viewer custom view for Hyper-V Error/Critical events on the same server.</li>
+        <li>Review <span class="item-tag file-tag">C:\PRTG\&lt;hostname&gt;_ErrorLog.txt</span>.</li>
+        <li>Verify the target logs in <code>$hyperVLogs</code> still exist on the host.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Disk queue channels missing or wrong</summary>
+      <ol class="tight">
+        <li>On the affected host, run <code>Get-Counter '\PhysicalDisk(*)\Avg. Disk Queue Length'</code>.</li>
+        <li>Compare returned disk numbers to the host-specific <code>$diskMap</code>.</li>
+        <li>Update <code>$diskMap</code> if Windows disk numbering changed.</li>
+        <li>Recreate the PRTG sensor if channel names/order changed.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Channels do not match screenshot or script output</summary>
+      <p>Compare the production XML, the script’s XML output order, and the PRTG channel list. If the XML changed after the sensor was created, recreate the sensor to force PRTG to rebuild channel metadata.</p>
+    </details>
+    </details>
+  </section>
+
+  <section class="card" id="scripts">
+    <details class="section-wrap">
+      <summary>Scripts and Configurations</summary>
+    <p class="warn"><strong>Production-file note:</strong> these blocks document the supported configuration pattern. Always compare against the production files on both <span class="item-tag server-tag">\\univac-svr1</span> and <span class="item-tag server-tag">\\univac-svr2</span> before editing or copying anything.</p>
+    <details>
+      <summary>Hyper-V_Generate_prtg.ps1 - runs locally on both Hyper-V servers</summary>
+      <pre><code># Hyper-V_Generate_prtg.ps1
+# Generates health data for PRTG from a Hyper-V host
+# Output: &lt;OutputPath&gt;\&lt;ServerName&gt;_Health.xml and &lt;ServerName&gt;_ErrorLog.txt
+
+# Version History
+
+### 6/18/25 ###
+# v1.2.0 Units removed for clean display in PRTG
+# v1.2.1 Disk volumes now in GB with units; added blank units elsewhere
+# v1.2.2 Removed all &lt;unit&gt; tags again (manual unit config in PRTG)
+# v1.2.3 Snippet length for &lt;text&gt; moved to variable $TextSnippetLength (default 250)
+# v1.2.4 Replaced hardcoded server name with $ServerName for reuse, auto-detected from environment via $env:COMPUTERNAME.ToLower()
+# v1.2.5 Added timestamp to &lt;text&gt; for most recent event; sort events descending
+# v1.2.6 Fixed EventLog collection type mismatch causing script error
+# v1.2.7 Fixed variable parsing in &lt;text&gt;; added event timestamp prefix; all events now sorted newest first
+# v1.2.8 Added error count to Event Viewer header note
+# v1.2.9 Added queue length for C: and _Total
+# v1.3.0 Fixed repeated headers in error log and null array bug in XML generation
+
+#### 6/24/25 ###
+# v1.5.0 Production Release
+# v1.5.1 Multiplied Queue Length - C: by 100 for PRTG compatibility; removed Queue Length - Total
+
+#### 6/26/25 ###
+# v1.5.2 Replaced C: disk queue length with accurate Avg. Disk Queue Length counter from PhysicalDisk(0 C:)
+# v1.5.3 Temporary test with value *10000 for visual testing
+# v1.5.4 Reverted to *100 and restored channel name to &#x27;Queue Length - C:&#x27;
+# v1.6.0 Added per-disk queue metrics using static name map
+# v1.6.1 Renamed queue length channels to start with disk name for better visibility in maps
+
+$ErrorActionPreference = &quot;Stop&quot;
+
+$ServerName = $env:COMPUTERNAME.ToLower()
+$OutputPath = &quot;C:\PRTG&quot;
+$DaysBack = 1
+$TextSnippetLength = 250
+$startTime = (Get-Date).AddDays(-$DaysBack)
+
+try {
+    if (-not (Test-Path $OutputPath)) {
+        New-Item -ItemType Directory -Path $OutputPath -Force | Out-Null
+    }
+
+    $sysEventIDs = @(7, 9, 11, 41, 51, 129, 153, 2004)
+    $sysErrors = Get-WinEvent -FilterHashtable @{
+        LogName = &#x27;System&#x27;
+        ID = $sysEventIDs
+        Level = 1,2
+        StartTime = $startTime
+    } -ErrorAction SilentlyContinue
+
+    $hyperVLogs = @(
+        &#x27;Microsoft-Windows-Hyper-V-Config-Admin&#x27;,
+        &#x27;Microsoft-Windows-Hyper-V-High-Availability-Admin&#x27;,
+        &#x27;Microsoft-Windows-Hyper-V-Hypervisor-Admin&#x27;,
+        &#x27;Microsoft-Windows-Hyper-V-VID-Admin&#x27;,
+        &#x27;Microsoft-Windows-Hyper-V-VMMS-Admin&#x27;,
+        &#x27;Microsoft-Windows-Hyper-V-VMMS-Networking&#x27;,
+        &#x27;Microsoft-Windows-Hyper-V-VMMS-Storage&#x27;,
+        &#x27;Microsoft-Windows-Hyper-V-Worker-Admin&#x27;
+    )
+
+    $hvEvents = foreach ($log in $hyperVLogs) {
+        Get-WinEvent -FilterHashtable @{
+            LogName = $log
+            Level = 1,2
+            StartTime = $startTime
+        } -ErrorAction SilentlyContinue
+    }
+
+    $totalErrors = ($sysErrors.Count + $hvEvents.Count)
+
+    $errorLog = @()
+    $note = &quot;$totalErrors error(s) reported in the last 24 hours. See $ServerName Event Viewer for details.&quot;
+    $errorLog += $note
+    $errorLog += &quot;-&quot; * $note.Length
+
+    $allEvents = @() + $sysErrors + $hvEvents | Sort-Object TimeCreated -Descending
+    $snippet = &quot;&quot;
+    $snippetTime = &quot;&quot;
+    $divider = &quot;-&quot; * $note.Length
+    $first = $true
+
+    foreach ($event in $allEvents) {
+        if (-not $first) { $errorLog += $divider }
+        $first = $false
+        $errorLog += &quot;TimeCreated: $($event.TimeCreated)&quot;
+        $errorLog += &quot;Source: $($event.ProviderName)&quot;
+        $errorLog += &quot;EventID: $($event.Id)&quot;
+        $errorLog += &quot;Message: $($event.Message)&quot;
+        $errorLog += &quot;&quot;
+
+        if (-not $snippet) {
+            $snippetTime = $event.TimeCreated.ToString(&quot;MM/dd/yyyy HH:mm:ss&quot;)
+            $snippet = $event.Message.Substring(0, [Math]::Min($event.Message.Length, $TextSnippetLength))
+        }
+    }
+
+    Set-Content -Path &quot;$OutputPath\${ServerName}_ErrorLog.txt&quot; -Value $errorLog -Encoding UTF8
+
+    # == Queue Length per Disk ==
+    $diskQueue = @{}
+    $samples = (Get-Counter &#x27;\PhysicalDisk(*)\Avg. Disk Queue Length&#x27;).CounterSamples
+
+    foreach ($sample in $samples) {
+        if ($sample.Path -match &#x27;physicaldisk\((\d+)&#x27;) {
+            $diskNum = [int]$matches[1]
+            $val = [math]::Round($sample.CookedValue * 100)
+            $diskQueue[$diskNum] = $val
+        }
+    }
+
+    # == Map Disk Numbers to Friendly Names ==
+    $diskMap = @{}
+    switch ($ServerName) {
+        &quot;univac-svr1&quot; {
+            $diskMap = @{
+                0 = &quot;Disk 0 (C:)&quot;
+                2 = &quot;Disk 2 (MEVol1)&quot;
+                3 = &quot;Disk 3 (MEVol2)&quot;
+                4 = &quot;Disk 4 (NASVOL)&quot;
+                5 = &quot;Disk 5 (e: f: g:)&quot;
+            }
+        }
+        &quot;univac-svr2&quot; {
+            $diskMap = @{
+                0 = &quot;Disk 0 (C:)&quot;
+                2 = &quot;Disk 2 (MEVol1)&quot;
+                3 = &quot;Disk 3 (MEVol2)&quot;
+                # NASVOL not included if DiskNumber is unknown
+            }
+        }
+    }
+
+    # == VM Info ==
+    $vms = Get-VM
+    $runningVMs = $vms | Where-Object { $_.State -eq &#x27;Running&#x27; }
+    $pausedOrCritical = $vms | Where-Object { $_.State -eq &#x27;PausedCritical&#x27; -or $_.State -eq &#x27;Paused&#x27; }
+
+    # == Snapshot Stats ==
+    $snapshotCount = 0
+    foreach ($vm in $vms) {
+        $snapshots = Get-VMSnapshot -VMName $vm.Name -ErrorAction SilentlyContinue
+        $snapshotCount += $snapshots.Count
+    }
+
+    # == Disk Space ==
+    $vols = Get-Volume | Where-Object { $_.DriveType -eq &#x27;Fixed&#x27; }
+    $cDriveFree = ($vols | Where-Object { $_.DriveLetter -eq &#x27;C&#x27; }).SizeRemaining / 1GB
+    $cDriveFree = [math]::Round($cDriveFree)
+
+    # == Build XML ==
+    $xml = &quot;&lt;prtg&gt;&quot;
+    $xml += &quot;&lt;result&gt;&lt;channel&gt;All Error Events last 24 hours&lt;/channel&gt;&lt;value&gt;$totalErrors&lt;/value&gt;&lt;/result&gt;&quot;
+    $xml += &quot;&lt;result&gt;&lt;channel&gt;Drive - C:&lt;/channel&gt;&lt;value&gt;$cDriveFree&lt;/value&gt;&lt;/result&gt;&quot;
+    $xml += &quot;&lt;result&gt;&lt;channel&gt;Snapshots Total&lt;/channel&gt;&lt;value&gt;$snapshotCount&lt;/value&gt;&lt;/result&gt;&quot;
+    $xml += &quot;&lt;result&gt;&lt;channel&gt;VMs Paused/Critical&lt;/channel&gt;&lt;value&gt;$($pausedOrCritical.Count)&lt;/value&gt;&lt;/result&gt;&quot;
+    $xml += &quot;&lt;result&gt;&lt;channel&gt;VMs Running&lt;/channel&gt;&lt;value&gt;$($runningVMs.Count)&lt;/value&gt;&lt;/result&gt;&quot;
+
+    foreach ($disk in $diskMap.Keys) {
+        if ($diskQueue.ContainsKey($disk)) {
+            $val = $diskQueue[$disk]
+            $label = $diskMap[$disk]
+            $xml += &quot;&lt;result&gt;&lt;channel&gt;$label Queue Length&lt;/channel&gt;&lt;value&gt;$val&lt;/value&gt;&lt;/result&gt;&quot;
+        }
+    }
+
+    $note = if ($snippet) {
+        &quot;${snippetTime}: $snippet... See \\$ServerName\prtg\${ServerName}_ErrorLog.txt    :&quot;
+    } else {
+        &quot;OK&quot;
+    }
+
+    $xml += &quot;&lt;text&gt;$([System.Security.SecurityElement]::Escape($note))&lt;/text&gt;&quot;
+    $xml += &quot;&lt;/prtg&gt;&quot;
+
+    [System.IO.File]::WriteAllText(&quot;$OutputPath\${ServerName}_Health.xml&quot;, $xml, [System.Text.UTF8Encoding]::new($false))
+}
+catch {
+    $fail = &quot;&lt;prtg&gt;&lt;error&gt;1&lt;/error&gt;&lt;text&gt;Script error: $($_.Exception.Message)&lt;/text&gt;&lt;/prtg&gt;&quot;
+    [System.IO.File]::WriteAllText(&quot;C:\PRTG\${ServerName}_Health.xml&quot;, $fail, [System.Text.UTF8Encoding]::new($false))
+}</code></pre>
+    </details>
+    <details>
+      <summary>Reader script example - \\univac-svr1 XML reader on \\colossus-svr</summary>
+      <pre><code>param(
+    [string]$ComputerName = &#x27;univac-svr1&#x27;,
+    [string]$ShareName = &#x27;PRTG$&#x27;
+)
+
+$xmlPath = &quot;\\$ComputerName\$ShareName\${ComputerName}_Health.xml&quot;
+
+if (Test-Path -LiteralPath $xmlPath) {
+    Get-Content -LiteralPath $xmlPath -Raw
+}
+else {
+    &quot;&lt;prtg&gt;&lt;error&gt;1&lt;/error&gt;&lt;text&gt;File not found: $xmlPath&lt;/text&gt;&lt;/prtg&gt;&quot;
+}</code></pre>
+    </details>
+    <details>
+      <summary>Reader script example - \\univac-svr2 XML reader on \\colossus-svr</summary>
+      <pre><code>param(
+    [string]$ComputerName = &#x27;univac-svr2&#x27;,
+    [string]$ShareName = &#x27;PRTG$&#x27;
+)
+
+$xmlPath = &quot;\\$ComputerName\$ShareName\${ComputerName}_Health.xml&quot;
+
+if (Test-Path -LiteralPath $xmlPath) {
+    Get-Content -LiteralPath $xmlPath -Raw
+}
+else {
+    &quot;&lt;prtg&gt;&lt;error&gt;1&lt;/error&gt;&lt;text&gt;File not found: $xmlPath&lt;/text&gt;&lt;/prtg&gt;&quot;
+}</code></pre>
+    </details>
+    <details>
+      <summary>Event Viewer Custom View Query - Hyper-V Error/Critical Events</summary>
+      <pre><code>&lt;QueryList&gt;
+  &lt;Query Id=&quot;0&quot; Path=&quot;System&quot;&gt;
+    &lt;Select Path=&quot;System&quot;&gt;*[System[Provider[@Name=&#x27;Microsoft-Windows-Hyper-V-Hypervisor&#x27;] and (Level=1 or Level=2)]]&lt;/Select&gt;
+  &lt;/Query&gt;
+  &lt;Query Id=&quot;1&quot; Path=&quot;Microsoft-Windows-Hyper-V-Config-Admin&quot;&gt;
+    &lt;Select Path=&quot;Microsoft-Windows-Hyper-V-Config-Admin&quot;&gt;*[System[(Level=1 or Level=2)]]&lt;/Select&gt;
+  &lt;/Query&gt;
+  &lt;Query Id=&quot;2&quot; Path=&quot;Microsoft-Windows-Hyper-V-High-Availability-Admin&quot;&gt;
+    &lt;Select Path=&quot;Microsoft-Windows-Hyper-V-High-Availability-Admin&quot;&gt;*[System[(Level=1 or Level=2)]]&lt;/Select&gt;
+  &lt;/Query&gt;
+  &lt;Query Id=&quot;3&quot; Path=&quot;Microsoft-Windows-Hyper-V-Hypervisor-Admin&quot;&gt;
+    &lt;Select Path=&quot;Microsoft-Windows-Hyper-V-Hypervisor-Admin&quot;&gt;*[System[(Level=1 or Level=2)]]&lt;/Select&gt;
+  &lt;/Query&gt;
+  &lt;Query Id=&quot;5&quot; Path=&quot;Microsoft-Windows-Hyper-V-VID-Admin&quot;&gt;
+    &lt;Select Path=&quot;Microsoft-Windows-Hyper-V-VID-Admin&quot;&gt;*[System[(Level=1 or Level=2)]]&lt;/Select&gt;
+  &lt;/Query&gt;
+  &lt;Query Id=&quot;6&quot; Path=&quot;Microsoft-Windows-Hyper-V-VMMS-Admin&quot;&gt;
+    &lt;Select Path=&quot;Microsoft-Windows-Hyper-V-VMMS-Admin&quot;&gt;*[System[(Level=1 or Level=2)]]&lt;/Select&gt;
+  &lt;/Query&gt;
+  &lt;Query Id=&quot;7&quot; Path=&quot;Microsoft-Windows-Hyper-V-VMMS-Networking&quot;&gt;
+    &lt;Select Path=&quot;Microsoft-Windows-Hyper-V-VMMS-Networking&quot;&gt;*[System[(Level=1 or Level=2)]]&lt;/Select&gt;
+  &lt;/Query&gt;
+  &lt;Query Id=&quot;8&quot; Path=&quot;Microsoft-Windows-Hyper-V-VMMS-Storage&quot;&gt;
+    &lt;Select Path=&quot;Microsoft-Windows-Hyper-V-VMMS-Storage&quot;&gt;*[System[(Level=1 or Level=2)]]&lt;/Select&gt;
+  &lt;/Query&gt;
+  &lt;Query Id=&quot;9&quot; Path=&quot;Microsoft-Windows-Hyper-V-Worker-Admin&quot;&gt;
+    &lt;Select Path=&quot;Microsoft-Windows-Hyper-V-Worker-Admin&quot;&gt;*[System[(Level=1 or Level=2)]]&lt;/Select&gt;
+  &lt;/Query&gt;
+&lt;/QueryList&gt;</code></pre>
+    </details>
+    </details>
+  </section>
+
+  <section class="card" id="open-items">
+    <details class="section-wrap">
+      <summary>Known Gaps / Verify On Server</summary>
+    <div class="warn">
+      <p><strong>Verify these directly on production before treating the page as fully audited:</strong></p>
+      <ul class="tight">
+        <li>Exact scheduled task name and frequency on <span class="item-tag server-tag">\\univac-svr1</span>.</li>
+        <li>Exact scheduled task name and frequency on <span class="item-tag server-tag">\\univac-svr2</span>.</li>
+        <li>Exact PRTG sensor names in the PRTG UI.</li>
+        <li>Exact PRTG security context / service account used to read both <span class="item-tag share-tag">PRTG$</span> shares.</li>
+        <li>Whether the PRTG reader is one parameterized script or two host-specific scripts.</li>
+        <li>Whether the map labels are manually renamed in PRTG or directly driven by XML channel names.</li>
+      </ul>
+    </div>
+    </details>
+  </section>
+</main>
+<footer>
+  <small class="footer-left">06-29-2026 | Art Malin / ChatGPT - add PRTG sensor setup steps</small>
+  <small class="footer-right">PRTG_HyperV_Monitoring_Handoff_v1.3.7_prtg-sensor-setup.html</small>
+</footer>
+
+</body>
+</html>

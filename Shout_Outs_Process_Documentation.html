@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+<!--
+PROCESS DOCUMENT VERSION HISTORY
+v7.4.2 - 09-25-2026 - Added source-proven NITRO Workflows to Index and reformatted the Process Flow PNG to the approved wide layout.
+v7.3.8 - 09-17-2026 - Corrected SRD header links and aligned the process-output version with DocGen v7.3.8.
+v7.3.5 - 09-08-2026 - Full Existing Process source-first refresh; preserved Index byte-for-byte; applied DocGen v7.3.5 header/support and packaging.
+v7.3.0 - 09-01-2026 - Narrative Refresh from current source and process narrative; applied DocGen v7.3.0 header and support controls.
+v7.2.3 - 08-19-2026 - Refreshed process narrative and downstream sections from current source.
+v7.1.1 - 08-19-2026 - Renamed section title "Process Inventory Reference" to "Index".
+-->
+<title>Spotlights/Shout_Outs Process Documentation v7.4.2</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+
+
+
+<style>
+:root {
+  --blue: #0d6efd;
+  --bg: #f4f7f9;
+  --text: #1a1a1a;
+  --muted: #666;
+  --link: var(--blue);
+  --border: #d0d7de;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+li { margin: 4px 0; }
+
+header,
+footer {
+  background: var(--blue);
+  color: #fff;
+}
+
+header { padding: 14px 20px; }
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+header .subtitle {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 12px auto 24px;
+  padding: 0 16px;
+}
+
+footer {
+  padding: 10px 20px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.section {
+  margin: 18px 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.section > h2 {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 4px;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 12px;
+  font-size: 13px;
+  margin: 0;
+  color: var(--text);
+}
+
+.label {
+  font-weight: 600;
+  color: #000;
+}
+
+details { margin-top: 6px; }
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue);
+  user-select: none;
+  list-style: none;
+}
+
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▶ "; font-size: 11px; }
+details[open] > summary::before { content: "▼ "; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  margin-left: 0;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+th {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.group-row td {
+  padding: 3px 8px;
+  line-height: 1.1;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.group-header td {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.group-header td a { color: #ffffff; }
+
+.indent-22 { margin-left: 22px; }
+.indent-22 ul,
+.indent-22 ol { margin-left: 0; }
+.indent-22 table { margin-left: 0; }
+.text-black { color: #000; }
+
+.small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #000;
+}
+
+.dp-sep {
+  margin: 0 6px;
+  color: var(--muted);
+}
+
+.entry-point-scheduled {
+  display: inline-block;
+  margin: 1px 4px 1px 0;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.entry-point-scheduled a {
+  color: #ffffff;
+}
+
+.entry-point-scheduled--nitro {
+  background: #F59E0B;
+}
+
+.entry-point-scheduled--pa {
+  background: #2563EB;
+}
+
+.dp-action {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border-left: 5px solid rgba(13,110,253,0.35);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.dp-action--person { border-left-color: #0d6efd; }
+.dp-action--system { border-left-color: #198754; }
+
+.dp-col {
+  display: inline-block;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+a.internal-link {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(13, 110, 253, 0.45);
+}
+a.internal-link:hover { text-decoration: underline; }
+
+.faq-list { display: grid; gap: 8px; }
+.faq-item { border: 1px solid var(--border); border-radius: 8px; background: #ffffff; }
+.faq-item > summary { font-size: 14px; padding: 10px 12px; }
+.faq-item > div { padding: 0 12px 12px 12px; }
+
+ul.dp-steps {
+  margin: 0;
+  padding-left: 18px;
+}
+
+ul.dp-steps > li { margin: 6px 0; }
+
+ul.dp-steps ul.dp-choices {
+  margin-top: 4px;
+  padding-left: 18px;
+}
+
+ul.dp-steps ul.dp-choices > li { margin: 3px 0; }
+
+.dp-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dp-meta-sys,
+.dp-meta-it,
+.dp-meta-gotcha {
+  display: block;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  list-style: none;
+  font-style: normal;
+}
+
+.dp-meta-sys {
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+}
+.dp-meta-it {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+}
+.dp-meta-gotcha {
+  color: #aa4a4a;
+  background: #ffe8e6;
+  border: 1px solid #f2a7a0;
+}
+
+
+.dp-label {
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.mermaid { margin-top: 8px; }
+.mermaid svg { max-width: 100%; height: auto; background: #ffffff; }
+.mermaid .edgeLabel { font-size: 11px; font-weight: 400; }
+.mermaid .edgeLabel rect { fill: #ffffff; }
+
+.badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 9px;
+  height: 12px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.badge-nitro { background: #F59E0B; }
+.badge-powerautomate { background: #2563EB; }
+
+.diagram-legend { margin: 0 0 10px 0; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; background: #ffffff; display: inline-block; max-width: 100%; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+.diagram-legend-title { display: none; }
+.legend-grid { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; }
+.legend-item { display: flex; align-items: center; gap: 4px; min-height: 14px; font-size: 10px; line-height: 1.15; white-space: nowrap; }
+.swatch { display: inline-block; width: 17px; height: 9px; border-radius: 3px; border: 2px solid #64748b; background: #fff; }
+.swatch.form { border-color: #f59e0b; background: #fef3c7; }
+.swatch.wf { border-color: #2563eb; background: #fef3c7; }
+.swatch.ca { border-color: #dc2626; background: #fef3c7; }
+.swatch.pa { border-color: #2563eb; background: #eef6ff; }
+.swatch.list { border-width: 1px; border-color: #64748b; background: #f1f5f9; border-radius: 5px; }
+.swatch.sublist { border-width: 1px; border-style: dashed; border-color: #94a3b8; background: #f8fafc; border-radius: 5px; }
+#process-components tr.component-child-row > td:first-child { padding-left: 28px; font-size: 11px; }
+/* Form-associated button and link rows use the doubled first-level indent and no hierarchy arrow. */
+.config-child-row td:first-child { padding-left: 28px; font-size: 12px; }
+.config-child-row td:first-child::before { content: none; }
+.config-child-row .config-detail { margin-left: 0; }
+#process-components table,
+#process-components th,
+#process-components td,
+#process-components a {
+  font-size: 11px;
+}
+
+#process-components > details > summary {
+  font-size: 15px;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3),
+#process-components .list-detail-group,
+#process-components .list-detail-group summary,
+#process-components .view-line,
+#process-components .json-item-detail,
+#process-components .json-item-detail summary,
+#process-components .json-item,
+#process-components .json-item pre,
+#process-components .config-detail,
+#process-components .config-detail summary,
+#process-components .config-detail pre {
+  font-size: 10px;
+}
+
+.list-name-cell > .list-detail-group {
+  margin: 2px 0 0 28px;
+  padding: 0;
+  border: 0;
+  font-size: 10px;
+  line-height: 1.25;
+}
+.list-name-cell > .list-detail-group > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+  border: 0;
+}
+.list-name-cell > .list-detail-group > summary::before,
+.list-name-cell .json-item-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+  font-size: 8px;
+}
+.list-name-cell > .list-detail-group[open] > summary::before,
+.list-name-cell .json-item-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+.view-line, .json-item-detail { margin: 2px 0 2px 18px; }
+.json-item-detail > summary {
+  font-weight: 600;
+  color: var(--blue);
+  padding: 0;
+}
+.json-item { margin: 0; }
+.json-item-label { font-weight: 600; color: var(--blue); }
+.json-item pre { margin: 3px 0 5px 0; }
+.trigger-line {
+  display: block;
+  margin: 1px 0;
+}
+
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  font-size: 10px;
+}
+
+.config-detail {
+  margin: 3px 0 3px 22px;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.config-detail > summary {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  padding: 1px 0;
+}
+
+.config-detail > summary::before {
+  content: "\25B6  ";
+  color: #64748b;
+}
+
+details.config-detail[open] > summary::before {
+  content: "\25BC  ";
+}
+
+.config-detail pre,
+.json-item pre {
+  margin: 4px 0 0 0;
+  padding: 6px 8px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+
+
+
+/* v8.4.10 DocGen formatting locks */
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary::before { color: var(--blue); }
+.overview { border: 0; }
+.overview .label { font-weight: 600; color: #000; }
+.process-components-table th:nth-child(2),
+.process-components-table td:nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+}
+.process-components-table td:nth-child(4) { white-space: normal; }
+.group-row td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Template-only regression patch: v2.3.7-compatible display adjustments */
+.section > h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.section > details > summary {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--blue);
+  font-weight: 600;
+  border-bottom: none;
+  padding-bottom: 0;
+  text-decoration: none;
+}
+.section > details > summary::before { color: var(--blue); }
+.section summary,
+.section summary:hover,
+.section summary:focus {
+  text-decoration: none;
+}
+.overview { border: 0; }
+.overview .label {
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+}
+#process-components table {
+  table-layout: auto;
+}
+#process-components th:nth-child(1),
+#process-components td:nth-child(1),
+#process-components th:nth-child(2),
+#process-components td:nth-child(2),
+#process-components th:nth-child(3),
+#process-components td:nth-child(3) {
+  white-space: nowrap;
+}
+#process-components th:nth-child(2),
+#process-components td:nth-child(2) {
+  width: 1%;
+}
+#process-components td:nth-child(4) { white-space: normal; }
+#process-components .group-row td,
+#process-components .group-header td,
+.group-row td,
+.group-header td {
+  text-align: left;
+  padding: 3px 8px;
+  line-height: 1.1;
+  height: 19px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+#internal-flow-routing-and-details > details > div > details {
+  margin: 6px 0;
+}
+#internal-flow-routing-and-details > details > div > details > summary {
+  color: #000;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: none;
+  padding: 4px 0;
+}
+#internal-flow-routing-and-details .dp-action {
+  margin: 6px 0 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.emoji-legend {
+  margin: 4px 0 8px 0;
+  padding: 5px 7px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.15;
+}
+.emoji-legend span { white-space: nowrap; }
+
+
+/* Batch 3 overview legend layout: keep overview details and compact emoji legend side by side. */
+.overview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: start;
+}
+.overview-layout .overview {
+  margin: 0;
+}
+.emoji-legend--overview {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 3px 10px;
+  align-content: start;
+  justify-content: start;
+}
+@media (max-width: 900px) {
+  .overview-layout {
+    grid-template-columns: 1fr;
+  }
+  .emoji-legend--overview {
+    grid-template-columns: repeat(2, max-content);
+    justify-self: start;
+  }
+}
+
+
+#issues-needs-review > details > summary,
+#issues-needs-review > details > summary::before {
+  color: #800000;
+}
+
+.process-flow-image img { border: 1px solid #cbd5e1; border-radius: 8px; background:#fff; }
+.legacy-flow-card { margin: 10px 0 4px 22px; padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+.legacy-flow-card > .section { margin-left: 0; margin-right: 0; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<script>
+/*
+Created: 05-22-2026
+Author: OpenAI
+Description: Template-only display cleanup for DocGen generated HTML. Adjusts Process Components presentation without changing generated data.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  var pc = document.querySelector("#process-components table tbody");
+  if (pc) {
+    var inSharePointLists = false;
+    Array.prototype.forEach.call(pc.rows, function (row) {
+      if (row.classList.contains("group-row") || row.classList.contains("group-header")) {
+        var groupText = (row.textContent || "").trim().toUpperCase();
+        inSharePointLists = groupText === "SHAREPOINT LISTS";
+        return;
+      }
+      if (inSharePointLists && row.cells.length > 1) {
+        row.cells[1].innerHTML = "";
+      }
+    });
+  }
+
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+
+<script>
+/*
+Created: 04-17-2026
+Author: OpenAI
+Description: Initialize Mermaid for relationship and high-level process diagrams.
+*/
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+      securityLevel: "loose"
+    });
+  }
+});
+</script>
+<!-- Generated from Shout_Outs_extracted_data_v7.3.5.zip; technical process data limited to the six extracted JSON files; presentation wording also uses the finalized Overlay and Narrative. -->
+
+<style>
+.walkthrough-artifact.nitro-form { color:#f59e0b; font-weight:700; }
+.walkthrough-artifact.ms-form { color:#00796b; font-weight:700; }
+.walkthrough-artifact.wf { color:#198754; font-weight:700; }
+.walkthrough-artifact.ca { color:#dc2626; font-weight:700; }
+.walkthrough-artifact.pa { color:#2563eb; font-weight:700; }
+.walkthrough-artifact.app { color:#742774; font-weight:700; }
+</style>
+
+<style>
+/* v7.3.8 canonical flat process header/support bundle */
+.process-header-main,
+.process-header-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto;
+  max-width: 1100px;
+}
+.process-header-main { justify-content: space-between; }
+.header-title-row { align-items: baseline; display: flex; flex-wrap: wrap; gap: 10px; }
+.header-title { font-size: 20px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.header-site { color: rgba(255,255,255,.9); font-size: 18px; line-height: 1; white-space: nowrap; }
+.header-actions { display: flex; }
+.process-header-nav { margin-top: 4px; }
+.header-links { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; width: 100%; }
+.header-links a,
+.header-link-action,
+.topbar-action-button { color: rgba(255,255,255,.96); text-decoration: none; }
+.header-links a:hover,
+.header-links a:focus,
+.header-link-action:hover,
+.header-link-action:focus { text-decoration: underline; }
+.header-link-action { background: transparent; border: 0; cursor: pointer; font: inherit; margin-left: auto; margin-right: 13px; padding: 0; }
+.topbar-action-button { align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.42); border-radius: 999px; box-shadow: none; cursor: pointer; display: inline-flex; font: inherit; font-size: 12px; font-weight: 400; padding: 6px 12px; }
+.topbar-action-button:hover,
+.topbar-action-button:focus { background: rgba(255,255,255,.20); box-shadow: none; text-decoration: none; }
+.modal-backdrop { align-items: flex-start; background: rgba(8,27,47,.45); display: none; inset: 0; justify-content: center; padding: 80px 16px 24px; position: fixed; z-index: 1000; }
+.modal-backdrop.is-open { display: flex; }
+.modal-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,.28); max-height: calc(100vh - 120px); overflow: auto; padding: 18px 20px; width: min(960px, 100%); }
+.troubleshoot-modal .modal-card { box-sizing: border-box; max-height: none; width: min(440px, 100%); }
+.modal-header { align-items: flex-start; display: flex; gap: 14px; justify-content: space-between; margin-bottom: 10px; }
+.modal-header h2 { color: #0d6efd; font-size: 18px; line-height: 1.2; margin: 0; }
+.modal-close { background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 16px; line-height: 1.3; padding: 2px 8px; }
+.modal-card h3 { color: #084298; font-size: 14px; margin: 12px 0 5px; }
+.contact-note { color: var(--muted); margin: 0; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0 12px; }
+.resource-links a, .modal-card a { color: var(--link); font-weight: 700; text-decoration: underline; }
+.contact-table { border-collapse: collapse; margin: 10px 0 12px; width: 100%; }
+.contact-table th, .contact-table td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.contact-table th { background: #eef4fb; color: #084298; }
+.troubleshoot-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+.troubleshoot-actions a, .troubleshoot-actions button { border: 1px solid var(--blue); border-radius: 6px; cursor: pointer; font: inherit; padding: 7px 11px; text-decoration: none; }
+.troubleshoot-actions a { background: var(--blue); color: #fff; }
+.troubleshoot-actions button { background: #fff; color: var(--blue); }
+@media (max-width: 760px) {
+  .process-header-main { align-items: flex-start; flex-direction: column; }
+  .process-header-nav { align-items: flex-start; }
+  .header-link-action { margin-left: 0; margin-right: 0; }
+  .header-site { font-size: 16px; }
+}
+.walkthrough-artifact { font-weight: 700; }
+.walkthrough-artifact.nitro-form { color: #f59e0b; }
+.walkthrough-artifact.ms-form { color: #00796b; }
+.walkthrough-artifact.wf { color: #198754; }
+.walkthrough-artifact.ca { color: #dc2626; }
+.walkthrough-artifact.pa { color: #2563eb; }
+.walkthrough-artifact.app { color: #742774; }
+.walkthrough-button { font-weight: 700; }
+.walkthrough-phase { margin: 6px 0; }
+
+</style>
+
+</head>
+<body>
+<header data-process-name="Spotlights/Shout Outs" data-documentation-location="https://siliconfallsorg.sharepoint.com/sites/CityHallITDept/SharePoint/SharePoint%20Procedures/Process-Root/Process%20Files/Spotlights">
+  <div class="process-header-main">
+    <div class="header-title-row">
+      <div class="header-title">Spotlights/Shout Outs Process</div>
+      <div class="header-site">Site - Tenant Root</div>
+    </div>
+    <div class="header-actions">
+      <button class="topbar-action-button" id="troubleshoot-button" type="button">Troubleshoot this process</button>
+    </div>
+  </div>
+  <div class="process-header-nav">
+    <nav class="header-links" aria-label="Process resources">
+      <a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span>
+      <a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span>
+      <a href="CheatSheet/Dimpy_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a>
+      <button class="header-link-action" id="openNitroContacts" type="button">NITRO Contacts</button>
+    </nav>
+  </div>
+</header>
+<div class="modal-backdrop troubleshoot-modal" id="troubleshootModal" role="dialog" aria-modal="true" aria-labelledby="troubleshootTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h2 id="troubleshootTitle">Troubleshoot Spotlights/Shout Outs</h2>
+        <p class="contact-note">A new ChatGPT window will open. Describe the problem and attach the affected process files. Include screenshots or other helpful information.</p>
+      </div>
+      <button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button>
+    </div>
+    <div class="troubleshoot-actions">
+      <button id="troubleshoot-cancel" type="button">Cancel</button>
+      <a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="nitroContactsModal" role="dialog" aria-modal="true" aria-labelledby="nitroContactsTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div><h2 id="nitroContactsTitle">NITRO / Crow Canyon Contacts</h2><p class="contact-note">Reference contacts and official resources for NITRO Studio and Crow Canyon support.</p></div>
+      <button type="button" class="modal-close" id="closeNitroContacts" aria-label="Close NITRO contacts">×</button>
+    </div>
+    <h3>Official resources</h3>
+    <div class="resource-links">
+      <a href="https://www.crowcanyon.com" target="_blank" rel="noreferrer noopener">Website</a><a href="https://www.crowcanyon.com/nitro-studio/" target="_blank" rel="noreferrer noopener">NITRO Studio</a><a href="https://www.crowcanyon.help/" target="_blank" rel="noreferrer noopener">Support</a><a href="https://www.crowcanyon.help/forum/" target="_blank" rel="noreferrer noopener">Forum</a><a href="https://www.crowcanyon.info/nitro/appmanual_v2/index.html?nitro-studio.html" target="_blank" rel="noreferrer noopener">User Manual</a><a href="https://www.crowcanyon.com/submit-support-ticket/" target="_blank" rel="noreferrer noopener">Submit Support Ticket</a>
+    </div>
+    <h3>Support path</h3><p class="contact-note">Start with the forum and user manual for known issues or configuration questions. If the answer is not clear, submit a support ticket through Crow Canyon. Do not start with individual contacts unless the issue is already part of an active project, account discussion, or escalation.</p>
+    <h3>Contacts</h3>
+    <table class="contact-table" aria-label="Crow Canyon contacts"><thead><tr><th>Name</th><th>Role / Notes</th><th>Email</th><th>Phone</th></tr></thead><tbody>
+      <tr><td>John von Neumann</td><td>Sales &amp; Account Management; account reviews, renewals, and commercial questions.</td><td><a href="mailto:john.vonneumann@example.com">john.vonneumann@example.com</a></td><td></td></tr><tr><td>Grace Hopper</td><td>Senior Project Manager; project planning, implementations, and larger enhancement efforts.</td><td><a href="mailto:grace.hopper@example.com">grace.hopper@example.com</a></td><td></td></tr><tr><td>Alan Turing</td><td>Senior Support; technical support and troubleshooting.</td><td><a href="mailto:alan.turing@example.com">alan.turing@example.com</a></td><td>(555) 010-1946</td></tr><tr><td>Ada Lovelace</td><td>Heads up support and development.</td><td><a href="mailto:ada.lovelace@example.com">ada.lovelace@example.com</a></td><td>(707) 746-5272</td></tr><tr><td>Charles Babbage</td><td>CEO; executive, contract, and relationship escalation.</td><td><a href="mailto:charles.babbage@example.com">charles.babbage@example.com</a></td><td>Office: (707) 746-5272<br/>Mobile: (555) 010-1837</td></tr>
+    </tbody></table>
+    <h3>Corporate information</h3><p class="contact-note">Crow Canyon Software, 565 Lori Drive #71, Benicia, CA 94510. Main phone: (707) 746-5272.</p>
+  </div>
+</div>
+<main>
+
+  <section class="section">
+    <h2>Overview</h2>
+    <div class="overview-layout">
+      <div class="overview">
+        <div class="label">Purpose</div><div>Supports employee and department spotlight or shout-out submissions, review, approval, and publication.</div>
+        <div class="label">Site</div><div><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Tenant Root</a><span class="dp-sep">|</span><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">NITRO Studio</a></div>
+        <div class="label">Primary Platform</div><div><span class="badge-group" aria-label="NITRO"><span class="badge badge-nitro" title="NITRO">N</span></span></div>
+        <div class="label">Entry Points</div><div>📝 <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Spotlight Form</a></div>
+      </div>
+      <div class="emoji-legend emoji-legend--overview"><span>🔘 Button</span><span>💻 Code</span><span>🚦 Condition</span><span>➕ Create</span><span>🆕/✏️ Created or Modified</span><span>🎯 Filter/query</span><span>📄 Generate document</span><span>🆕 Item created</span><span>✏️ Item modified</span><span>↗️ Link</span><span>🖱️ List View</span><span>📋 Microsoft Forms</span><span>👥 Multiple</span><span>📝 NITRO Forms</span><span>📫 Notification/email</span><span>🟪 Power Apps</span><span>💾 Save/update</span><span>⏰ Scheduled</span><span>👤 User/manual</span><span>👁️ View</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="process-summary">
+    <h2>Process Summary</h2>
+    <div class="indent-22 text-black"><p>A user submits a shout-out through Spotlight Form. The system prepares the selected employee or custom picture, saves the original Spotlight item, and emails the manager a link for review. Approval publishes a copy to Approved Spotlights, sets its expiration date, and notifies the nominee; denial updates the original item and notifies the submitter.</p></div>
+  </section>
+
+  <!--
+FORM DISPLAY NAME LOCK
+- Prefix every rendered Form display name exactly once with 📝.
+- Apply to Form rows, Entry Points, view references, and other proven Form-name cross-references.
+- Do not prefix non-Form artifacts or ordinary prose.
+-->
+<!--
+FORM BUTTON RENDERING LOCK
+- Preserve all button records in JSON; consolidate only HTML rows.
+- Same Form + same visible button text + same effective target + Submit and Custom Action contexts => one row.
+- Trigger values: ▶️ Submit, Custom Action | ▶️ Submit | ▶️ Custom Action.
+- Proven Custom Action description: Invokes Custom Action: <CustomActionDisplayName>.
+-->
+<section class="section" id="process-components"><details><summary>Index</summary><div class="indent-22"><table><thead><tr><th>Name</th><th>List</th><th>Trigger / Run Context</th><th>Description</th></tr></thead><tbody><tr class="group-row group-header"><td colspan="4">SHAREPOINT LISTS</td></tr>
+<tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Approved Spotlights</a></td><td>-</td><td>-</td><td>Spotlighting employees achievements and appreciation</td></tr>
+<tr><td class="list-name-cell"><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td>-</td><td>-</td><td>Spotlighting employees achievements and admiration</td></tr>
+<tr class="group-row group-header"><td colspan="4">NITRO FORMS</td></tr>
+<tr><td><a href="Notice.html?from=sharepoint" target="_blank">📝 Approved Spotlights Form</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Approved Spotlights</a></td><td><span class="trigger-line">📝 NITRO Form</span></td><td>Captures and maintains approved spotlight entries.</td></tr>
+<tr class="component-child-row"><td>▶️ Approve</td><td><a href="Notice.html?from=sharepoint" target="_blank">Approved Spotlights</a></td><td><span class="trigger-line">▶️ Custom Action</span></td><td>Invokes Custom Action: Approve ShoutOut</td></tr>
+<tr class="component-child-row"><td>▶️ Deny</td><td><a href="Notice.html?from=sharepoint" target="_blank">Approved Spotlights</a></td><td><span class="trigger-line">▶️ Custom Action</span></td><td>Invokes Custom Action: Deny ShoutOut</td></tr>
+<tr class="config-child-row"><td><details class="config-detail"><summary>🎨 Inline CSS</summary><pre>ul#panelCCSTabs &gt; li:nth-child(1) &gt; .k-link:before {
+font-family: FontAwesome;
+content: &quot;\f075&quot;;
+padding-right: 5px;
+color: #4575aa;
+}
+
+#ccs_control_Author a:link {
+ pointer-events: none;
+ cursor: default;
+}
+
+.ms-spimn-presenceWrapper {
+  display: none;
+}
+
+p.k-content#panleFormControls {
+/* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#feffff+0,ddf1f9+35,a0d8ef+100;Blue+3D+%2318 */
+background: rgb(254,255,255); /* Old browsers */
+background: -moz-linear-gradient(top,  rgba(254,255,255,1) 0%, rgba(221,241,249,1) 35%, rgba(160,216,239,1) 100%); /* FF3.6-15 */
+background: -webkit-linear-gradient(top,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 35%,rgba(160,216,239,1) 100%); /* Chrome10-25,Safari5.1-6 */
+background: linear-gradient(to bottom,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 35%,rgba(160,216,239,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=&#x27;#feffff&#x27;, endColorstr=&#x27;#a0d8ef&#x27;,GradientType=0 ); /* IE6-9 */
+}
+ul#panelCCSTabs &gt; li:nth-child(1) &gt; .k-link:before {
+font-family: FontAwesome;
+content: &quot;\f075&quot;;
+padding-right: 5px;
+color: #4575aa;
+}
+
+#_displayccs_control_Pictures a:link {
+  color: black;
+}
+
+p.k-content#panleFormControls {
+/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#1e5799+0,7db9e8+100&amp;1+0,0+100 */
+background: -moz-linear-gradient(left, rgba(30,87,153,1) 0%, rgba(125,185,232,0) 100%); /* FF3.6-15 */
+background: -webkit-linear-gradient(left, rgba(30,87,153,1) 0%,rgba(125,185,232,0) 100%); /* Chrome10-25,Safari5.1-6 */
+background: linear-gradient(to right, rgba(30,87,153,1) 0%,rgba(125,185,232,0) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=&#x27;#1e5799&#x27;, endColorstr=&#x27;#007db9e8&#x27;,GradientType=1 ); /* IE6-9 */
+color:white;
+}
+ul#panelCCSTabs &gt; li:nth-child(1) &gt; .k-link:before {
+font-family: FontAwesome;
+content: &quot;\f075&quot;;
+padding-right: 5px;
+color: #4575aa;
+}
+
+#ccs_control_Author a:link {
+ pointer-events: none;
+ cursor: default;
+}
+
+.ms-spimn-presenceWrapper {
+  display: none;
+}
+
+p.k-content#panleFormControls {
+/* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#feffff+0,ddf1f9+35,a0d8ef+100;Blue+3D+%2318 */
+background: rgb(254,255,255); /* Old browsers */
+background: -moz-linear-gradient(top,  rgba(254,255,255,1) 0%, rgba(221,241,249,1) 35%, rgba(160,216,239,1) 100%); /* FF3.6-15 */
+background: -webkit-linear-gradient(top,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 35%,rgba(160,216,239,1) 100%); /* Chrome10-25,Safari5.1-6 */
+background: linear-gradient(to bottom,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 35%,rgba(160,216,239,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=&#x27;#feffff&#x27;, endColorstr=&#x27;#a0d8ef&#x27;,GradientType=0 ); /* IE6-9 */
+}
+
+.Image {
+    border-top:2px solid #888;
+    border-bottom:2px solid #888;
+margin-top:10px;
+margin-bottom:10px;
+    position: relative;
+}
+.Text {
+    position: absolute;
+    top: 25px;
+    right: 15px;
+}
+</pre></details></td><td><a href="Notice.html?from=sharepoint" target="_blank">Approved Spotlights</a></td><td></td><td></td></tr>
+<tr><td><a href="Notice.html?from=sharepoint" target="_blank">📝 Spotlight Form</a></td><td><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td><span class="trigger-line">📝 NITRO Form</span></td><td>Captures spotlight submissions for review and approval.</td></tr>
+<tr class="component-child-row"><td>▶️ Approve</td><td><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td><span class="trigger-line">▶️ Custom Action</span></td><td>Invokes Custom Action: Approve ShoutOut</td></tr>
+<tr class="component-child-row"><td>▶️ Deny</td><td><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td><span class="trigger-line">▶️ Custom Action</span></td><td>Invokes Custom Action: Deny ShoutOut</td></tr>
+<tr class="config-child-row"><td><details class="config-detail"><summary>🎨 Inline CSS</summary><pre>ul#panelCCSTabs &gt; li:nth-child(1) &gt; .k-link:before {
+font-family: FontAwesome;
+content: &quot;\f075&quot;;
+padding-right: 5px;
+color: #4575aa;
+}
+
+#ccs_control_Author a:link {
+ pointer-events: none;
+ cursor: default;
+}
+
+.ms-spimn-presenceWrapper {
+  display: none;
+}
+
+p.k-content#panleFormControls {
+/* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#feffff+0,ddf1f9+35,a0d8ef+100;Blue+3D+%2318 */
+background: rgb(254,255,255); /* Old browsers */
+background: -moz-linear-gradient(top,  rgba(254,255,255,1) 0%, rgba(221,241,249,1) 35%, rgba(160,216,239,1) 100%); /* FF3.6-15 */
+background: -webkit-linear-gradient(top,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 35%,rgba(160,216,239,1) 100%); /* Chrome10-25,Safari5.1-6 */
+background: linear-gradient(to bottom,  rgba(254,255,255,1) 0%,rgba(221,241,249,1) 35%,rgba(160,216,239,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=&#x27;#feffff&#x27;, endColorstr=&#x27;#a0d8ef&#x27;,GradientType=0 ); /* IE6-9 */
+}
+ul#panelCCSTabs &gt; li:nth-child(1) &gt; .k-link:before {
+font-family: FontAwesome;
+content: &quot;\f075&quot;;
+padding-right: 5px;
+color: #4575aa;
+}
+
+#_displayccs_control_Pictures a:link {
+  color: black;
+}
+
+p.k-content#panleFormControls {
+/* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#1e5799+0,7db9e8+100&amp;1+0,0+100 */
+background: -moz-linear-gradient(left, rgba(30,87,153,1) 0%, rgba(125,185,232,0) 100%); /* FF3.6-15 */
+background: -webkit-linear-gradient(left, rgba(30,87,153,1) 0%,rgba(125,185,232,0) 100%); /* Chrome10-25,Safari5.1-6 */
+background: linear-gradient(to right, rgba(30,87,153,1) 0%,rgba(125,185,232,0) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=&#x27;#1e5799&#x27;, endColorstr=&#x27;#007db9e8&#x27;,GradientType=1 ); /* IE6-9 */
+color:white;
+}
+ul#panelCCSTabs &gt; li:nth-child(1) &gt; .k-link:before {
+  font-family: FontAwesome;
+  content: &quot;\f075&quot;;
+  padding-right: 5px;
+  color: #4575aa;
+}
+
+#ccs_control_Author a:link {
+  pointer-events: none;
+  cursor: default;
+}
+
+.ms-spimn-presenceWrapper {
+  display: none;
+}
+
+p.k-content#panleFormControls {
+  /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#feffff+0,ddf1f9+35,a0d8ef+100;Blue+3D+%2318 */
+  background: rgb(254, 255, 255); /* Old browsers */
+  background: -moz-linear-gradient(
+    top,
+    rgba(254, 255, 255, 1) 0%,
+    rgba(221, 241, 249, 1) 35%,
+    rgba(160, 216, 239, 1) 100%
+  ); /* FF3.6-15 */
+  background: -webkit-linear-gradient(
+    top,
+    rgba(254, 255, 255, 1) 0%,
+    rgba(221, 241, 249, 1) 35%,
+    rgba(160, 216, 239, 1) 100%
+  ); /* Chrome10-25,Safari5.1-6 */
+  background: linear-gradient(
+    to bottom,
+    rgba(254, 255, 255, 1) 0%,
+    rgba(221, 241, 249, 1) 35%,
+    rgba(160, 216, 239, 1) 100%
+  ); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=&#x27;#feffff&#x27;, endColorstr=&#x27;#a0d8ef&#x27;,GradientType=0 ); /* IE6-9 */
+}
+
+.Image {
+  border-top: 2px solid #888;
+  border-bottom: 2px solid #888;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.Text {
+  position: absolute;
+  top: 25px;
+  right: 15px;
+}
+</pre></details></td><td><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td></td><td></td></tr>
+<tr class="group-row group-header"><td colspan="4">NITRO WORKFLOWS</td></tr>
+<tr><td>Notify manager of new Spotlight</td><td><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td><span class="trigger-line">🆕 Item added</span></td><td>When a Spotlight item is created, emails the Manager a link to the original item for approval.</td></tr>
+<tr><td>Copy approved spotlights to Approved</td><td><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td><span class="trigger-line">⏱️ Async Execution — Modified + 0 minutes</span><span class="trigger-line">Approval Status = Approved OR Debug = Yes</span></td><td>On qualifying Spotlight changes, sets an expiration date when needed, creates the Approved Spotlights item, marks the source item Published, and notifies the nominee.</td></tr>
+<tr class="group-row group-header"><td colspan="4">CUSTOM ACTIONS</td></tr>
+<tr><td>Approve ShoutOut</td><td><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td><span class="trigger-line">▶️ Custom Action on 📝 Approved Spotlights Form</span><span class="trigger-line">▶️ Custom Action on 📝 Spotlight Form</span></td><td>Approves a spotlight by updating its approval fields.</td></tr>
+<tr><td>Deny ShoutOut</td><td><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td><span class="trigger-line">▶️ Custom Action on 📝 Approved Spotlights Form</span><span class="trigger-line">▶️ Custom Action on 📝 Spotlight Form</span></td><td>Denies a spotlight, records the decision, and sends the configured notification.</td></tr>
+<tr><td>Set picture URL</td><td><a href="Notice.html?from=sharepoint" target="_blank">Spotlight</a></td><td><span class="trigger-line">🖱️ List View</span></td><td>Sets or clears the spotlight picture URL according to photo type and attachment data.</td></tr></tbody></table></div></details></section>
+
+
+  <section class="section process-flow-image" id="process-flow-image"><details open><summary>Process Flow</summary><div class="indent-22"><figure class="process-flow-figure"><a href="Images/Shout_Outs_Process_Flow.png" target="_blank" rel="noopener noreferrer"><img src="Images/Shout_Outs_Process_Flow.png" alt="Spotlights/Shout Outs Process Flow showing submission, manager approval or denial, publication workflow, notifications, alternate Debug trigger, and post-publication maintenance" style="display:block;max-width:100%;height:auto;margin:12px auto;"></a></figure></div></details></section>
+
+  <section class="section" id="list-relationships"><details><summary>List Relationships</summary><div class="indent-22"><p>No linked columns were identified.</p></div></details></section>
+
+  <section class="section" id="legacy-flow"><details><summary>Legacy Flow</summary><div class="legacy-flow-card">
+
+  <section class="section" id="how-the-process-works">
+    <details><summary>Walkthrough</summary><div class="indent-22 text-black">
+      <div class="diagram-legend walkthrough-legend"><div class="legend-grid"><div class="legend-item"><span class="walkthrough-artifact nitro-form">NITRO Form</span></div><div class="legend-item"><span class="walkthrough-artifact wf">Workflow</span></div><div class="legend-item"><span class="walkthrough-artifact ca">Custom Action</span></div></div></div>
+      <div class="walkthrough-phases">
+          <details class="walkthrough-phase"><summary>Enter and save the shout-out</summary><div class="indent-22"><p>In <strong class="walkthrough-artifact nitro-form">Spotlight Form</strong>, enter the employee or group, HTML Message, and Photo Type. Employee uses the selected employee profile photo, Custom accepts one uploaded image, and None displays no photo.</p><p><strong>Buttons:</strong> <strong class="walkthrough-artifact nitro-form walkthrough-button">Save</strong> runs <strong class="walkthrough-artifact ca">Set picture URL</strong> before saving; <strong class="walkthrough-artifact nitro-form walkthrough-button">Approve</strong> runs <strong class="walkthrough-artifact ca">Approve ShoutOut</strong>; <strong class="walkthrough-artifact nitro-form walkthrough-button">Deny</strong> runs <strong class="walkthrough-artifact ca">Deny ShoutOut</strong>.</p></div></details>
+          <details class="walkthrough-phase"><summary>Request and record approval</summary><div class="indent-22"><p>When the Spotlight item is created, <strong class="walkthrough-artifact wf">Notify manager of new Spotlight</strong> emails the manager a link to the original item. <strong class="walkthrough-artifact ca">Approve ShoutOut</strong> sets Approval Status to Approved; <strong class="walkthrough-artifact ca">Deny ShoutOut</strong> sets it to Denied and notifies the submitter.</p></div></details>
+          <details class="walkthrough-phase"><summary>Publish the approved spotlight</summary><div class="indent-22"><p>When a Spotlight is created or changed and Approval Status is Approved, or Debug is Yes, <strong class="walkthrough-artifact wf">Copy approved spotlights to Approved</strong> publishes it. If Expiration Date is blank, the Workflow calculates <code>dtExpDate</code>, creates the Approved Spotlights item, marks the source item Published, resets Debug, and notifies the nominee after the configured delay.</p></div></details>
+          <details class="walkthrough-phase"><summary>Maintain published content</summary><div class="indent-22"><p>Edit the corresponding Approved Spotlights item for post-publication corrections. Allow a few minutes for homepage changes to appear.</p><p>Optional formatting aid: copy Message HTML, use <strong>shout-out-html</strong> to standardize it, and paste the returned HTML back into Message.</p></div></details>
+      </div>
+    </div></details>
+  </section>
+
+  <section class="section" id="overall-process-flow"><details><summary>Overall Process Flow</summary><div class="indent-22"><div class="mermaid">
+flowchart TD
+  A["👤📝 Enter shout-out details"] --> B["💾 Save the Spotlight"]
+  B --> C["📫 Request manager approval"]
+  C --> D{"🚦 Approve or deny?"}
+  D -->|"Approve"| E["➕ Publish to Approved Spotlights"]
+  D -->|"Deny"| F["📫 Notify the submitter"]
+  E --> G["📫 Notify the nominee"]
+  G --> H["✅ Maintain the published spotlight"]
+  classDef step stroke:#64748b,fill:#ffffff,color:#111827
+  class A,B,C,D,E,F,G,H step
+    </div><ol><li>Enter the recognition message and select the photo behavior.</li><li>Save the original Spotlight and send the manager an approval link.</li><li>Record approval or denial.</li><li>Approval creates the published item, sets its expiration, and notifies the nominee.</li><li>Denial notifies the submitter without publishing.</li><li>Maintain later corrections in Approved Spotlights.</li></ol></div></details></section>
+
+  <section class="section" id="action-details"><details><summary>Action Details</summary><div class="indent-22">
+      <div class="diagram-legend"><div class="legend-grid"><div class="legend-item"><span class="swatch form"></span><span>NITRO Form</span></div><div class="legend-item"><span class="swatch wf"></span><span>Workflow</span></div><div class="legend-item"><span class="swatch ca"></span><span>Custom Action</span></div><div class="legend-item"><span class="swatch list"></span><span>Primary list</span></div><div class="legend-item"><span class="swatch sublist"></span><span>Supporting list</span></div></div></div>
+      <div class="mermaid">
+flowchart TB
+  SF["📝 Spotlight Form"] -->|"Save"| PIC["Set picture URL"]
+  PIC --> SL[("Spotlight")]
+  SL --> NEW["Notify manager of new Spotlight"]
+  NEW --> REVIEW["📫 Manager approval link"]
+  REVIEW --> SF
+  SF -->|"Approve"| APPROVE["Approve ShoutOut"]
+  SF -->|"Deny"| DENY["Deny ShoutOut"]
+  APPROVE --> SL
+  DENY --> SL
+  DENY --> SUBMITTER["📫 Submitter notification"]
+  SL --> COPY["Copy approved spotlights to Approved"]
+  COPY --> AL[("Approved Spotlights")]
+  COPY --> NOMINEE["📫 Nominee notification"]
+  AF["📝 Approved Spotlights Form"] --> AL
+  classDef form fill:#fef3c7,stroke:#f59e0b,color:#7c2d12
+  classDef workflow fill:#f0fdf4,stroke:#198754,color:#166534
+  classDef action fill:#fef2f2,stroke:#dc2626,color:#7f1d1d
+  classDef primary fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef supporting fill:#f8fafc,stroke:#94a3b8,color:#334155,stroke-dasharray:5 3
+  classDef outcome fill:#f0fdf4,stroke:#16a34a,color:#166534
+  class SF,AF form
+  class NEW,COPY workflow
+  class PIC,APPROVE,DENY action
+  class SL primary
+  class AL supporting
+  class REVIEW,SUBMITTER,NOMINEE outcome
+      </div>
+    </div></details></section>
+
+  <section class="section" id="internal-flow-routing-and-details"><details><summary>Internal Flow</summary><div class="indent-22 text-black">
+      <details><summary>👤📝 Complete Spotlight Form</summary><div class="indent-22"><p>The user enters the HTML recognition message and selects Employee, Custom, or None for Photo Type.</p><ul><li class="dp-meta dp-meta-sys"><strong>System behavior:</strong> Employee uses the selected person's Entra/Microsoft 365 photo URL. Custom uses one attachment. None clears the picture.</li><li class="dp-meta dp-meta-gotcha"><strong>Gotcha:</strong> Save runs Set picture URL only when Photo Type is not Employee; Spotlight Form itself populates the Employee picture URL.</li></ul></div></details>
+      <details><summary>💾🆕 Save the original Spotlight</summary><div class="indent-22"><p>Set picture URL resolves the Custom or None picture path before the Spotlight item is saved.</p><ul><li class="dp-meta dp-meta-sys"><strong>System behavior:</strong> A Custom selection without an attachment clears Picture (URL) and resets Photo Type to None.</li></ul></div></details>
+      <details><summary>📫 Request manager approval</summary><div class="indent-22"><p>Notify manager of new Spotlight emails Manager a link to the original item when it is created.</p><ul><li class="dp-meta dp-meta-gotcha"><strong>Gotcha:</strong> The current Workflow configuration also Cc's Art Malin.</li><li class="dp-meta dp-meta-it"><strong>IT Action:</strong> For missing approval mail, verify the Spotlight item has Manager populated and review the Notify manager of new Spotlight workflow log.</li></ul></div></details>
+      <details><summary>🔘 Record approval or denial</summary><div class="indent-22"><p>Approve runs Approve ShoutOut and sets Approval Status to Approved. Deny runs Deny ShoutOut, sets the status to Denied, and emails Created By from Manager.</p></div></details>
+      <details><summary>🆕/✏️ Publish the approved copy</summary><div class="indent-22"><p>Copy approved spotlights to Approved sets dtExpDate when needed, creates the Approved Spotlights item, marks the source item Published, resets Debug, and sends the nominee notification after 30 minutes.</p><ul><li class="dp-meta dp-meta-sys"><strong>System behavior:</strong> The published Message appends the From attribution to the submitted HTML.</li><li class="dp-meta dp-meta-gotcha"><strong>Gotcha:</strong> The Workflow condition is Approval Status = Approved OR Debug = Yes; Debug can enter the publication path without Approved status.</li></ul></div></details>
+      <details><summary>✅ Maintain homepage content</summary><div class="indent-22"><p>Edit the Approved Spotlights item for post-publication corrections and allow a few minutes for the homepage to reflect the change.</p></div></details>
+    </div></details></section>
+  </div></details></section>
+  <section class="section" id="unique-notes-prerequisites"><details><summary>Notes</summary><div class="indent-22"><ul><li>Message contains HTML; the publishing Workflow appends the From attribution before creating the Approved Spotlights item.</li><li>dtExpDate is set to 90 days from the current date only when Expiration Date is blank.</li><li>The nominee notification has a configured 30-minute delay; homepage presentation may take a few additional minutes.</li><li>The manager-approval and nominee-notification Workflows currently Cc Art Malin.</li></ul></div></details></section>
+
+  <section class="section" id="faq-common-issues"><details><summary>FAQ</summary><div class="indent-22 text-black"><div class="faq-list"><details class="faq-item"><summary>What happens when Save is selected?</summary><div><p>Save runs Set picture URL for a non-Employee Photo Type before saving the Spotlight item. Notify manager of new Spotlight then runs when the item is created.</p></div></details><details class="faq-item"><summary>How do the Photo Type choices work?</summary><div><p>Employee uses the selected employee's Entra/Microsoft 365 photo, Custom uses one attachment, and None clears the picture.</p></div></details><details class="faq-item"><summary>Where does the manager approve or deny?</summary><div><p>The approval email links to the original Spotlight item; Approve and Deny run Approve ShoutOut and Deny ShoutOut.</p></div></details><details class="faq-item"><summary>What starts publication?</summary><div><p>Copy approved spotlights to Approved evaluates Spotlight changes when Approval Status is Approved or Debug is Yes.</p></div></details><details class="faq-item"><summary>Where should a published shout-out be corrected?</summary><div><p>Edit the Approved Spotlights item; changing only the original Spotlight does not update the already-created copy.</p></div></details><details class="faq-item"><summary>How can Message HTML be standardized?</summary><div><p>Copy the Message HTML, use the shout-out-html skill, and replace Message with the returned standardized HTML.</p></div></details></div></div></details></section>
+
+  <section class="section" id="issues-needs-review"><details><summary>Issues</summary><div class="indent-22"><h3>Process Issues</h3><ul><li><strong>Known process/system issue — publication condition:</strong> Copy approved spotlights to Approved runs when Approval Status = Approved OR Debug = Yes. Impact: Debug can enter publication without the normal approval status. Recommended correction stage: process-owner/system review.</li><li><strong>Known process/system issue — notification recipients:</strong> The manager-approval and nominee-notification messages currently Cc Art Malin. Impact: the person-specific dependency needs succession review. Recommended correction stage: process-owner/system review.</li></ul></div></details></section>
+
+</main>
+<!-- Footer date format is mm-dd-yyyy. Remove only terminal duplicate-download suffixes such as (1) immediately before .zip or .html. -->
+<footer>
+  <div>09-25-2026 | Generated with Skill DocGen v7.4.2</div>
+  <div>Shout_Outs_Process_Documentation_v7.4.2</div>
+</footer>
+<script>
+/* v7.4.2 canonical support controls */
+(function () {
+  var header = document.querySelector('header[data-documentation-location]');
+  var troubleshoot = document.getElementById('troubleshoot-button');
+  var troubleshootModal = document.getElementById('troubleshootModal');
+  var nitroLink = document.getElementById('openNitroContacts');
+  var nitroModal = document.getElementById('nitroContactsModal');
+  var launch = document.getElementById('troubleshoot-chat-link');
+  function show(modal, closeButton) {
+    if (!modal) return;
+    modal.classList.add('is-open');
+    if (closeButton) closeButton.focus();
+  }
+  function hide(modal, openButton) {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    if (openButton) openButton.focus();
+  }
+  if (troubleshoot) troubleshoot.addEventListener('click', function () {
+    var location = header ? header.getAttribute('data-documentation-location') : '';
+    var processName = header ? header.getAttribute('data-process-name') : '[Process Display Name]';
+    var prompt = 'Use the workflow-process-troubleshooter skill to troubleshoot the ' + processName + ' process. Published Process Documentation location: ' + location + ' Problem: Attach the relevant process files, screenshots, and runtime evidence. [describe expected behavior, actual behavior, affected item or URL, and when it occurred.]';
+    if (launch) launch.href = 'https://chatgpt.com/?q=' + encodeURIComponent(prompt);
+    show(troubleshootModal, document.getElementById('closeTroubleshoot'));
+  });
+  if (nitroLink) nitroLink.addEventListener('click', function () { show(nitroModal, document.getElementById('closeNitroContacts')); });
+  var closeTroubleshoot = document.getElementById('closeTroubleshoot');
+  var cancelTroubleshoot = document.getElementById('troubleshoot-cancel');
+  var closeNitro = document.getElementById('closeNitroContacts');
+  if (closeTroubleshoot) closeTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (cancelTroubleshoot) cancelTroubleshoot.addEventListener('click', function () { hide(troubleshootModal, troubleshoot); });
+  if (closeNitro) closeNitro.addEventListener('click', function () { hide(nitroModal, nitroLink); });
+  [troubleshootModal, nitroModal].forEach(function (modal) {
+    if (modal) modal.addEventListener('click', function (event) {
+      if (event.target === modal) hide(modal, modal === troubleshootModal ? troubleshoot : nitroLink);
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    hide(troubleshootModal, troubleshoot);
+    hide(nitroModal, nitroLink);
+  });
+})();
+</script>
+
+</body>
+</html>

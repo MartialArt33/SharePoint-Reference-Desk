@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Not Available</title>
+<link href="Images/favicon.svg" rel="icon" type="image/svg+xml">
+<!--
+Created: 12-13-2026
+Author: Art Malin / Claude
+Shown for links to pages and resources that are not part of this site.
+Links pass ?from=<category> so the message can say where the link pointed.
+-->
+<style>
+  :root {
+    --accent: #0c5fb0;
+    --accent-dark: #083a6e;
+    --bg: #f6f8fb;
+    --border: #dde5ee;
+    --muted: #5f6b76;
+    --text: #1f1f1f;
+    --font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; }
+  header { background: var(--accent-dark); color: #fff; padding: 14px 24px; font-size: 1.1rem; font-weight: 600; }
+  main { max-width: 640px; margin: 48px auto; padding: 0 20px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px;
+          box-shadow: 0 2px 8px rgba(8, 58, 110, .08); }
+  h1 { margin: 0 0 12px; font-size: 1.5rem; color: var(--accent-dark); }
+  p { margin: 0 0 14px; }
+  .where { color: var(--muted); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-block; padding: 9px 18px; border-radius: 6px; border: 1px solid var(--accent);
+         font: inherit; font-size: .95rem; text-decoration: none; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: #fff; color: var(--accent); }
+  .btn:hover { filter: brightness(1.08); }
+</style>
+</head>
+<body>
+<header>SharePoint Reference Desk</header>
+<main>
+  <div class="card">
+    <h1>This link isn't available here</h1>
+    <p>The page you followed links to a resource that isn't part of this site.</p>
+    <p class="where" id="where">It points to an internal or sign-in-only location.</p>
+    <p>If you need this resource, ask the site owner for access through the original location.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="back" type="button">Go back</button>
+      <a class="btn btn-secondary" href="index.html">SharePoint Reference Desk home</a>
+    </div>
+  </div>
+</main>
+<script>
+  const DESTINATIONS = {
+    "sharepoint": "It points to an internal SharePoint site, list, or document.",
+    "sp-admin": "It points to a SharePoint administration page.",
+    "server": "It points to a page on an internal web server.",
+    "power-platform": "It points to a Power Automate flow or Power App.",
+    "forms": "It points to an internal Microsoft Form.",
+    "file-share": "It points to a file on an internal network share.",
+    "network": "It points to a device or service on the internal network."
+  };
+
+  // Main Execution
+  const from = new URLSearchParams(window.location.search).get("from");
+  if (DESTINATIONS[from]) {
+    document.getElementById("where").textContent = DESTINATIONS[from];
+  }
+
+  // Pages open links in new tabs, so there may be no history: fall back to home.
+  document.getElementById("back").addEventListener("click", () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = "index.html";
+    }
+  });
+</script>
+</body>
+</html>
