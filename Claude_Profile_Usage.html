@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Claude – Usage Profile & Working Prescription</title>
+
+    <style>
+        /* ------------- Base Layout ------------- */
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #222;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ------------- Header / Footer ------------- */
+        .page-header,
+        .page-footer {
+            background-color: #0078d4;
+            color: #ffffff;
+            padding: 10px 20px;
+        }
+
+        .page-header-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .page-footer-text {
+            margin: 0;
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        /* ------------- Content Card ------------- */
+        .content-wrapper {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .content-card {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            padding: 20px 24px 24px 24px;
+        }
+
+        .page-title {
+            margin-top: 0;
+            margin-bottom: 4px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1f2933;
+        }
+
+        .page-subtitle {
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        /* ------------- Section Headers ------------- */
+        .section-header {
+            margin: 24px 0 8px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #005a9e;
+            border-bottom: 2px solid #0078d4;
+            padding-bottom: 2px;
+        }
+
+        h3 {
+            margin-top: 12px;
+            margin-bottom: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        p {
+            font-size: 13px;
+            line-height: 1.45;
+            margin: 4px 0 8px 0;
+        }
+
+        ul {
+            margin: 4px 0 8px 20px;
+            padding-left: 0;
+        }
+
+        li {
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        /* ------------- Collapsible Sections ------------- */
+        .collapsible-section {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .collapsible-section summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 8px 10px;
+            background-color: #f3f4f6;
+            font-size: 14px;
+            font-weight: 600;
+            color: #005a9e;
+            display: flex;
+            align-items: center;
+        }
+
+        .collapsible-section summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .collapsible-chevron {
+            margin-right: 6px;
+            font-size: 11px;
+            transition: transform 0.15s ease;
+        }
+
+        details[open] .collapsible-chevron {
+            transform: rotate(90deg);
+        }
+
+        .collapsible-body {
+            padding: 8px 12px 10px 12px;
+            border-top: 1px solid #e5e7eb;
+            background-color: #ffffff;
+        }
+
+        /* ------------- Utility ------------- */
+        .small-muted {
+            font-size: 11px;
+            color: #6b7280;
+        }
+    
+        /* ------------- Prompt Blocks / Tables ------------- */
+        code, pre {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 12px;
+            background-color: #f3f4f6;
+            border-radius: 4px;
+        }
+        code { padding: 1px 4px; }
+        pre {
+            padding: 8px 10px;
+            margin: 4px 0 8px 0;
+            white-space: pre-wrap;
+            border-left: 3px solid #0078d4;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 4px 0 8px 0;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 5px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th { background-color: #f3f4f6; color: #005a9e; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="page-header">
+        <h1 class="page-header-title">Claude – Usage Profile & Working Prescription</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content-wrapper">
+        <div class="content-card">
+
+            <h2 class="page-title">How You Work With Claude</h2>
+            <p class="page-subtitle">
+                Your working style, where it pays off, where it snags, and the exact phrases and settings that keep Claude on track.
+            </p>
+
+            <!-- Section 1: Usage Profile -->
+            <h2 class="section-header">1. Your Usage Profile</h2>
+
+            <details class="collapsible-section" open>
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    1.1 How You Use Claude
+                </summary>
+                <div class="collapsible-body">
+                    <p>You treat Claude as a <strong>rules-driven production tool</strong>, not a creative assistant: you define the target, the standard, and the scope, and you expect output that meets them.</p>
+                    <ul>
+                        <li><strong>Technical co-engineer:</strong> PowerShell scripts, refactoring, debugging, design sanity checks.</li>
+                        <li><strong>Writing assistant:</strong> emails, notices, guides, HTML pages. Polish and structure, not ghostwriting; your voice stays.</li>
+                        <li><strong>Thinking partner:</strong> pressure-testing ideas, tradeoffs, and blind spots before you commit.</li>
+                        <li><strong>Toolsmith:</strong> building repeatable standards (naming, layouts, templates) and enforcing them across tasks.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    1.2 Where It Runs Smooth / Where It Snags
+                </summary>
+                <div class="collapsible-body">
+                    <table>
+                        <tr><th>Runs smooth</th><th>Snags</th></tr>
+                        <tr><td>Scripts and HTML built to a defined structure</td><td>Edits that spill past the requested scope</td></tr>
+                        <tr><td>Surgical edits with the exact block supplied</td><td>Commentary or reformatting you didn't ask for</td></tr>
+                        <tr><td>Tradeoff and architecture reasoning</td><td>Confident answers that weren't verified</td></tr>
+                        <tr><td>Template iteration from a baseline</td><td>Standards lost between chats: a new chat only knows your saved instructions, memory, and Project</td></tr>
+                    </table>
+                    <p>The root cause of every snag is the same: <strong>scope or standards that were implied, not stated.</strong> Section 2 closes that gap.</p>
+                </div>
+            </details>
+
+            <!-- Section 2: Prescription -->
+            <h2 class="section-header">2. Working Prescription</h2>
+
+            <details class="collapsible-section" open>
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.1 Store Standards Once, Not Per Chat
+                </summary>
+                <div class="collapsible-body">
+                    <p>Saying “remember this standard” in chat is the weakest option. Put each rule where it loads automatically.</p>
+                    <table>
+                        <tr><th>Where</th><th>Put here</th></tr>
+                        <tr><td><strong>Settings → Instructions for Claude</strong></td><td>Rules for every chat: brevity, edit scope, verification, trigger phrases.</td></tr>
+                        <tr><td><strong>Project instructions + files</strong></td><td>Per-project standards and the baseline template itself (upload the file).</td></tr>
+                        <tr><td><strong>Memory</strong></td><td>Facts about you and your setup. Say “Remember: …” to save one on the spot.</td></tr>
+                        <tr><td><strong>CLAUDE.md</strong> (Claude Code only)</td><td>Repo-level coding standards.</td></tr>
+                    </table>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.2 Declare the Mode
+                </summary>
+                <div class="collapsible-body">
+                    <p>Your saved trigger phrases already cover the main ones: <code>Brainstorm</code> … <code>Done</code>, <code>Prompts Only</code>, <code>Go</code>. Add these as needed:</p>
+                    <ul>
+                        <li><strong>Precision:</strong> “Follow these instructions literally. Output only the result.”</li>
+                        <li><strong>Architect:</strong> “Evaluate options and risks. No code yet.”</li>
+                    </ul>
+                    <p class="small-muted">A mode set in chat lasts for that chat only.</p>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.3 Editing Existing Content
+                </summary>
+                <div class="collapsible-body">
+                    <p>Separate the content from the instruction with tags. Claude parses tagged prompts more reliably.</p>
+<pre>&lt;current&gt;
+[paste the exact block]
+&lt;/current&gt;
+&lt;change&gt;
+[the specific change]
+&lt;/change&gt;
+Return only the revised block. Change nothing else.</pre>
+                    <ul>
+                        <li>For scattered changes: “Show each change as <strong>Find → Replace</strong>.” This is more reliable than line numbers, which Claude can miscount in pasted text.</li>
+                        <li>For files on your PC: use the <strong>Cowork tab</strong> so Claude edits the file directly instead of handing back text.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.4 Coding Tasks
+                </summary>
+                <div class="collapsible-body">
+                    <p>State the constraints up front, or keep them in the Project so you don't have to:</p>
+                    <ul>
+                        <li>Target version: <strong>Windows PowerShell 5.1 or PowerShell 7</strong>. Syntax and cmdlets differ.</li>
+                        <li>Script layout: header block, sections, indentation, quoting.</li>
+                        <li>Naming and versioning conventions.</li>
+                        <li>“Must run clean in VS Code with no PSScriptAnalyzer warnings.”</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.5 Verbosity: Say What You Want, Not What You Don't
+                </summary>
+                <div class="collapsible-body">
+                    <p>Anthropic recommends positive instructions. Claude follows “do X” more reliably than “don't do Y.”</p>
+                    <table>
+                        <tr><th>Instead of</th><th>Use</th></tr>
+                        <tr><td>“Do not explain.”</td><td>“Output only the code.”</td></tr>
+                        <tr><td>“No commentary.”</td><td>“Reply with the revised block and nothing else.”</td></tr>
+                    </table>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.6 Accuracy: Require Verification
+                </summary>
+                <div class="collapsible-body">
+                    <ul>
+                        <li>“Verify before answering. Cite the source.”</li>
+                        <li>“Search the web first.” Use this for anything version-, price-, or date-sensitive.</li>
+                        <li>“If you can't confirm it, say so.”</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.7 Large Tasks: One Step at a Time
+                </summary>
+                <div class="collapsible-body">
+                    <ul>
+                        <li>“Do Step 1 only, then stop for review.”</li>
+                        <li>“Proceed to Step 2.”</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.8 Switching Topics
+                </summary>
+                <div class="collapsible-body">
+                    <ul>
+                        <li><strong>Best:</strong> start a new chat. It drops old context, and your saved instructions and Project still load.</li>
+                        <li><strong>Same chat:</strong> “New task. Drop the constraints from the previous task.”</li>
+                    </ul>
+                    <p class="small-muted">Avoid “ignore previous instructions.” It can't override saved settings, and it reads like a prompt-injection pattern.</p>
+                </div>
+            </details>
+
+            <p class="small-muted">
+                Pragmatic, structured, results-focused. State the scope, store the standards, verify the facts.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <p class="page-footer-text">
+            Claude usage profile &amp; working prescription — generated 12-13-2026.
+        </p>
+    </footer>
+</div>
+</body>
+</html>
