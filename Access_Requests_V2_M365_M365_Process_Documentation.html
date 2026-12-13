@@ -2,6 +2,7 @@
 <!--
   M365 Process Documentation Template
   Version History:
+  12-13-2026 - v1.1.2 - Rename pages and references for Claude.
   09-22-2026 - v1.1.1 - Locked header-link and presentation-evidence regression requirements.
   09-22-2026 - v1.1.0 - Added the standalone DocGen-parity layout and deterministic renderer contract.
 -->
@@ -113,10 +114,10 @@
       <div class="header-title-row"><div class="header-title">Access Requests V2 M365 Process</div><div class="header-site">Site - Access</div></div>
       <div class="header-actions"><button class="topbar-action-button" id="troubleshoot-button" type="button">Troubleshoot this process</button></div>
     </div>
-    <div class="process-header-nav"><nav class="header-links" aria-label="Process resources"><a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span><a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span><a href="CheatSheet/Dimpy_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a></nav></div>
+    <div class="process-header-nav"><nav class="header-links" aria-label="Process resources"><a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span><a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span><a href="CheatSheet/Claude_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a></nav></div>
   </header>
   <div class="modal-backdrop troubleshoot-modal" id="troubleshootModal" role="dialog" aria-modal="true" aria-labelledby="troubleshootTitle">
-    <div class="modal-card"><div class="modal-header"><div><h2 id="troubleshootTitle">Troubleshoot Access Requests V2 M365</h2><p class="contact-note">A new ChatGPT window will open. Describe the problem and attach screenshots or other useful runtime evidence.</p></div><button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button></div><div class="troubleshoot-actions"><button id="troubleshoot-cancel" type="button">Cancel</button><a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open ChatGPT</a></div></div>
+    <div class="modal-card"><div class="modal-header"><div><h2 id="troubleshootTitle">Troubleshoot Access Requests V2 M365</h2><p class="contact-note">A new Claude chat will open. Describe the problem and attach screenshots or other useful runtime evidence.</p></div><button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button></div><div class="troubleshoot-actions"><button id="troubleshoot-cancel" type="button">Cancel</button><a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open Claude</a></div></div>
   </div>
   <main>
     <section class="section" id="overview"><h2>Overview</h2><div class="overview-layout"><div class="overview"><div class="label">Purpose</div><div>Route physical access requests through per-point approval, IT fulfillment, and requestor notification.</div><div class="label">Site</div><div><a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Access</a></div><div class="label">Primary Platform</div><div><span class="badge badge-m365">M365</span><span class="badge badge-sharepoint">SharePoint</span><span class="badge badge-powerautomate">Power Automate</span></div><div class="label">Entry Points</div><div>📝 <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">New access request</a><span class="dp-sep">|</span>👤 <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">Approval view</a><span class="dp-sep">|</span>👤 <a href="Notice.html?from=sharepoint" target="_blank" rel="noopener noreferrer">IT view</a></div></div><div class="emoji-legend"><span>⏰ Scheduled</span><span>🔘 Button</span><span>✏️ Item modified</span><span>➕ Create</span><span>🆕 Item created</span><span>🆕/✏️ Created or Modified</span><span>🎯 Filter/query</span><span>👁️ View</span><span>👤 User/manual</span><span>💾 Save/update</span><span>📝 Form</span><span>📫 Notification/email</span><span>🔗 Link</span><span>🚦 Condition</span><span>⚙️ Automation</span></div></div></section>
@@ -154,7 +155,7 @@
     function initializeDiagrams() {
       if (window.mermaid) { mermaid.initialize({ startOnLoad:true, theme:"default", securityLevel:"loose" }); }
     }
-    /* Configure the troubleshooting modal and generated ChatGPT prompt. */
+    /* Configure the troubleshooting modal and generated Claude prompt. */
     function initializeTroubleshootControl() {
       var header=document.querySelector('header[data-documentation-location]');
       var openButton=document.getElementById('troubleshoot-button');
@@ -166,7 +167,7 @@
         var processName=header?header.getAttribute('data-process-name'):'';
         var location=header?header.getAttribute('data-documentation-location'):'';
         var prompt='Use the workflow-process-troubleshooter skill to troubleshoot the '+processName+' process. Published Process Documentation location: '+location+' Problem: Attach relevant screenshots and runtime evidence. [describe expected behavior, actual behavior, affected item or URL, and when it occurred.]';
-        if(launch){ launch.href='https://chatgpt.com/?q='+encodeURIComponent(prompt); }
+        if(launch){ launch.href='https://claude.ai/new?q='+encodeURIComponent(prompt); }
         showModal();
       }); }
       var closeButton=document.getElementById('closeTroubleshoot');

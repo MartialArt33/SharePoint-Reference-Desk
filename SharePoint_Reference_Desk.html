@@ -8,23 +8,23 @@
     /*
       03-25-2026
       Author: Art Malin / ChatGPT
-      Root folder settings for SharePoint-hosted Dimpy files.
+      Root folder settings for SharePoint-hosted Claude files.
       Update CHEATSHEET_ROOT once if the folder moves.
     */
     window.CHEATSHEET_ROOT = "./CheatSheet/";
-window.CHEATSHEET_FILE_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
-window.CHEATSHEET_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
-window.SKILLS_URL = window.CHEATSHEET_ROOT + "Dimpy_Skills.html";
-window.SEEDS_URL = window.CHEATSHEET_ROOT + "Dimpy_Seeds.html";
-window.BEHAVIOR_GUIDE_URL = window.CHEATSHEET_ROOT + "Dimpy_Behavior_Guide.html";
+window.CHEATSHEET_FILE_URL = window.CHEATSHEET_ROOT + "Claude_CheatSheet.html";
+window.CHEATSHEET_URL = window.CHEATSHEET_ROOT + "Claude_CheatSheet.html";
+window.SKILLS_URL = window.CHEATSHEET_ROOT + "Claude_Skills.html";
+window.SEEDS_URL = window.CHEATSHEET_ROOT + "Claude_Seeds.html";
+window.BEHAVIOR_GUIDE_URL = window.CHEATSHEET_ROOT + "Claude_Behavior_Guide.html";
 window.SHAREPOINT_REFERENCE_DESK_URL = "./SharePoint_Reference_Desk.html";
 window.SHAREPOINT_MISC_NOTES_URL = "./SharePoint_Misc_Notes.html";
 window.SHAREPOINT_SEARCH_REFERENCE_URL = "./SharePoint_Search_Reference.html";
-window.CHATGPT_PROFILE_USAGE_URL = "./ChatGPT_Profile_Usage.html";
+window.CLAUDE_PROFILE_USAGE_URL = "./Claude_Profile_Usage.html";
 window.TIPS_TRICKS_USAGE_URL = "./Tips_Tricks_Usage.html";
 window.PRTG_HYPERV_MONITORING_URL = "./PRTG_HyperV_Monitoring.html";
   </script>
-<title>SharePoint Reference Desk v1.65</title>
+<title>SharePoint Reference Desk v1.67</title>
 <link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
 <!--
 Suggested shorter page names:
@@ -33,6 +33,8 @@ Suggested shorter page names:
 3. IT Reference Desk
 
 VERSION HISTORY
+12-13-2026 - v1.67 - Rename pages and references for Claude.
+12-13-2026 - v1.66 - Open the exploration and Knowledge Navigator prompts in Claude instead of ChatGPT.
 09-29-2026 - v1.65 - Mark Knowledge Navigator and SharePoint exploration as Hail Mary starting points.
 09-28-2026 - v1.64 - Mark the NITRO migration guide and SharePoint Knowledge Navigator as Best Bets.
 09-28-2026 - v1.63 - Add a SharePoint Knowledge Navigator launch link in Dimpy Quick Help.
@@ -771,7 +773,7 @@ VERSION HISTORY
         <div class="header-leftwrap">
           <div class="header-titlewrap">
             <div class="header-title">SharePoint Reference Desk</div>
-            <div class="header-desc">Quick links for SharePoint procedures and Dimpy reference pages.</div>
+            <div class="header-desc">Quick links for SharePoint procedures and Claude reference pages.</div>
           </div>
         </div>
       </div>
@@ -783,7 +785,7 @@ VERSION HISTORY
       <div class="topbar-link-main">
 <a href="Notice.html?from=server" target="_blank" title="Return to the IT Reference home page" rel="noreferrer noopener">Up to IT Reference</a>
 <span class="sep">|</span>
-<a href="#" id="navReferenceDesk" target="_blank" title="Quick reference page for SharePoint links and Dimpy help pages" rel="noreferrer noopener">SharePoint Reference Desk</a>
+<a href="#" id="navReferenceDesk" target="_blank" title="Quick reference page for SharePoint links and Claude help pages" rel="noreferrer noopener">SharePoint Reference Desk</a>
 <span class="sep">|</span>
 <a href="#" id="navCheat" target="_blank" title="Quick snippets to accomplish specific actions" rel="noreferrer noopener">Cheat Sheet</a>
 <span class="sep">|</span>
@@ -791,7 +793,7 @@ VERSION HISTORY
 <span class="sep">|</span>
 <a href="#" id="navSeeds" target="_blank" title="Short session-starting directive blocks" rel="noreferrer noopener">Seeds</a>
 <span class="sep">|</span>
-<a href="#" id="navBehavior" target="_blank" title="Quick guide for tuning Dimpy behavior and guidance placement" rel="noreferrer noopener">Behavior Guide</a>
+<a href="#" id="navBehavior" target="_blank" title="Quick guide for tuning Claude behavior and guidance placement" rel="noreferrer noopener">Behavior Guide</a>
 <span class="sep">|</span>
 <a href="#" id="navMiscNotes" target="_blank" title="Small SharePoint notes and replacement handoff reminders" rel="noreferrer noopener">Misc Notes</a>
       </div>
@@ -963,7 +965,7 @@ VERSION HISTORY
         <p class="section-intro">SharePoint search configuration, admin access, managed properties, result sources, operations references, and handoff notes.</p>
         <div class="link-list">
           <article class="link-item best-bet">
-            <h3><a href="https://chatgpt.com/?q=Use%20Company%20Knowledge.%0A%0AGive%20me%20a%20practical%20overview%20of%20what%20is%20stored%20in%20these%20two%20IT%20locations%20and%20how%20I%20might%20use%20the%20information%3A%0A%0ASharePoint%20Procedures%3A%0Ahttps%3A%2F%2Fsiliconfallsorg.sharepoint.com%2Fsites%2FCityHallITDept%2FSharePoint%2FSharePoint%2520Procedures%0A%0AVS%20Code%20%2F%20Scripts%3A%0Ahttps%3A%2F%2Fsiliconfallsorg.sharepoint.com%2Fsites%2FCityHallITDept%2FVScode%0A%0AAssume%20I%20don%27t%20know%20what%20is%20there.%0A%0AExplain%3A%0A-%20What%20types%20of%20documentation%2C%20scripts%2C%20tools%2C%20and%20reference%20material%20are%20available%0A-%20The%20main%20subjects%20or%20systems%20covered%0A-%20How%20the%20information%20is%20generally%20organized%0A-%20The%20difference%20between%20the%20two%20locations%0A-%20Examples%20of%20when%20an%20IT%20technician%20would%20use%20the%20material%0A%0AMention%20useful%20folders%20or%20representative%20files%20when%20helpful%2C%20but%20don%27t%20just%20give%20me%20a%20file%20listing." target="_blank" rel="noreferrer noopener">🗂️ Explore SharePoint Documentation &amp; Scripts</a><span class="best-bet-badge">🙏 Hail Mary</span></h3>
+            <h3><a href="https://claude.ai/new?q=Use%20the%20Microsoft%20365%20connector.%0A%0AGive%20me%20a%20practical%20overview%20of%20what%20is%20stored%20in%20these%20two%20IT%20locations%20and%20how%20I%20might%20use%20the%20information%3A%0A%0ASharePoint%20Procedures%3A%0Ahttps%3A%2F%2Fsiliconfallsorg.sharepoint.com%2Fsites%2FCityHallITDept%2FSharePoint%2FSharePoint%2520Procedures%0A%0AVS%20Code%20%2F%20Scripts%3A%0Ahttps%3A%2F%2Fsiliconfallsorg.sharepoint.com%2Fsites%2FCityHallITDept%2FVScode%0A%0AAssume%20I%20don%27t%20know%20what%20is%20there.%0A%0AExplain%3A%0A-%20What%20types%20of%20documentation%2C%20scripts%2C%20tools%2C%20and%20reference%20material%20are%20available%0A-%20The%20main%20subjects%20or%20systems%20covered%0A-%20How%20the%20information%20is%20generally%20organized%0A-%20The%20difference%20between%20the%20two%20locations%0A-%20Examples%20of%20when%20an%20IT%20technician%20would%20use%20the%20material%0A%0AMention%20useful%20folders%20or%20representative%20files%20when%20helpful%2C%20but%20don%27t%20just%20give%20me%20a%20file%20listing." target="_blank" rel="noreferrer noopener">🗂️ Explore SharePoint Documentation &amp; Scripts</a><span class="best-bet-badge">🙏 Hail Mary</span></h3>
             <p>Not sure what’s in the Procedures and VS Code libraries? Start here.</p>
           </article>
 
@@ -1005,7 +1007,7 @@ VERSION HISTORY
 
       <section class="section-block">
         <h2>Skills Procedures</h2>
-        <p class="section-intro">Operator procedures for using Dimpy skills on repeatable IT work.</p>
+        <p class="section-intro">Operator procedures for using Claude skills on repeatable IT work.</p>
         <div class="link-list">
           <article class="link-item best-bet">
             <h3><a href="NITRO_M365_Converter_Migration_Guide.html" target="_blank" rel="noreferrer noopener">🔄 NITRO M365 Converter Migration Guide</a><span class="best-bet-badge">Best Bet</span></h3>
@@ -1019,23 +1021,23 @@ VERSION HISTORY
       </section>
     </section>
 
-    <section aria-label="Dimpy quick help column">
+    <section aria-label="Claude quick help column">
       <section class="section-block">
-        <h2>Dimpy Quick Help</h2>
-        <p class="section-intro">Prompting, Company Knowledge, technician guidance, and Dimpy behavior references for getting cleaner results with less babysitting.</p>
+        <h2>Claude Quick Help</h2>
+        <p class="section-intro">Prompting, Connected Knowledge, technician guidance, and Claude behavior references for getting cleaner results with less babysitting.</p>
         <div class="link-list">
           <article class="link-item best-bet">
-            <h3><a href="https://chatgpt.com/?q=Use%20the%20SharePoint%20Knowledge%20Navigator%20skill." target="_blank" rel="noreferrer noopener">🧭 Ask SharePoint Knowledge Navigator</a><span class="best-bet-badge">🙏 Hail Mary</span></h3>
-            <p>Open a new ChatGPT chat to ask about IT SharePoint procedures, scripts, or related skills. You can also request a topic summary or index.</p>
+            <h3><a href="https://claude.ai/new?q=Use%20the%20SharePoint%20Knowledge%20Navigator%20skill." target="_blank" rel="noreferrer noopener">🧭 Ask SharePoint Knowledge Navigator</a><span class="best-bet-badge">🙏 Hail Mary</span></h3>
+            <p>Open a new Claude chat to ask about IT SharePoint procedures, scripts, or related skills. You can also request a topic summary or index.</p>
           </article>
           <article class="link-item best-bet">
-            <h3><a href="./CheatSheet/Dimpy_Company_Knowledge.html" target="_blank" rel="noreferrer noopener">🏛️ Company Knowledge</a><span class="best-bet-badge">Best Bet</span></h3>
-            <p>Your best bet when you need Dimpy to find, explain, compare, or connect City documentation across SharePoint, Teams, OneDrive, Outlook, procedures, and related systems.</p>
+            <h3><a href="./CheatSheet/Claude_Connected_Knowledge.html" target="_blank" rel="noreferrer noopener">🏛️ Connected Knowledge</a><span class="best-bet-badge">Best Bet</span></h3>
+            <p>Your best bet when you need Claude to find, explain, compare, or connect City documentation across SharePoint, Teams, OneDrive, Outlook, procedures, and related systems.</p>
           </article>
 
           <article class="link-item">
-            <h3>🧠 Dimpy Quick Access</h3>
-            <p>Jump to the most-used Dimpy reference pages and guides.</p>
+            <h3>🧠 Claude Quick Access</h3>
+            <p>Jump to the most-used Claude reference pages and guides.</p>
             <ul class="compact-link-list">
               <li><a href="#" id="quickCheatSheet" target="_blank" rel="noreferrer noopener">Cheat Sheet</a></li>
               <li><a href="#" id="quickSkills" target="_blank" rel="noreferrer noopener">Skills</a></li>
@@ -1046,13 +1048,13 @@ VERSION HISTORY
           </article>
 
           <article class="link-item">
-            <h3><a href="./CheatSheet/ChatGPT_Field_Guide_IT_Technicians.html" target="_blank" rel="noreferrer noopener">🛠️ ChatGPT Field Guide for IT Technicians</a></h3>
-            <p>Technician-focused guidance for using ChatGPT during IT support, including troubleshooting, research, analysis, documentation review, and field-ready prompting.</p>
+            <h3><a href="./CheatSheet/Claude_Field_Guide_IT_Technicians.html" target="_blank" rel="noreferrer noopener">🛠️ Claude Field Guide for IT Technicians</a></h3>
+            <p>Technician-focused guidance for using Claude during IT support, including troubleshooting, research, analysis, documentation review, and field-ready prompting.</p>
           </article>
 
           <article class="link-item">
-            <h3><a href="#" id="chatGptProfileUsage" target="_blank" rel="noreferrer noopener">📋 Usage Profile</a></h3>
-            <p>Dimpy working-style reference covering common friction points, preferred prompting patterns, and ways to get cleaner results with fewer corrections.</p>
+            <h3><a href="#" id="claudeProfileUsage" target="_blank" rel="noreferrer noopener">📋 Usage Profile</a></h3>
+            <p>Claude working-style reference covering common friction points, preferred prompting patterns, and ways to get cleaner results with fewer corrections.</p>
           </article>
         </div>
       </section>
@@ -1063,7 +1065,7 @@ VERSION HISTORY
     <div class="topbar-left">
       <div class="header-leftwrap">
         
-        <div class="header-desc">09-29-2026 Art Malin / ChatGPT - mark two Hail Mary starting points.</div>
+        <div class="header-desc">12-13-2026 Art Malin / Claude - rename references for Claude.</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -1188,7 +1190,7 @@ VERSION HISTORY
     /*
       03-31-2026
       Author: Art Malin / ChatGPT
-      Wire the Dimpy top navigation links from the configured page URLs.
+      Wire the Claude top navigation links from the configured page URLs.
     */
     document.addEventListener("DOMContentLoaded", function () {
       var map = {
@@ -1208,7 +1210,7 @@ VERSION HISTORY
         sharePointMiscNotes: window.SHAREPOINT_MISC_NOTES_URL,
         tipsTricksUsage: window.TIPS_TRICKS_USAGE_URL,
         prtgHypervMonitoring: window.PRTG_HYPERV_MONITORING_URL,
-        chatGptProfileUsage: window.CHATGPT_PROFILE_USAGE_URL
+        claudeProfileUsage: window.CLAUDE_PROFILE_USAGE_URL
       };
       Object.keys(map).forEach(function (id) {
         var el = document.getElementById(id);

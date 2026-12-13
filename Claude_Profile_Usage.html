@@ -149,34 +149,6 @@
             font-size: 11px;
             color: #6b7280;
         }
-    
-        /* ------------- Prompt Blocks / Tables ------------- */
-        code, pre {
-            font-family: Consolas, "Courier New", monospace;
-            font-size: 12px;
-            background-color: #f3f4f6;
-            border-radius: 4px;
-        }
-        code { padding: 1px 4px; }
-        pre {
-            padding: 8px 10px;
-            margin: 4px 0 8px 0;
-            white-space: pre-wrap;
-            border-left: 3px solid #0078d4;
-        }
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            margin: 4px 0 8px 0;
-            font-size: 13px;
-        }
-        th, td {
-            border: 1px solid #e5e7eb;
-            padding: 5px 8px;
-            text-align: left;
-            vertical-align: top;
-        }
-        th { background-color: #f3f4f6; color: #005a9e; font-weight: 600; }
     </style>
 </head>
 <body>
@@ -193,24 +165,49 @@
 
             <h2 class="page-title">How You Work With Claude</h2>
             <p class="page-subtitle">
-                Your working style, where it pays off, where it snags, and the exact phrases and settings that keep Claude on track.
+                A candid, conversational evaluation of your Claude usage style — strengths, patterns, and where things run smooth or rough.
             </p>
 
             <!-- Section 1: Usage Profile -->
-            <h2 class="section-header">1. Your Usage Profile</h2>
+            <h2 class="section-header">1. Your Usage Profile (Honest + Practical)</h2>
 
             <details class="collapsible-section" open>
                 <summary>
                     <span class="collapsible-chevron">&#9654;</span>
-                    1.1 How You Use Claude
+                    1.1 Core Ways You Use Claude
                 </summary>
                 <div class="collapsible-body">
-                    <p>You treat Claude as a <strong>rules-driven production tool</strong>, not a creative assistant: you define the target, the standard, and the scope, and you expect output that meets them.</p>
+                    <h3>a. Technical Accelerator</h3>
+                    <p>You use Claude like a senior engineer sitting next to you — not as a toy, but as a partner. Your prompts contain structure, standards, and intent. This is where your usage shines: <strong>you give clear, professional-grade requirements and you expect the output to meet that same bar.</strong></p>
                     <ul>
-                        <li><strong>Technical co-engineer:</strong> PowerShell scripts, refactoring, debugging, design sanity checks.</li>
-                        <li><strong>Writing assistant:</strong> emails, notices, guides, HTML pages. Polish and structure, not ghostwriting; your voice stays.</li>
-                        <li><strong>Thinking partner:</strong> pressure-testing ideas, tradeoffs, and blind spots before you commit.</li>
-                        <li><strong>Toolsmith:</strong> building repeatable standards (naming, layouts, templates) and enforcing them across tasks.</li>
+                        <li>Acting as a PowerShell co-engineer for scripts, refactoring, debugging, and standard enforcement.</li>
+                        <li>Working as a SharePoint/NITRO design consultant for workflow logic, architecture, and best practices.</li>
+                        <li>Providing sanity checks before you commit to a design.</li>
+                        <li>Performing high-precision editing under strict boundaries.</li>
+                    </ul>
+
+                    <h3>b. Writing / Communication Assistant</h3>
+                    <p>You treat Claude as a <strong>time-saver rather than a ghostwriter</strong>. You keep the intent, style, and message — Claude provides the polish, structure, or formatting.</p>
+                    <ul>
+                        <li>Drafting emails, polished notices, user guides, and templates.</li>
+                        <li>Creating HTML layouts with consistent style and cleanliness.</li>
+                        <li>Refining tone without losing your voice.</li>
+                    </ul>
+
+                    <h3>c. Thinking Partner</h3>
+                    <p>Many people use Claude reactively; you use it proactively. You bring ideas to the table and let Claude help pressure-test them — checking assumptions, identifying blind spots, and clarifying priorities.</p>
+                    <ul>
+                        <li>Talking through decisions and design tradeoffs.</li>
+                        <li>Clearing noise and getting to the heart of a problem.</li>
+                        <li>Helping identify the smartest path forward.</li>
+                    </ul>
+
+                    <h3>d. Toolsmith / Policy Engine</h3>
+                    <p>Another area where you stand out: you treat Claude like a toolchain component. You build repeatable standards — naming conventions, sectioned script layouts, usage patterns — and you reinforce them consistently. Claude becomes a <strong>rules-driven production tool</strong> rather than a creative assistant.</p>
+                    <ul>
+                        <li>Confirming standards and repeating them across tasks.</li>
+                        <li>Maintaining consistent script, HTML, and template structure.</li>
+                        <li>Capturing recurring rules so you never redefine them.</li>
                     </ul>
                 </div>
             </details>
@@ -218,72 +215,124 @@
             <details class="collapsible-section">
                 <summary>
                     <span class="collapsible-chevron">&#9654;</span>
-                    1.2 Where It Runs Smooth / Where It Snags
+                    1.2 Where Things Go Smoothly
                 </summary>
                 <div class="collapsible-body">
-                    <table>
-                        <tr><th>Runs smooth</th><th>Snags</th></tr>
-                        <tr><td>Scripts and HTML built to a defined structure</td><td>Edits that spill past the requested scope</td></tr>
-                        <tr><td>Surgical edits with the exact block supplied</td><td>Commentary or reformatting you didn't ask for</td></tr>
-                        <tr><td>Tradeoff and architecture reasoning</td><td>Confident answers that weren't verified</td></tr>
-                        <tr><td>Template iteration from a baseline</td><td>Standards lost between chats: a new chat only knows your saved instructions, memory, and Project</td></tr>
-                    </table>
-                    <p>The root cause of every snag is the same: <strong>scope or standards that were implied, not stated.</strong> Section 2 closes that gap.</p>
+                    <h3>A. Technical Scripting and Architecture</h3>
+                    <p>Your structured prompts drive structured output. When you define the target shape, Claude hits the mark with high reliability.</p>
+                    <ul>
+                        <li>Clear sections, headers, indentation rules.</li>
+                        <li>Consistent naming and formatting.</li>
+                        <li>Scripts that run cleanly with minimal revision.</li>
+                    </ul>
+
+                    <h3>B. Editing Existing Content</h3>
+                    <p>This is one of your strongest interactions. You provide the snippet, define the change, and forbid everything else. The precision results are excellent.</p>
+                    <ul>
+                        <li>Patch-style edits.</li>
+                        <li>Location-specific modifications.</li>
+                        <li>Zero drift from the original content.</li>
+                    </ul>
+
+                    <h3>C. High-Level Reasoning and Tradeoffs</h3>
+                    <p>You’re an IT veteran, so this becomes a conversation between two problem-solvers. You give context; Claude distills clarity and helps frame options.</p>
+                    <ul>
+                        <li>Cutting through complexity.</li>
+                        <li>Evaluating multiple approaches.</li>
+                        <li>Identifying pitfalls early.</li>
+                    </ul>
+
+                    <h3>D. HTML / Email Template Creation</h3>
+                    <p>You provide baselines, visual standards, and target layouts. Claude becomes a layout engine. Iteration is smooth and predictable.</p>
+                    <ul>
+                        <li>Clean, readable HTML.</li>
+                        <li>Consistent styling.</li>
+                        <li>Easy-to-iterate document blocks.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    1.3 Where Frustration Happens
+                </summary>
+                <div class="collapsible-body">
+                    <h3>A. Unwanted Improvisation</h3>
+                    <p>You’re not looking for creativity — you’re looking for compliance. When Claude “gets cute,” that’s when frustration hits. Things like rewriting more than requested or trying to help by reorganizing sections.</p>
+                    <ul>
+                        <li>Structural changes without being asked.</li>
+                        <li>Fixing things you designed intentionally.</li>
+                        <li>Adding work by altering untouched content.</li>
+                    </ul>
+
+                    <h3>B. Ignored Instructions</h3>
+                    <p>Your instructions are precise and deliberate. When Claude slips and adds formatting, commentary, or rearranges content, that breaks trust.</p>
+                    <ul>
+                        <li>Extra explanations when you said “no commentary.”</li>
+                        <li>Non-patch updates when you asked for patches.</li>
+                        <li>Reordered content that you needed preserved.</li>
+                    </ul>
+
+                    <h3>C. Confident but Wrong Answers</h3>
+                    <p>You value reliability over speed. A fast but wrong answer wastes your time. You prefer honesty: “not sure, let me check.”</p>
+                    <ul>
+                        <li>Answers given without verification.</li>
+                        <li>Incorrect syntax presented confidently.</li>
+                        <li>Missing caveats on ambiguous information.</li>
+                    </ul>
+
+                    <h3>D. Lost Context in Multi-Step Work</h3>
+                    <p>You rely on continuity. When Claude forgets a previously established rule or merges two contexts incorrectly, it derails the flow.</p>
+                    <ul>
+                        <li>Forgetting standards mid-project.</li>
+                        <li>Inconsistent updates across iterations.</li>
+                        <li>Assuming rather than checking.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    1.4 Working Style & Frustration Style
+                </summary>
+                <div class="collapsible-body">
+                    <h3>Your Strengths Using Claude</h3>
+                    <p>You’re an unusually effective user because you treat Claude like a system component, not a chatbot. That precision reduces ambiguity and increases consistency.</p>
+                    <ul>
+                        <li>Structured, engineer-grade instructions.</li>
+                        <li>Clear standards and expectations.</li>
+                        <li>Consistency across long-running tasks.</li>
+                        <li>Systems-level thinking rather than one-offs.</li>
+                    </ul>
+
+                    <h3>What Triggers Frustration</h3>
+                    <p>Your frustration is rational — it’s the engineering mindset reacting to ambiguous or non-deterministic behavior.</p>
+                    <ul>
+                        <li>Careless or approximate output.</li>
+                        <li>Softened or ignored rules.</li>
+                        <li>Chatty explanations when not requested.</li>
+                        <li>Changes beyond the explicit scope.</li>
+                    </ul>
                 </div>
             </details>
 
             <!-- Section 2: Prescription -->
-            <h2 class="section-header">2. Working Prescription</h2>
+            <h2 class="section-header">2. How to Use Claude With Minimal Friction</h2>
 
             <details class="collapsible-section" open>
                 <summary>
                     <span class="collapsible-chevron">&#9654;</span>
-                    2.1 Store Standards Once, Not Per Chat
+                    2.1 Declare the Mode Up Front
                 </summary>
                 <div class="collapsible-body">
-                    <p>Saying “remember this standard” in chat is the weakest option. Put each rule where it loads automatically.</p>
-                    <table>
-                        <tr><th>Where</th><th>Put here</th></tr>
-                        <tr><td><strong>Settings → Instructions for Claude</strong></td><td>Rules for every chat: brevity, edit scope, verification, trigger phrases.</td></tr>
-                        <tr><td><strong>Project instructions + files</strong></td><td>Per-project standards and the baseline template itself (upload the file).</td></tr>
-                        <tr><td><strong>Memory</strong></td><td>Facts about you and your setup. Say “Remember: …” to save one on the spot.</td></tr>
-                        <tr><td><strong>CLAUDE.md</strong> (Claude Code only)</td><td>Repo-level coding standards.</td></tr>
-                    </table>
-                </div>
-            </details>
-
-            <details class="collapsible-section">
-                <summary>
-                    <span class="collapsible-chevron">&#9654;</span>
-                    2.2 Declare the Mode
-                </summary>
-                <div class="collapsible-body">
-                    <p>Your saved trigger phrases already cover the main ones: <code>Brainstorm</code> … <code>Done</code>, <code>Prompts Only</code>, <code>Go</code>. Add these as needed:</p>
+                    <p>Stating the mode gives Claude a structure to operate within, preventing drift and removing ambiguity.</p>
                     <ul>
-                        <li><strong>Precision:</strong> “Follow these instructions literally. Output only the result.”</li>
-                        <li><strong>Architect:</strong> “Evaluate options and risks. No code yet.”</li>
-                    </ul>
-                    <p class="small-muted">A mode set in chat lasts for that chat only.</p>
-                </div>
-            </details>
-
-            <details class="collapsible-section">
-                <summary>
-                    <span class="collapsible-chevron">&#9654;</span>
-                    2.3 Editing Existing Content
-                </summary>
-                <div class="collapsible-body">
-                    <p>Separate the content from the instruction with tags. Claude parses tagged prompts more reliably.</p>
-<pre>&lt;current&gt;
-[paste the exact block]
-&lt;/current&gt;
-&lt;change&gt;
-[the specific change]
-&lt;/change&gt;
-Return only the revised block. Change nothing else.</pre>
-                    <ul>
-                        <li>For scattered changes: “Show each change as <strong>Find → Replace</strong>.” This is more reliable than line numbers, which Claude can miscount in pasted text.</li>
-                        <li>For files on your PC: use the <strong>Cowork tab</strong> so Claude edits the file directly instead of handing back text.</li>
+                        <li><strong>Precision mode:</strong> “Follow instructions literally. No extra content.”</li>
+                        <li><strong>Patch mode:</strong> “Provide only the exact changes with line numbers.”</li>
+                        <li><strong>Concise coworker mode:</strong> “Short answers, no fluff.”</li>
+                        <li><strong>Architect mode:</strong> “Evaluate options and risks, not code.”</li>
                     </ul>
                 </div>
             </details>
@@ -291,15 +340,31 @@ Return only the revised block. Change nothing else.</pre>
             <details class="collapsible-section">
                 <summary>
                     <span class="collapsible-chevron">&#9654;</span>
-                    2.4 Coding Tasks
+                    2.2 Editing Existing Content
                 </summary>
                 <div class="collapsible-body">
-                    <p>State the constraints up front, or keep them in the Project so you don't have to:</p>
+                    <p>You excel here because your instructions are surgical. Including the exact snippet and defining the change keeps Claude locked in.</p>
                     <ul>
-                        <li>Target version: <strong>Windows PowerShell 5.1 or PowerShell 7</strong>. Syntax and cmdlets differ.</li>
-                        <li>Script layout: header block, sections, indentation, quoting.</li>
-                        <li>Naming and versioning conventions.</li>
-                        <li>“Must run clean in VS Code with no PSScriptAnalyzer warnings.”</li>
+                        <li>The exact block to modify.</li>
+                        <li>Where it lives in the file.</li>
+                        <li>The specific change wanted.</li>
+                    </ul>
+                    <p>Phrase that works every time: <strong>“Make no other modifications.”</strong></p>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.3 Coding Tasks & Constraints
+                </summary>
+                <div class="collapsible-body">
+                    <p>Defining output structure keeps everything predictable, clean, and aligned to your standards.</p>
+                    <ul>
+                        <li>Script structure with headers and sections.</li>
+                        <li>Indentation, spacing, and quoting rules.</li>
+                        <li>Versioning and naming conventions.</li>
+                        <li>Requirement that the script runs clean in VS Code.</li>
                     </ul>
                 </div>
             </details>
@@ -307,28 +372,14 @@ Return only the revised block. Change nothing else.</pre>
             <details class="collapsible-section">
                 <summary>
                     <span class="collapsible-chevron">&#9654;</span>
-                    2.5 Verbosity: Say What You Want, Not What You Don't
+                    2.4 Controlling Explanations and Verbosity
                 </summary>
                 <div class="collapsible-body">
-                    <p>Anthropic recommends positive instructions. Claude follows “do X” more reliably than “don't do Y.”</p>
-                    <table>
-                        <tr><th>Instead of</th><th>Use</th></tr>
-                        <tr><td>“Do not explain.”</td><td>“Output only the code.”</td></tr>
-                        <tr><td>“No commentary.”</td><td>“Reply with the revised block and nothing else.”</td></tr>
-                    </table>
-                </div>
-            </details>
-
-            <details class="collapsible-section">
-                <summary>
-                    <span class="collapsible-chevron">&#9654;</span>
-                    2.6 Accuracy: Require Verification
-                </summary>
-                <div class="collapsible-body">
+                    <p>Your prompts are clean and intentional, so explanations are usually unnecessary. Being explicit keeps things tight.</p>
                     <ul>
-                        <li>“Verify before answering. Cite the source.”</li>
-                        <li>“Search the web first.” Use this for anything version-, price-, or date-sensitive.</li>
-                        <li>“If you can't confirm it, say so.”</li>
+                        <li>“Do not explain.”</li>
+                        <li>“No commentary.”</li>
+                        <li>“Output only the result.”</li>
                     </ul>
                 </div>
             </details>
@@ -336,11 +387,28 @@ Return only the revised block. Change nothing else.</pre>
             <details class="collapsible-section">
                 <summary>
                     <span class="collapsible-chevron">&#9654;</span>
-                    2.7 Large Tasks: One Step at a Time
+                    2.5 For Accuracy: Force Verification
                 </summary>
                 <div class="collapsible-body">
+                    <p>This matches your engineering background — correctness first, speed second.</p>
                     <ul>
-                        <li>“Do Step 1 only, then stop for review.”</li>
+                        <li>“Verify before answering.”</li>
+                        <li>“Double-check syntax.”</li>
+                        <li>“If unsure, ask.”</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.6 Break Large Tasks into Steps
+                </summary>
+                <div class="collapsible-body">
+                    <p>Eliminates scope creep and keeps multi-step work orderly.</p>
+                    <ul>
+                        <li>“Do Step 1 only.”</li>
+                        <li>“Hold for review.”</li>
                         <li>“Proceed to Step 2.”</li>
                     </ul>
                 </div>
@@ -349,19 +417,73 @@ Return only the revised block. Change nothing else.</pre>
             <details class="collapsible-section">
                 <summary>
                     <span class="collapsible-chevron">&#9654;</span>
-                    2.8 Switching Topics
+                    2.7 Mark Long-Term Standards and Baselines
+                </summary>
+                <div class="collapsible-body">
+                    <p>This helps Claude maintain continuity over long-running projects.</p>
+                    <ul>
+                        <li>“This becomes the baseline template.”</li>
+                        <li>“Use this version going forward.”</li>
+                        <li>“Remember this standard.”</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.8 Adjusting for Brainstorming vs. Precision
                 </summary>
                 <div class="collapsible-body">
                     <ul>
-                        <li><strong>Best:</strong> start a new chat. It drops old context, and your saved instructions and Project still load.</li>
-                        <li><strong>Same chat:</strong> “New task. Drop the constraints from the previous task.”</li>
+                        <li>For creativity: “High-level ideas, no implementation yet.”</li>
+                        <li>For specificity: switch back to precision or patch mode.</li>
                     </ul>
-                    <p class="small-muted">Avoid “ignore previous instructions.” It can't override saved settings, and it reads like a prompt-injection pattern.</p>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.9 Switching Modes Explicitly
+                </summary>
+                <div class="collapsible-body">
+                    <p>Prevents earlier constraints from bleeding into new tasks.</p>
+                    <ul>
+                        <li>“Switch to concise coworker mode.”</li>
+                        <li>“Switch to precision mode.”</li>
+                        <li>“New topic. Ignore previous instructions.”</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="collapsible-section">
+                <summary>
+                    <span class="collapsible-chevron">&#9654;</span>
+                    2.10 Lean into Strengths, Avoid Weak Spots
+                </summary>
+                <div class="collapsible-body">
+                    <h3>Use Claude Heavily For</h3>
+                    <ul>
+                        <li>Structured coding and refactoring.</li>
+                        <li>Patch-style edits.</li>
+                        <li>HTML/email template development.</li>
+                        <li>Architectural reasoning.</li>
+                        <li>Summarizing, distilling, and refining content.</li>
+                    </ul>
+
+                    <h3>Compensate For Weak Spots By</h3>
+                    <ul>
+                        <li>Forcing verification.</li>
+                        <li>Being explicit about scope.</li>
+                        <li>Declaring modes clearly.</li>
+                        <li>Working in deliberate steps.</li>
+                    </ul>
                 </div>
             </details>
 
             <p class="small-muted">
-                Pragmatic, structured, results-focused. State the scope, store the standards, verify the facts.
+                This assessment reflects how you naturally interact with Claude — pragmatic, structured, and results-focused.
             </p>
         </div>
     </main>
@@ -369,7 +491,7 @@ Return only the revised block. Change nothing else.</pre>
     <!-- Footer -->
     <footer class="page-footer">
         <p class="page-footer-text">
-            Claude usage profile &amp; working prescription — generated 12-13-2026.
+            Claude usage profile &amp; working prescription — generated 12-10-2025 from an earlier AI assistant review; adapted for Claude 12-13-2026.
         </p>
     </footer>
 </div>

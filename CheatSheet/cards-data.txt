@@ -1,5 +1,6 @@
 /*
   Version History
+  12-13-2026 Point the default-behavior card to Instructions for Claude and Styles.
   09-04-2026 Split Continue in new chat into simple and thorough Favorites cards.
   09-04-2026 Expand Continue in new chat with a comprehensive current-state handoff prompt.
   05-15-2026 Add Open new chat preload with prompt card at the top of tier 3.
@@ -31,7 +32,7 @@
   cards-data.txt
   09-04-2026
   Author: Art Malin / ChatGPT
-  Purpose: Externalized card data for the Dimpy Cheat Sheet.
+  Purpose: Externalized card data for the Claude Cheat Sheet.
 
   Maintenance notes
   - Keep all cards in one shared schema.
@@ -61,7 +62,7 @@ window.MAIN_CARD_DATA = [
       "If the target is unclear, stop and ask."
     ],
     help: [
-      "Use this when you want ChatGPT to write the directions first instead of doing the job right away.",
+      "Use this when you want Claude to write the directions first instead of doing the job right away.",
       "This helps when you want to review or edit the directions before anything is executed."
     ],
     modifiedBy: "Art Malin",
@@ -327,13 +328,13 @@ window.MAIN_CARD_DATA = [
     sortOrder: 80,
     topics: ["favorites", "behavior", "instructions"],
     title: "Set default personality and behavior",
-    tooltip: "Set the default style in ChatGPT settings and custom instructions.",
+    tooltip: "Set your default style in Claude Settings > Instructions for Claude.",
     directivesType: "paste",
     directives: [
-      "Go to Settings > Personalization",
-      "Set Base style and tone there",
-      "Set Characteristics there",
-      "Use Custom Instructions for the real default behavior",
+      "Open Settings and find Instructions for Claude",
+      "Describe your preferred tone and response style there",
+      "Pick a default response style from the Styles menu in the chat box",
+      "Use Instructions for Claude for the real default behavior",
       "Use short in-chat resets when behavior drifts"
     ],
     help: [
@@ -379,7 +380,7 @@ window.MAIN_CARD_DATA = [
       "Do not add explanation unless I ask for it or it is necessary"
     ],
     help: [
-      "Use this when ChatGPT keeps adding too much explanation around a simple question.",
+      "Use this when Claude keeps adding too much explanation around a simple question.",
       "This helps get a direct answer with less padding."
     ],
     modifiedBy: "Art Malin",
@@ -433,13 +434,13 @@ window.MAIN_CARD_DATA = [
     sortOrder: -20,
     topics: ["favorites", "quick-switches", "instructions", "workflow"],
     title: "Open new chat preload with prompt",
-    tooltip: "Create a ChatGPT link that opens a new chat with prompt text preloaded.",
+    tooltip: "Create a Claude link that opens a new chat with prompt text preloaded.",
     directivesType: "list",
     directives: [
-      "https://chatgpt.com/?q=how%20to%20preload%20chat"
+      "https://claude.ai/new?q=how%20to%20preload%20chat"
     ],
     help: [
-      "Use this when you want a link that opens ChatGPT with text already loaded in the chat box.",
+      "Use this when you want a link that opens Claude with text already loaded in the chat box.",
       "Replace the text after q= with the URL-encoded prompt you want preloaded."
     ],
     modifiedBy: "Art Malin",
@@ -451,12 +452,12 @@ window.MAIN_CARD_DATA = [
     sortOrder: -10,
     topics: ["instructions", "workflow"],
     title: "Using Triggers",
-    tooltip: "Use short phrases or context rules to make ChatGPT apply predefined behavior.",
+    tooltip: "Use short phrases or context rules to make Claude apply predefined behavior.",
     directivesType: "list",
     directives: [
-      "A trigger is a typed phrase or context rule that tells ChatGPT to apply predefined behavior.",
+      "A trigger is a typed phrase or context rule that tells Claude to apply predefined behavior.",
       "Typed triggers are commands the user enters such as Prompts Only Go or Stay focused on task.",
-      "Context triggers are rules ChatGPT applies when the situation matches such as stopping when an attachment appears to be missing.",
+      "Context triggers are rules Claude applies when the situation matches such as stopping when an attachment appears to be missing.",
       "Cheat sheet cards seeds and skills all use triggers in different ways.",
       "Cheat sheet cards give reusable typed triggers for common behaviors.",
       "Seeds set broader session behavior when pasted into a chat.",
@@ -470,7 +471,7 @@ window.MAIN_CARD_DATA = [
       "Use typed triggers when the user should intentionally activate the behavior.",
       "Use context triggers only for obvious situations.",
       "Avoid creating several triggers that do almost the same thing.",
-      "Good triggers make ChatGPT feel like a lightweight command system with reusable behavior toggles session controls and repeatable workflows."
+      "Good triggers make Claude feel like a lightweight command system with reusable behavior toggles session controls and repeatable workflows."
     ],
     modifiedBy: "Art Malin",
     collapsible: true

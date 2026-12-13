@@ -12,11 +12,11 @@ Portable root settings for published Reference Desk and CheatSheet files.
 Root-level files use ./; CheatSheet files use ./CheatSheet/.
 */
 window.CHEATSHEET_ROOT = "./CheatSheet/";
-window.CHEATSHEET_FILE_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
-window.CHEATSHEET_URL = window.CHEATSHEET_ROOT + "Dimpy_CheatSheet.html";
-window.SKILLS_URL = window.CHEATSHEET_ROOT + "Dimpy_Skills.html";
-window.SEEDS_URL = window.CHEATSHEET_ROOT + "Dimpy_Seeds.html";
-window.BEHAVIOR_GUIDE_URL = window.CHEATSHEET_ROOT + "Dimpy_Behavior_Guide.html";
+window.CHEATSHEET_FILE_URL = window.CHEATSHEET_ROOT + "Claude_CheatSheet.html";
+window.CHEATSHEET_URL = window.CHEATSHEET_ROOT + "Claude_CheatSheet.html";
+window.SKILLS_URL = window.CHEATSHEET_ROOT + "Claude_Skills.html";
+window.SEEDS_URL = window.CHEATSHEET_ROOT + "Claude_Seeds.html";
+window.BEHAVIOR_GUIDE_URL = window.CHEATSHEET_ROOT + "Claude_Behavior_Guide.html";
 window.SHAREPOINT_REFERENCE_DESK_URL = "./SharePoint_Reference_Desk.html";
 window.SHAREPOINT_MISC_NOTES_URL = "./SharePoint_Misc_Notes.html";
 </script>
@@ -24,6 +24,7 @@ window.SHAREPOINT_MISC_NOTES_URL = "./SharePoint_Misc_Notes.html";
 <link href="Images/favicon.svg" rel="icon" type="image/svg+xml"/>
 <!--
 VERSION HISTORY
+12-13-2026 - v1.9 - Rename pages and references for Claude.
 09-02-2026 - v1.8 - Restore MS Access section and convert published navigation to relative paths.
 08-04-2026 - v1.7 - Update Reference Desk header link to the Procedures folder.
 06-19-2026 - v1.6 - Update MS Access description.
@@ -355,7 +356,7 @@ justify-content: flex-start;
 </div>
 </div>
 <div class="topbar-links">
-<a href="#" id="navReferenceDesk" target="_top" title="Quick reference page for SharePoint links and Dimpy help pages">SharePoint Reference Desk</a>
+<a href="#" id="navReferenceDesk" target="_top" title="Quick reference page for SharePoint links and Claude help pages">SharePoint Reference Desk</a>
 <span class="sep">|</span>
 <a href="#" id="navCheat" target="_top" title="Quick snippets to accomplish specific actions">Cheat Sheet</a>
 <span class="sep">|</span>
@@ -363,7 +364,7 @@ justify-content: flex-start;
 <span class="sep">|</span>
 <a href="#" id="navSeeds" target="_top" title="Short session-starting directive blocks">Seeds</a>
 <span class="sep">|</span>
-<a href="#" id="navBehavior" target="_top" title="Quick guide for tuning Dimpy behavior and guidance placement">Behavior Guide</a>
+<a href="#" id="navBehavior" target="_top" title="Quick guide for tuning Claude behavior and guidance placement">Behavior Guide</a>
 <span class="sep">|</span>
 <a href="#" id="navMiscNotes" target="_top" title="Small SharePoint notes and replacement handoff reminders">Misc Notes</a>
 </div>
@@ -451,7 +452,7 @@ justify-content: flex-start;
 <div class="topbar-left">
 <div class="header-leftwrap">
 
-<div class="header-desc">09-02-2026 Art Malin / ChatGPT - Access section restored; portable navigation.</div>
+<div class="header-desc">12-13-2026 Art Malin / Claude - rename references for Claude.</div>
 </div>
 </div>
 <div class="topbar-right">
@@ -571,7 +572,7 @@ SetSearchVisibility(NormalizeText(pageSearch.value).trim());
 /*
 06-19-2026
 Author: Art Malin / ChatGPT
-Wire the Dimpy and SharePoint top navigation links from the configured page URLs.
+Wire the Claude and SharePoint top navigation links from the configured page URLs.
 */
 
 // Main execution.

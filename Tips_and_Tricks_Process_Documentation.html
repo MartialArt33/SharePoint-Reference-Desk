@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <!--
 PROCESS DOCUMENT VERSION HISTORY
+v7.3.8.1 - 12-13-2026 - Rename pages and references for Claude.
 v7.3.8 - 09-17-2026 - Corrected SRD header links and aligned the process-output version with DocGen v7.3.8.
 v7.3.5 - 09-08-2026 - Full source-first refresh; canonical v7.3.5 header/support bundle; complete Index preserved byte-for-byte.
 v7.3.2 - 09-04-2026 - Applied the canonical v7.3.2 header/support bundle and revalidated the full source-first refresh with the complete Index preserved byte-for-byte.
@@ -743,7 +744,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <nav class="header-links" aria-label="Process resources">
       <a href="SharePoint_Reference_Desk.html" target="_blank" rel="noopener noreferrer">Back to SharePoint Reference Desk</a><span class="sep">|</span>
       <a href="Notice.html?from=server" target="_blank" rel="noopener noreferrer">Process Root</a><span class="sep">|</span>
-      <a href="CheatSheet/Dimpy_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a>
+      <a href="CheatSheet/Claude_Skills.html" target="_blank" rel="noopener noreferrer">All Published Skills</a>
       <button class="header-link-action" id="openNitroContacts" type="button">NITRO Contacts</button>
     </nav>
   </div>
@@ -753,13 +754,13 @@ document.addEventListener("DOMContentLoaded", function () {
     <div class="modal-header">
       <div>
         <h2 id="troubleshootTitle">Troubleshoot Tips &amp; Tricks</h2>
-        <p class="contact-note">A new ChatGPT window will open. Describe the problem and attach the affected process files. Include screenshots or other helpful information.</p>
+        <p class="contact-note">A new Claude chat will open. Describe the problem and attach the affected process files. Include screenshots or other helpful information.</p>
       </div>
       <button type="button" class="modal-close" id="closeTroubleshoot" aria-label="Close troubleshooting prompt">×</button>
     </div>
     <div class="troubleshoot-actions">
       <button id="troubleshoot-cancel" type="button">Cancel</button>
-      <a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+      <a id="troubleshoot-chat-link" target="_blank" rel="noopener noreferrer">Open Claude</a>
     </div>
   </div>
 </div>
@@ -1035,7 +1036,7 @@ flowchart TD
     var location = header ? header.getAttribute('data-documentation-location') : '';
     var processName = header ? header.getAttribute('data-process-name') : '[Process Display Name]';
     var prompt = 'Use the workflow-process-troubleshooter skill to troubleshoot the ' + processName + ' process. Published Process Documentation location: ' + location + ' Problem: Attach the relevant process files, screenshots, and runtime evidence. [describe expected behavior, actual behavior, affected item or URL, and when it occurred.]';
-    if (launch) launch.href = 'https://chatgpt.com/?q=' + encodeURIComponent(prompt);
+    if (launch) launch.href = 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
     show(troubleshootModal, document.getElementById('closeTroubleshoot'));
   });
   if (nitroLink) nitroLink.addEventListener('click', function () { show(nitroModal, document.getElementById('closeNitroContacts')); });
